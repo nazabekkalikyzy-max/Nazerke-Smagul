@@ -619,6 +619,46 @@ body.bsopen{overflow:hidden}
 .anstep .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-weight:700;font-size:12.5px}
 .anstep:hover{border-color:var(--accent)}
 .anstep.on{border-color:transparent;background:linear-gradient(135deg,color-mix(in srgb,#e11d48 12%,var(--panel)),color-mix(in srgb,#7c3aed 12%,var(--panel)))}.anstep.on .n{background:var(--grad);color:#fff}
+.rb-fab{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;height:54px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;box-shadow:0 14px 34px -14px rgba(var(--shadow),.45);cursor:pointer;transition:transform .2s}
+.rb-fab:hover{transform:translateY(-2px)}
+.rb-fab .rb-av{width:40px;height:40px}
+.rb-fab .rb-on{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px color-mix(in srgb,#22c55e 25%,transparent)}
+.rb-av{flex:none;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.rb-av svg{width:70%;height:70%}
+.rb-panel{position:fixed;right:18px;bottom:84px;z-index:81;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -24px rgba(var(--shadow),.55);overflow:hidden;transform-origin:bottom right;animation:rbIn .22s ease}
+.rb-panel[hidden]{display:none}
+@keyframes rbIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.rb-head{display:flex;align-items:center;gap:12px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,#e11d48 9%,var(--panel)),color-mix(in srgb,#7c3aed 9%,var(--panel)))}
+.rb-head .rb-av{width:44px;height:44px}
+.rb-head b{display:block;font-size:16px}
+.rb-head small{color:var(--muted);font-size:12.5px}
+.rb-x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1;color:var(--muted)}
+.rb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.rb-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:normal;word-wrap:break-word}
+.rb-m.bot{align-self:flex-start;background:var(--chip);border-bottom-left-radius:6px}
+.rb-m.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+.rb-m p{margin:0 0 6px}.rb-m p:last-child{margin:0}
+.rb-m ul{margin:4px 0 6px;padding-left:18px}
+.rb-m a{color:var(--accent);font-weight:600}
+.rb-m .rb-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rb-m .rb-src a{font-size:12px;text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:2px 9px}
+.rb-typing{display:inline-flex;gap:4px}.rb-typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:rbDot 1s infinite}.rb-typing i:nth-child(2){animation-delay:.15s}.rb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes rbDot{50%{opacity:.25;transform:translateY(-3px)}}
+.rb-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.rb-sug button{font-size:12.5px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;text-align:left;color:var(--ink)}
+.rb-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.rb-form textarea{flex:1;resize:none;height:44px;max-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:11px 13px}
+.rb-form textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.rb-form button{width:44px;height:44px;border-radius:14px;border:0;background:var(--grad);color:#fff;font-size:18px}
+.rb-form button:disabled{opacity:.45}
+.rb-note{font-size:11.5px;color:var(--muted);text-align:center;padding:0 12px 10px}
+body.rb-open-m{overflow:hidden}
+@media (max-width:560px){
+  .rb-fab{right:12px;bottom:12px;height:50px;padding:0 14px 0 6px;font-size:14px}
+  .rb-panel{right:0;left:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0}
+}
+body[data-page="models"] .rb-fab{right:auto;left:18px}
+body[data-page="models"] .rb-panel{right:auto;left:18px;transform-origin:bottom left}
 .gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 10px}
 .gsearch{flex:1 1 280px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font:inherit;font-size:15.5px;color:var(--ink)}
 .gsearch:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -1003,8 +1043,8 @@ const SECTIONS = [
   { id:'glossary', icon:'i-book', title:'Терминдер сөздігі', text:'Оқулықтағы терминдер қазақша, орысша және латынша, қысқа анықтамасымен.', ready:true, badge:'Сөздік' },
   { id:'models', icon:'i-cube', title:'3D модельдер', text:'Мүшелерді айналдырып, ішін ашып, әр бөлігін қазақша және латынша атауымен зерттеңіз.', ready:true },
   { id:'labs', icon:'i-flask', title:'Зертханалық жұмыстар', text:'Көру, есту, тері, қан айналым, тыныс алу және тірек-қимыл жүйесіне арналған жұмыстар: нәтижені енгізсеңіз, сайт қорытынды шығарады.', ready:true, badge:'11 жұмыс' },
-  { id:'tasks', icon:'i-check', title:'Тапсырмалар', text:'34 тақырып бойынша теориялық материал, негізгі терминдер және сұрақ-жауаптарды жаттау.', ready:true, badge:'34 тақырып' },
-  { id:'exam', icon:'i-cap', title:'Қосымша бекіту тапсырмалары', text:'Бірнеше бөлімнің сұрақтарын араластырып бекіту: флеш-карталар, тест және база.', ready:true, badge:'429 сұрақ' },
+  { id:'tasks', icon:'i-check', title:'Тақырыптар', text:'34 тақырып бойынша теориялық материал, негізгі терминдер және сұрақ-жауаптарды жаттау.', ready:true, badge:'34 тақырып' },
+  { id:'exam', icon:'i-cap', title:'Бақылауға дайындық', text:'Бірнеше бөлімнің сұрақтарын араластырып бекіту: флеш-карталар, тест және база.', ready:true, badge:'429 сұрақ' },
 ];
 
 const SYSTEMS = [
@@ -1227,7 +1267,7 @@ function buildMenu(){
 }
 buildMenu();
 
-const CRUMB_HREF = { 'Анимациялар':'#anims', 'Терминдер сөздігі':'#glossary', 'Бөлімдер':'#menu', 'Кітаптар':'#books', 'Видеосабақтар':'#videos', '3D модельдер':'#models', 'Зертханалық жұмыстар':'#labs', 'Тапсырмалар':'#tasks', 'Қосымша бекіту тапсырмалары':'#exam' };
+const CRUMB_HREF = { 'Анимациялар':'#anims', 'Терминдер сөздігі':'#glossary', 'Бөлімдер':'#menu', 'Кітаптар':'#books', 'Видеосабақтар':'#videos', '3D модельдер':'#models', 'Зертханалық жұмыстар':'#labs', 'Тақырыптар':'#tasks', 'Бақылауға дайындық':'#exam' };
 function crumbs(list){
   $('#crumbs').innerHTML = list.map((c,i)=> (i?'<svg class="ic"><use href="#i-chev"/></svg>':'') + (i===list.length-1 ? `<b>${c}</b>` : CRUMB_HREF[c] ? `<button class="crumb" data-href="${CRUMB_HREF[c]}">${c}</button>` : `<span>${c}</span>`)).join('');
 }
@@ -1251,7 +1291,7 @@ function route(force){
   else if(/^anim-[a-z]+$/.test(h)) page='anim';
   else if(h==='glossary') page='glossary';
   else if(SECTIONS.some(s=>s.id===h)) page='sec';
-  pages.forEach(p=>p.hidden = p.dataset.page!==page);
+  pages.forEach(p=>p.hidden = p.dataset.page!==page); document.body.dataset.page=page;
   app.classList.toggle('home', page==='home');
   if(page==='home'){ viewer.mount($('#heroHost'),'hero'); viewer.show('heart'); }
   else if(page==='models'){
@@ -1267,13 +1307,13 @@ function route(force){
   if(page==='labs'){ crumbs(['Бөлімдер','Зертханалық жұмыстар']); renderLabs(); }
   if(page==='labx') renderLab(+h.slice(4));
   if(page==='books'){ crumbs(['Бөлімдер','Кітаптар']); renderBooks().catch(e=>showErr(e.message)); }
-  if(page==='tasks'){ crumbs(['Бөлімдер','Тапсырмалар']); renderTasks().catch(e=>showErr(e.message)); }
-  if(page==='topic'){ crumbs(['Бөлімдер','Тапсырмалар']); renderTopic(+h.slice(6)).catch(e=>showErr(e.message)); }
+  if(page==='tasks'){ crumbs(['Бөлімдер','Тақырыптар']); renderTasks().catch(e=>showErr(e.message)); }
+  if(page==='topic'){ crumbs(['Бөлімдер','Тақырыптар']); renderTopic(+h.slice(6)).catch(e=>showErr(e.message)); }
   if(page==='anims'){ crumbs(['Бөлімдер','Анимациялар']); renderAnims(); }
   if(page==='anim') renderAnim(h.slice(5));
   if(page==='glossary'){ crumbs(['Бөлімдер','Терминдер сөздігі']); renderGlossary().catch(e=>showErr(e.message)); }
   if(page==='videos'){ crumbs(['Бөлімдер','Видеосабақтар']); renderVideos().catch(e=>showErr(e.message)); }
-  if(page==='exam'){ crumbs(['Бөлімдер','Қосымша бекіту тапсырмалары']); renderExam().catch(e=>showErr(e.message)); }
+  if(page==='exam'){ crumbs(['Бөлімдер','Бақылауға дайындық']); renderExam().catch(e=>showErr(e.message)); }
   if(page==='lab1'){ crumbs(['Бөлімдер','Зертханалық жұмыстар','№1 Көру өрісі']); lab1.render(); }
   if(page!=='home'){ const pg=document.querySelector(`.page[data-page="${page}"]`); if(pg) pg.scrollTop=0; }
   if(page==='sec'){
@@ -2540,24 +2580,20 @@ async function renderBooks(){
     </div>`;
 }
 
-/* ---------- Тапсырмалар ---------- */
+/* ---------- Тақырыптар ---------- */
 async function renderTasks(){
   const host = $('#tasksBody'); loading(host);
   const T = await loadTopics(); const B = best();
   const done = T.filter(t=>B[t.id]!=null).length;
   host.innerHTML = `
     ${backBtn('#menu','Бөлімдер')}
-    <h2>Тапсырмалар</h2>
+    <h2>Тақырыптар</h2>
     <p class="lead">Оқулықтағы адам анатомиясы тақырыптары. Әр тақырыпта теориялық материал, негізгі терминдер және сұрақ-жауаптарды үш түрлі тәсілмен жаттау бар: флеш-карталар, тест және база.</p>
     <div class="stats">
       <div class="stat"><b>${T.length}</b><span>тақырып</span></div>
       <div class="stat"><b>${T.reduce((s,t)=>s+t.qa.length,0)}</b><span>сұрақ-жауап</span></div>
       <div class="stat"><b>${done}</b><span>тест тапсырылды</span></div>
     </div>
-    <h3 class="h3s"><svg class="ic" style="width:22px;height:22px;color:var(--accent)"><use href="#i-cube"/></svg>3D модельдер бойынша тапсырмалар<small>белгіленген бөлікті тест арқылы анықтау</small></h3>
-    <div class="tgrid">${SYSTEMS.flatMap(s=>s.items).filter(o=>!o.soon).map(o=>{ const b=store.get('atlas-3d',{})[o.key]; const O=ORGANS[o.key];
-      return `<button class="tcard q3d" data-href="#quiz-${o.key}"><span class="sn">3D · ${O.system}</span><h5><svg class="ic"><use href="#${o.icon}"/></svg>${o.name} <i style="font-weight:500;color:var(--muted);font-size:14px">${o.lat}</i></h5>
-        <span class="tf"><span class="chip">${Math.min(10,(O.real?O.real.parts:Object.keys(O.parts)).length)} сұрақ</span>${b!=null?`<span class="chip ${b>=70?'good':'mid'}">нәтиже ${b}%</span>`:''}</span></button>`; }).join('')}</div>
     ${groupBy(T).map(([sec,list])=>`
       <h3 class="h3s"><svg class="ic" style="width:22px;height:22px;color:var(--accent)"><use href="#${secIcon[sec]||'i-book'}"/></svg>${sec}<small>${list.length} тақырып</small></h3>
       <div class="tgrid">${list.map(t=>{
@@ -2569,13 +2605,13 @@ async function renderTasks(){
 async function renderTopic(id){
   const host = $('#topicBody'); loading(host);
   const T = await loadTopics(); const idx = T.findIndex(t=>t.id===id); const t = T[idx];
-  if(!t){ host.innerHTML = backBtn('#tasks','Тапсырмалар')+'<p>Тақырып табылмады.</p>'; return; }
-  crumbs(['Бөлімдер','Тапсырмалар',`§${t.id}`]);
+  if(!t){ host.innerHTML = backBtn('#tasks','Тақырыптар')+'<p>Тақырып табылмады.</p>'; return; }
+  crumbs(['Бөлімдер','Тақырыптар',`§${t.id}`]);
   const prev = T[idx-1], next = T[idx+1];
   const th = t.theory || [];
   const vids = VIDEOS.filter(v=>v.topic===t.id);
   host.innerHTML = `
-    ${backBtn('#tasks','Тапсырмалар')}
+    ${backBtn('#tasks','Тақырыптар')}
     <p class="eyebrow">§${t.id} · ${t.sec} · Оқулық, ${t.pages} бет</p>
     <h1 class="dtitle">${esc(t.title)}</h1>
     <p class="lead"><b>Мақсаты:</b> ${esc(t.goal)}</p>
@@ -2790,7 +2826,7 @@ async function renderGlossary(){
   draw();
 }
 
-/* ---------- Қосымша бекіту тапсырмалары ---------- */
+/* ---------- Бақылауға дайындық ---------- */
 async function renderExam(){
   const host = $('#examBody'); loading(host);
   const T = await loadTopics();
@@ -2799,7 +2835,7 @@ async function renderExam(){
   const B = best();
   host.innerHTML = `
     ${backBtn('#menu','Бөлімдер')}
-    <h2>Қосымша бекіту тапсырмалары</h2>
+    <h2>Бақылауға дайындық</h2>
     <p class="lead">Бірнеше бөлімнің сұрақтарын араластырып, өзіңізді тексеріңіз. Бөлімдерді, сұрақ санын және жаттау тәсілін таңдаңыз.</p>
     <div class="cfg">
       <div><div class="lbl">Бөлімдер</div><div class="chips" data-secs>${secs.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
@@ -3475,6 +3511,89 @@ route();
     applyLight();
     route(true);
   }catch(err){ showErr(err && err.message || String(err)); }
+})();
+/* ---------- Робот апай: ЖИ көмекші ---------- */
+(function(){
+  const AV = '<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="15" width="28" height="22" rx="8" fill="#fff"/><rect x="22.5" y="7" width="3" height="8" rx="1.5" fill="#fff"/><circle cx="24" cy="7" r="3.2" fill="#fde68a"/><circle cx="18.5" cy="25" r="3" fill="#7c3aed"/><circle cx="29.5" cy="25" r="3" fill="#7c3aed"/><path d="M19 31.5q5 3.5 10 0" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M14 15.5q10-6 20 0" stroke="#f472b6" stroke-width="2.4" stroke-linecap="round"/><rect x="6" y="22" width="4" height="9" rx="2" fill="#fff"/><rect x="38" y="22" width="4" height="9" rx="2" fill="#fff"/></svg>';
+  const SUG = ['Қан айналымның кіші шеңбері қалай жүреді?','Эритроцит пен лейкоциттің айырмашылығы неде?','Нефрон дегеніміз не?','Неге жақыннан көргіштік пайда болады?'];
+  const fab = document.createElement('button'); fab.className='rb-fab'; fab.type='button'; fab.setAttribute('aria-label','Робот апайдан сұрау');
+  fab.innerHTML = `<span class="rb-av">${AV}</span>Робот апай<span class="rb-on"></span>`;
+  const pn = document.createElement('section'); pn.className='rb-panel'; pn.hidden=true; pn.setAttribute('aria-label','Робот апай');
+  pn.innerHTML = `<header class="rb-head"><span class="rb-av">${AV}</span><div><b>Робот апай</b><small>Анатомия мен биология бойынша көмекші</small></div><button class="rb-x" type="button" aria-label="Жабу">×</button></header>
+    <div class="rb-log" aria-live="polite"></div>
+    <div class="rb-sug">${SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('')}</div>
+    <form class="rb-form"><textarea rows="1" placeholder="Сұрағыңызды жазыңыз…" aria-label="Сұрақ"></textarea><button type="submit" aria-label="Жіберу">➤</button></form>
+    <div class="rb-note">Робот апай тек анатомия мен биология сұрақтарына жауап береді. Қате жіберуі мүмкін, сондықтан оқулықпен тексеріңіз.</div>`;
+  document.body.append(fab, pn);
+  const log=pn.querySelector('.rb-log'), ta=pn.querySelector('textarea'), form=pn.querySelector('form'), sendB=form.querySelector('button'), sugEl=pn.querySelector('.rb-sug');
+  const hist=[]; let busy=false, samp, sampP=null, ctrl=null;
+  const getSample=()=>sampP||(sampP=(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null).then(s=>samp=s));
+  const isMob=()=>matchMedia('(max-width:560px)').matches;
+  function open(v){ pn.hidden=!v; fab.style.display = v&&isMob()?'none':''; document.body.classList.toggle('rb-open-m', v&&isMob()); if(v){ if(!log.children.length) bot(`<p>Сәлем! Мен — <b>Робот апай</b> 🤖</p><p>Адам анатомиясы, физиологиясы және биология бойынша сұрағыңды жаз — оқулық негізінде түсіндіріп беремін.</p>`); setTimeout(()=>ta.focus(),50); getSample(); } }
+  fab.onclick=()=>open(pn.hidden); pn.querySelector('.rb-x').onclick=()=>open(false);
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pn.hidden) open(false); });
+  function bot(html){ const d=document.createElement('div'); d.className='rb-m bot'; d.innerHTML=html; log.append(d); log.scrollTop=log.scrollHeight; return d; }
+  function me(txt){ const d=document.createElement('div'); d.className='rb-m me'; d.textContent=txt; log.append(d); log.scrollTop=log.scrollHeight; }
+  // қарапайым markdown → қауіпсіз HTML
+  function md(t){
+    const lines=esc(t).split(/\n/); let out='', inUl=false;
+    const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/§\s?(\d{1,2})/g,(m,n)=>`<a href="#topic-${n}">§${n}</a>`);
+    for(const l of lines){ const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);
+      if(m){ if(!inUl){out+='<ul>';inUl=true;} out+=`<li>${inl(m[1])}</li>`; }
+      else { if(inUl){out+='</ul>';inUl=false;} if(l.trim()) out+=`<p>${inl(l.replace(/^#+\s*/,''))}</p>`; } }
+    return out+(inUl?'</ul>':'');
+  }
+  // оқулықтан сәйкес үзінділер табу
+  const norm=s=>String(s).toLowerCase().replace(/<[^>]+>/g,' ').replace(/[^a-zа-яәғқңөұүһіё0-9 ]/g,' ');
+  const stems=s=>[...new Set(norm(s).split(/\s+/).filter(w=>w.length>2).map(w=>w.slice(0,Math.max(4,Math.min(6,w.length-2)))))];
+  async function retrieve(q){
+    const T=await loadTopics(); const G=GLOSS||await import(new URL('glossary.js',document.baseURI).href).then(m=>GLOSS=m.default).catch(()=>[]);
+    const st=stems(q); if(!st.length) return {topics:[],terms:[]};
+    const sc=txt=>{ const n=norm(txt); return st.reduce((a,w)=>a+(n.includes(w)?1:0),0); };
+    const topics=T.map(t=>({t,s:sc(t.title)*3+sc(t.terms.join(' '))*2+sc((t.theory||[]).flat().join(' '))})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.t);
+    const terms=G.map(g=>({g,s:sc(g[1])*3+sc(g[2]+' '+g[3])*2+sc(g[4])})).filter(x=>x.s>1).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.g);
+    return {topics,terms,T};
+  }
+  const SYS = `Сен — «Робот апай», «Адам анатомиясын үйрену» сайтындағы 8-сынып оқушыларына көмектесетін мейірімді биология мұғалімісің (оқулық: Биология 8-сынып, Соловьева, Ибраимова, Атамұра, 2018).
+Ережелер:
+- Тек адам анатомиясы, физиологиясы, гигиенасы және биология сұрақтарына жауап бер.
+- Сұрақ басқа тақырыпта болса (математика, тарих, ойын, бағдарлама, саясат, жеке мәселелер т.б.), жауап берме: «Мен тек анатомия мен биология бойынша көмектесемін» деп сыпайы айтып, биологиялық сұрақ қоюды ұсын.
+- Оқушы қай тілде жазса, сол тілде жауап бер (әдетте қазақша). Қазақ терминдерін оқулықтағыдай қолдан.
+- Қарапайым, нақты жауап бер: 3–7 сөйлем, керек болса қысқа тізім. **жуан** белгісін тек басты терминге қолдан. Тақырыптарды «§23» түрінде атауға болады.
+- Төмендегі оқулық үзінділеріне сүйен; онда жоқ болса, өз біліміңмен дұрыс жауап бер.
+- Ауру белгілері туралы сұраса, диагноз қойма, дәрі ұсынба — дәрігерге баруға кеңес бер.
+- Үй тапсырмасын толық жазып берудің орнына, оқушының өзі түсінуіне көмектес.`;
+  function srcLinks(r){ return r.topics.length?`<div class="rb-src">${r.topics.map(t=>`<a href="#topic-${t.id}">§${t.id}. ${esc(t.title.length>38?t.title.slice(0,36)+'…':t.title)}</a>`).join('')}</div>`:''; }
+  async function ask(q){
+    if(busy||!q.trim()) return; busy=true; sendB.disabled=true; sugEl.style.display='none';
+    me(q); ta.value=''; ta.style.height='';
+    const b=bot('<span class="rb-typing"><i></i><i></i><i></i></span>');
+    let r={topics:[],terms:[]}; try{ r=await retrieve(q); }catch(e){}
+    const s=await getSample();
+    if(!s){ // офлайн: сөздік пен оқулықтан
+      if(r.terms.length||r.topics.length){
+        b.innerHTML = (r.terms.length?`<p>Оқулықтан мынаны таптым:</p><ul>${r.terms.slice(0,4).map(g=>`<li><b>${esc(g[1])}</b> — ${esc(g[4])}</li>`).join('')}</ul>`:'<p>Бұл сұрақ мына тақырыптарда қарастырылады:</p>')+srcLinks(r)+`<p style="margin-top:8px;color:var(--muted);font-size:13px">Толығырақ — тақырып бетінде.</p>`;
+      } else b.innerHTML='<p>Кешір, бұл туралы оқулықтан ештеңе таппадым. Мен тек анатомия мен биология бойынша көмектесемін — сұрақты басқаша жазып көр.</p>';
+      busy=false; sendB.disabled=false; log.scrollTop=log.scrollHeight; return;
+    }
+    const ctx = r.topics.map(t=>`[§${t.id}. ${t.title}]\n`+(t.theory||[]).map(x=>x.join('\n')).join('\n').replace(/<[^>]+>/g,'').slice(0,3200)).join('\n\n')
+      + (r.terms.length?'\n\n[Сөздік]\n'+r.terms.map(g=>`${g[1]} (${g[2]}${g[3]?', '+g[3]:''}) — ${g[4]}`).join('\n'):'');
+    const msgs = hist.slice(-8).concat([{role:'user', content:`${SYS}\n\nОқулық үзінділері:\n${ctx||'(сәйкес үзінді табылмады)'}\n\nОқушының сұрағы: ${q}`}]);
+    ctrl=new AbortController(); let txt='';
+    try{
+      const res = await s(msgs,{ signal:ctrl.signal, cache:false, modelTier:'quick', onText:({text})=>{ txt=text; b.innerHTML=md(text)||'<span class="rb-typing"><i></i><i></i><i></i></span>'; log.scrollTop=log.scrollHeight; } });
+      txt=res.text||txt; b.innerHTML=md(txt)+srcLinks(r);
+      hist.push({role:'user',content:q},{role:'assistant',content:txt});
+    }catch(e){
+      b.innerHTML = e&&e.code==='rate_limited' ? '<p>Сұрақ көп болып кетті, бір минуттан кейін қайта жазып көр.</p>' : e&&e.code==='not_granted' ? '<p>Робот апайға рұқсат берілмеді. Беттің жоғарғы жағындағы рұқсат сұрауын қабылдаңыз.</p>'+srcLinks(r) : `<p>Қате шықты. Қайта жазып көр.</p>`;
+    }
+    busy=false; sendB.disabled=false; log.scrollTop=log.scrollHeight;
+  }
+  form.onsubmit=e=>{ e.preventDefault(); ask(ta.value); };
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask(ta.value); } });
+  ta.addEventListener('input',()=>{ ta.style.height='44px'; ta.style.height=Math.min(120,ta.scrollHeight)+'px'; });
+  sugEl.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) ask(b.textContent); });
+  log.addEventListener('click',e=>{ if(e.target.closest('a[href^="#topic-"]')&&isMob()) open(false); });
 })();
 </script>
 <script>
