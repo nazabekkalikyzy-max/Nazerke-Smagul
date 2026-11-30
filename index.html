@@ -659,6 +659,41 @@ body.rb-open-m{overflow:hidden}
 }
 body[data-page="models"] .rb-fab{right:auto;left:18px}
 body[data-page="models"] .rb-panel{right:auto;left:18px;transform-origin:bottom left}
+.vlab{display:flex;flex-direction:column;gap:14px}
+.vlstage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#eef2f8}
+.vlsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.vlhint{background:#fff;color:#11132a;border-bottom:1px solid #e3e6f0;padding:10px 14px;font-size:14.5px;line-height:1.45;min-height:44px}
+.vlsvg .wt{font:700 30px ui-monospace,Menlo,monospace;fill:#4ade80;text-anchor:middle}.vlsvg .wtl{font:600 11px Inter,system-ui,sans-serif;fill:#94a3b8;text-anchor:middle}
+.vlhint.warn{background:#fff1f2;border-color:#fda4af;color:#9f1239}
+.vlsvg [data-it].can{cursor:grab}
+.vlsvg [data-it].can:active{cursor:grabbing}
+.vlsvg [data-it="bone0"],.vlsvg [data-cap]{cursor:pointer}
+.vlsvg .vllbl{font:600 13px Inter,system-ui,sans-serif;fill:#475569;text-anchor:middle}
+.vlsvg .vllbl2{font:600 12.5px Inter,system-ui,sans-serif;fill:#cbd5e1;text-anchor:middle}
+.vlsvg .vltag{font:800 13px Inter,system-ui,sans-serif;fill:#7a4a1d;text-anchor:middle}.vlsvg .vltag.sm{font-size:11px}.vlsvg .vltag.xs{font-size:8.5px;fill:#7c2d12}
+.vlspots ellipse{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6}
+.vlspots text{font:600 12.5px Inter,system-ui,sans-serif;fill:#94a3b8;text-anchor:middle}
+.vlside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.vlside .vlbar,.vlside .vlsafe{grid-column:1/-1}
+.vlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.vlbar .seg2{flex:none}#vlFull{margin-left:auto}
+.vlstage.full{position:fixed;inset:0;z-index:300;border-radius:0;border:0;display:flex;flex-direction:column}
+.vlstage.full .vlsvg{flex:1;min-height:0;height:100%}
+.vlx{display:none}.vlstage.full .vlx{display:block;position:absolute;right:10px;bottom:10px;z-index:3;width:44px;height:44px;border-radius:12px;border:0;background:rgba(15,23,42,.8);color:#fff;font-size:18px}
+body.vlopen{overflow:hidden}body.vlopen .rb-fab{display:none}
+.vlexp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.vlexp h4{margin:0 0 8px;font-size:15px}
+.vlexp ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.vlexp ol li.ok{color:#16a34a;text-decoration:line-through;text-decoration-color:color-mix(in srgb,#16a34a 50%,transparent)}
+.vlexp ol li.ok::marker{content:"✓  "}
+.vlexp ol li.cur{color:var(--ink);font-weight:700}
+.vltimer{display:grid;grid-template-columns:auto auto 1fr auto;gap:6px 8px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);opacity:.55}
+.vltimer.on{opacity:1}
+.vltimer .tl{font-size:12.5px;color:var(--muted)}.vltimer b{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.02em}.vltimer .of{font-size:12px;color:var(--muted)}
+.vltimer .vlpause{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.vltimer i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--chip);overflow:hidden}.vltimer em{display:block;height:100%;width:0;background:var(--grad)}
+.vljr{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}.vljr li{margin-bottom:6px}.vljr .muted{color:var(--muted);list-style:none;margin-left:-18px}
+.vlsafe{font-size:12.5px;color:var(--muted);margin:0}
+@media (max-width:900px){.vlside{grid-template-columns:1fr}.vlhint{font-size:13px;padding:8px 10px}}
 .gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 10px}
 .gsearch{flex:1 1 280px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font:inherit;font-size:15.5px;color:var(--ink)}
 .gsearch:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -3005,11 +3040,14 @@ function renderLab(n){
     <h1 class="dtitle">${esc(l.title)}</h1>
     <p class="lead">${esc(l.short)}</p>
     ${l.group==='Көру мүшесі'?'<p><button class="sbtn" data-href="#model-eye"><svg class="ic"><use href="#i-cube"/></svg>Көздің 3D моделін ашу</button></p>':''}
-    <nav class="toc"><button data-jump="x-aim">Мақсаты</button><button data-jump="x-th">Теория</button><button data-jump="x-tools">Құрал-жабдықтар</button><button data-jump="x-steps">Жұмыс барысы</button><button data-jump="x-work">Нәтижелер</button><button data-jump="x-q">Бақылау сұрақтары</button></nav>
+    <nav class="toc"><button data-jump="x-aim">Мақсаты</button><button data-jump="x-th">Теория</button><button data-jump="x-tools">Құрал-жабдықтар</button><button data-jump="x-steps">Жұмыс барысы</button>${l.card==='bone'?'<button data-jump="x-vlab">Виртуал зертхана</button>':''}<button data-jump="x-work">Нәтижелер</button><button data-jump="x-q">Бақылау сұрақтары</button></nav>
     <section class="dsec" id="x-aim"><h2><span class="n">01</span>Жұмыстың мақсаты</h2><ul>${l.aim.map(a=>`<li>${a}</li>`).join('')}</ul></section>
     <section class="dsec" id="x-th"><h2><span class="n">02</span>Теориялық түсінік</h2>${l.theory}</section>
     <section class="dsec" id="x-tools"><h2><span class="n">03</span>Құрал-жабдықтар</h2><ul>${l.tools.map(a=>`<li>${a}</li>`).join('')}</ul></section>
     <section class="dsec" id="x-steps"><h2><span class="n">04</span>Жұмыс барысы</h2><ol class="steps">${l.steps.map(a=>`<li><span>${a}</span></li>`).join('')}</ol></section>
+    ${l.card==='bone'?`<section class="dsec" id="x-vlab"><h2><span class="n">★</span>Виртуал зертхана: сүйектің химиялық құрамы</h2>
+      <p class="small" style="margin:0 0 12px">Заттарды сөреден сүйреп алып, тәжірибені өзіңіз жасаңыз: колбаға қышқыл құйып, сүйекті салыңыз; спиртшамды жағып, екінші сүйекті күйдіріңіз. Таймер уақытты жылдамдатып көрсетеді. Соңында үш сүйекті табақта басып, салыстырыңыз.</p>
+      <div id="vlabHost"></div></section>`:''}
     ${l.card==='bone'?`<section class="dsec" id="x-bonefig"><h2><span class="n">★</span>Сүйектің бойлық кесіндісі</h2>
       <div class="bonewrap"><div class="bonefig" id="boneSvg"></div>
         <div class="boneside"><p class="small" style="margin:0">Сызбадағы бөлікті немесе оның атауын басыңыз — сипаттамасы осында шығады.</p>
@@ -3042,8 +3080,327 @@ function renderLab(n){
   host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
   if(l.card==='blind') blindCard(host);
   if(l.card==='micro') microscope($('#microHost'), l.micro);
-  if(l.card==='bone'){ boneFigures(host); microscope($('#microHost'),'bone'); }
+  if(l.card==='bone'){ boneLab($('#vlabHost')); boneFigures(host); microscope($('#microHost'),'bone'); }
   CALC[l.calc](l, $('#labWork'));
+}
+
+/* ---------- Виртуал зертхана: сүйектің химиялық құрамы ---------- */
+function boneLab(host){
+  const NS='http://www.w3.org/2000/svg';
+  const SHELF=170, BENCH=400;
+  const HOME={ bone1:[80,SHELF-12], bone2:[175,SHELF-12], acid:[275,SHELF], flask:[385,SHELF], lamp:[505,SHELF], matchbox:[610,SHELF], tongs:[730,SHELF] };
+  const SPOT={ A:[330,BENCH], B:[690,BENCH], dish1:[120,BENCH], dish0:[510,BENCH], dish2:[885,BENCH] };
+  const NAMES={ bone1:'1-сүйек', bone2:'2-сүйек', acid:'Тұз қышқылы', flask:'Колба', lamp:'Спиртшам', matchbox:'Сіріңке', tongs:'Қысқаш' };
+  const BONE_C='#efe3c8', BONE_O='#b39a70';
+  const boneMk = cls => `<g class="${cls}"><path class="bo" fill="none" stroke="${BONE_O}" stroke-width="16" stroke-linecap="round"/><path class="bi" fill="none" stroke="${BONE_C}" stroke-width="12" stroke-linecap="round"/>
+    <circle class="k k1" r="8.5"/><circle class="k k2" r="8.5"/><circle class="k k3" r="8.5"/><circle class="k k4" r="8.5"/></g>`;
+  const FLAME = `<g class="flame"><path d="M0 -152 C 16 -124 22 -100 0 -84 C -22 -100 -16 -124 0 -152Z" fill="url(#vlFl)"/><path d="M0 -118 C 7 -104 8 -94 0 -86 C -8 -94 -7 -104 0 -118Z" fill="#60a5fa" opacity=".85"/></g>`;
+  host.innerHTML = `
+  <div class="vlab">
+    <div class="vlstage">
+      <div class="vlhint" id="vlHint"></div><button class="vlx" type="button" aria-label="Толық экраннан шығу">✕</button>
+      <svg viewBox="0 0 1000 540" class="vlsvg" aria-label="Виртуал зертхана үстелі">
+        <defs>
+          <linearGradient id="vlWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#dfe6f1"/></linearGradient>
+          <linearGradient id="vlBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4a5e"/><stop offset=".08" stop-color="#2d3646"/><stop offset="1" stop-color="#1f2632"/></linearGradient>
+          <radialGradient id="vlFl" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fff7cc"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316" stop-opacity=".15"/></radialGradient>
+          <clipPath id="vlFlaskClip"><path d="M-55 -3 L55 -3 L16 -100 L16 -150 L-16 -150 L-16 -100 Z"/></clipPath>
+          <clipPath id="vlLampClip"><path d="M-40 -2 Q-46 -38 -19 -50 L19 -50 Q46 -38 40 -2 Z"/></clipPath>
+          <filter id="vlGlow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#e11d48" flood-opacity=".9"/></filter>
+          <filter id="vlBlur"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <rect width="1000" height="${BENCH}" fill="url(#vlWall)"/>
+        <g opacity=".35" stroke="#c7d0de">${Array.from({length:12},(_,i)=>`<line x1="${i*90}" y1="0" x2="${i*90}" y2="${BENCH}"/>`).join('')}${Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*90}" x2="1000" y2="${i*90}"/>`).join('')}</g>
+        <g transform="translate(880,40)"><rect x="-85" y="0" width="170" height="78" rx="12" fill="#0f172a" stroke="#334155" stroke-width="3"/><text class="wtl" x="0" y="20" id="vlWl">ТАЙМЕР</text><text class="wt" x="0" y="58" id="vlWt">--:--</text></g>
+        <rect x="30" y="${SHELF}" width="940" height="12" rx="3" fill="#a47c52"/><rect x="30" y="${SHELF+12}" width="940" height="5" fill="#7c5a37"/>
+        <g class="vllabels">${Object.entries(HOME).map(([k,[x]])=>`<text data-lbl="${k}" x="${x}" y="${SHELF+36}" class="vllbl">${NAMES[k]}</text>`).join('')}</g>
+        <rect y="${BENCH}" width="1000" height="${540-BENCH}" fill="url(#vlBench)"/>
+        <g class="vlspots">
+          <g data-spot="A"><ellipse cx="${SPOT.A[0]}" cy="${BENCH+6}" rx="78" ry="16"/><text x="${SPOT.A[0]}" y="${BENCH+48}">Колбаның орны</text></g>
+          <g data-spot="B"><ellipse cx="${SPOT.B[0]}" cy="${BENCH+6}" rx="78" ry="16"/><text x="${SPOT.B[0]}" y="${BENCH+48}">Спиртшамның орны</text></g>
+        </g>
+        ${['dish1','dish0','dish2'].map(d=>`<g class="vldish" transform="translate(${SPOT[d][0]},${BENCH})"><ellipse cx="0" cy="4" rx="70" ry="13" fill="#cfe3f3" opacity=".55" stroke="#9cc0dc"/><ellipse cx="0" cy="1" rx="62" ry="9" fill="#e8f3fb" opacity=".7"/>
+          <text x="0" y="48" class="vllbl2">${d==='dish0'?'Қалыпты сүйек (бақылау)':d==='dish1'?'1-табақ':'2-табақ'}</text></g>`).join('')}
+        <g id="vlItems">
+          <g data-it="bone0" transform="translate(${SPOT.dish0[0]},${BENCH-8})">${boneMk('bn')}</g>
+          <g data-it="flask"><path d="M-58 -2 Q-60 1 -54 1 L54 1 Q60 1 58 -2 L18 -100 L18 -150 L23 -154 L-23 -154 L-18 -150 L-18 -100 Z" fill="#dff1ff" fill-opacity=".35"/>
+            <g clip-path="url(#vlFlaskClip)"><g class="fin"></g><rect class="liq" x="-60" y="0" width="120" height="0" fill="#b7e4c7" fill-opacity=".55"/><line class="surf" x1="-60" x2="60" y1="0" y2="0" stroke="#86c99a" stroke-width="2" opacity="0"/><g class="bub"></g></g>
+            <path d="M-58 -2 Q-60 1 -54 1 L54 1 Q60 1 58 -2 L18 -100 L18 -150 L23 -154 L-23 -154 L-18 -150 L-18 -100 Z" fill="none" stroke="#8fb3cc" stroke-width="3"/>
+            <path d="M-40 -14 L-8 -94" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+            ${[0,1,2].map(i=>`<line x1="${-46+i*7}" x2="${-38+i*7}" y1="${-18-i*20}" y2="${-18-i*20}" stroke="#8fb3cc" stroke-width="2"/>`).join('')}</g>
+          <g data-it="acid"><rect x="-24" y="-92" width="48" height="92" rx="9" fill="#7a4a1d" fill-opacity=".88"/><rect x="-9" y="-106" width="18" height="16" fill="#7a4a1d" fill-opacity=".88"/><rect class="acap" x="-12" y="-117" width="24" height="12" rx="2" fill="#1f2937"/>
+            <rect x="-19" y="-74" width="38" height="36" rx="3" fill="#fff8e6"/><text x="0" y="-58" class="vltag">HCl</text><text x="0" y="-45" class="vltag sm">10%</text>
+            <path d="M-17 -88 L-17 -8" stroke="#fff" stroke-width="3" opacity=".25"/></g>
+          <g data-it="lamp"><path d="M-42 0 Q-49 -40 -20 -52 L-11 -56 L-11 -66 L11 -66 L11 -56 L20 -52 Q49 -40 42 0 Z" fill="#e8f4ff" fill-opacity=".55" stroke="#8fb3cc" stroke-width="3"/>
+            <g clip-path="url(#vlLampClip)"><rect x="-50" y="-26" width="100" height="26" fill="#c4b5fd" fill-opacity=".6"/></g>
+            <rect x="-13" y="-74" width="26" height="9" rx="2" fill="#9ca3af"/><rect x="-3" y="-86" width="6" height="13" rx="2" fill="#f5f5f4" stroke="#d6d3d1"/>
+            ${FLAME}
+            <g class="lcap" data-cap="1"><path d="M-17 -64 L-15 -98 Q0 -108 15 -98 L17 -64 Z" fill="#e8f4ff" fill-opacity=".7" stroke="#8fb3cc" stroke-width="3"/></g></g>
+          <g data-it="matchbox"><rect x="-30" y="-22" width="60" height="22" rx="3" fill="#b45309"/><rect x="-30" y="-6" width="60" height="6" fill="#7c2d12"/><rect x="-22" y="-19" width="44" height="11" rx="2" fill="#fde68a"/><text x="0" y="-10.5" class="vltag xs">Сіріңке</text></g>
+          <g data-it="tongs"><path d="M-62 -6 L52 -14 M-62 -18 L52 -14" stroke="#64748b" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="-62" cy="-12" r="7" fill="none" stroke="#64748b" stroke-width="4"/></g>
+          <g data-it="bone1">${boneMk('bn')}</g>
+          <g data-it="bone2"><path class="tg" d="M-150 46 L-30 4 M-150 34 L-30 -4" stroke="#64748b" stroke-width="5" stroke-linecap="round" fill="none" style="display:none"/>${boneMk('bn')}<g class="smk"></g></g>
+          <g data-it="match" style="display:none"><line x1="0" y1="0" x2="0" y2="-46" stroke="#e7c08a" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-47" r="4.5" fill="#7f1d1d"/><g class="mfl"><path d="M0 -70 C 6 -62 7 -55 0 -50 C -7 -55 -6 -62 0 -70Z" fill="url(#vlFl)"/></g></g>
+          <g class="vlstream" style="display:none"><line stroke="#a7e3c0" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/></g>
+          <g class="vlfrag"></g>
+        </g>
+      </svg>
+    </div>
+    <aside class="vlside">
+      <div class="vlbar"><span>Жылдамдық</span><div class="seg2 vlsp">${[[1,'×1'],[4,'×4'],[20,'×20']].map(([v,l],i)=>`<button data-sp="${v}" aria-pressed="${i===0}">${l}</button>`).join('')}</div><button class="sbtn" id="vlFull" type="button">⛶ Толық экран</button><button class="sbtn" id="vlReset" type="button">↺ Қайта бастау</button></div>
+      <div class="vlexp"><h4>1-тәжірибе. Қышқылмен әсер ету</h4><ol id="vlS1"></ol>
+        <div class="vltimer" id="vlT1"><span class="tl">⏱ Таймер</span><b>00:00</b><span class="of">/ 24:00 сағ</span><button type="button" class="vlpause" data-t="1">⏸</button><i><em></em></i></div></div>
+      <div class="vlexp"><h4>2-тәжірибе. Күйдіру</h4><ol id="vlS2"></ol>
+        <div class="vltimer" id="vlT2"><span class="tl">⏱ Таймер</span><b>00:00</b><span class="of">/ 10:00 мин</span><button type="button" class="vlpause" data-t="2">⏸</button><i><em></em></i></div></div>
+      <div class="vlexp"><h4>Бақылау журналы</h4><ul class="vljr" id="vlJr"><li class="muted">Сүйектерді табақта басып, иіп көріңіз — нәтижесі осында жазылады.</li></ul></div>
+      <p class="vlsafe">⚠️ Шын зертханада қышқылмен қолғап пен қорғаныш көзілдірігін киіп жұмыс істеңіз. Спиртшамды үрлеп өшірмейді — қақпағымен жабады.</p>
+    </aside>
+  </div>`;
+  const svg=host.querySelector('svg'), hintEl=host.querySelector('#vlHint');
+  const IT={}; host.querySelectorAll('[data-it]').forEach(g=>IT[g.dataset.it]=g);
+  const lbl=k=>host.querySelector(`[data-lbl="${k}"]`);
+  const S1=['Колбаны сөреден алып, үстелге қойыңыз','Колбаға 10% тұз қышқылын құйыңыз','1-сүйекті қышқылға салыңыз','Таймер: 24 сағат күтіңіз','Сүйекті шығарып, 1-табаққа қойыңыз','1-сүйекті басып, иіп көріңіз'];
+  const S2=['Спиртшамды үстелге қойыңыз','Қақпағын алыңыз (спиртшамды басыңыз)','Сіріңкені жағып, білтеге апарыңыз','2-сүйекті қысқашпен ұстаңыз (қысқашты сүйекке апарыңыз)','Сүйекті жалынға ұстаңыз — 10 минут','Сүйекті 2-табаққа қойыңыз','Спиртшамды қақпағымен өшіріңіз','2-сүйекті басып көріңіз'];
+  let st, speed=1, sel=null, busy=false, raf=0, last=0, matchTimer=0;
+  const P={}; // ағымдағы орындар
+  function reset(){
+    st={ flask:'shelf', poured:false, bone1:'shelf', acidT:0, acidRun:false, lamp:'shelf', capOff:false, lit:false, match:false, tongs:false, bone2:'shelf', fireT:0, done:{}, bent:{} };
+    Object.keys(HOME).forEach(k=>P[k]=[...HOME[k]]);
+    P.match=[0,0]; sel=null; busy=false; clearTimeout(matchTimer);
+    IT.bone0.querySelector('.bn').style.transform=''; IT.bone2.style.display=''; IT.bone1.style.display='';
+    host.querySelector('.vlfrag').innerHTML=''; host.querySelector('.bub').innerHTML=''; host.querySelector('.fin').innerHTML=''; IT.bone2.querySelector('.smk').innerHTML='';
+    host.querySelector('#vlJr').innerHTML='<li class="muted">Сүйектерді табақта басып, иіп көріңіз — нәтижесі осында жазылады.</li>';
+    [IT.bone0,IT.bone1,IT.bone2].forEach(g=>setBone(g,0,BONE_C,BONE_O));
+    hint('Сөредегі заттарды тышқанмен (саусақпен) сүйреп, үстелге апарыңыз. Немесе затты басып, сосын баратын жерін басыңыз.');
+    draw();
+  }
+  // ---- сүйек пішіні: k=0 түзу, k=1 иілген
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  function setBone(g,k,c,o,op){
+    const ex=lerp(34,13,k), cy=lerp(0,-78,k), cx=lerp(12,64,k);
+    const d=`M${-ex} 0 C ${-cx} ${cy} ${cx} ${cy} ${ex} 0`;
+    const b=g.querySelector('.bn'); b.querySelector('.bo').setAttribute('d',d); b.querySelector('.bi').setAttribute('d',d);
+    b.querySelector('.bo').setAttribute('stroke',o); b.querySelector('.bi').setAttribute('stroke',c);
+    const ks=b.querySelectorAll('.k'); [[-ex,-5],[-ex,5],[ex,-5],[ex,5]].forEach(([x,y],i)=>{ ks[i].setAttribute('cx',x+(i<2?-3:3)); ks[i].setAttribute('cy',y); ks[i].setAttribute('fill',c); ks[i].setAttribute('stroke',o); ks[i].setAttribute('stroke-width',2); });
+    b.style.opacity=op==null?1:op;
+  }
+  const mix=(a,b,t)=>{ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a),B=p(b); return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],Math.max(0,Math.min(1,t)))).toString(16).padStart(2,'0')).join(''); };
+  // ---- көрініс
+  function place(k){ const g=IT[k]; if(!g||!P[k]) return; g.setAttribute('transform',`translate(${P[k][0]},${P[k][1]})${k==='acid'&&P.acidRot?` rotate(${P.acidRot} 0 -50)`:''}`); }
+  function draw(){
+    ['flask','acid','lamp','matchbox','tongs','bone1','bone2','match'].forEach(place);
+    IT.flask.style.display=''; IT.bone1.style.display = st.bone1==='flask'?'none':'';
+    IT.tongs.style.display = st.tongs?'none':'';
+    IT.bone2.querySelector('.tg').style.display = st.tongs?'':'none';
+    IT.match.style.display = st.match?'':'none';
+    IT.lamp.querySelector('.flame').style.display = st.lit?'':'none';
+    const cap=IT.lamp.querySelector('.lcap'); cap.setAttribute('transform', st.capOff?'translate(78,64) rotate(8)':'');
+    ['flask','acid','lamp','bone1','bone2','tongs'].forEach(k=>{ const l=lbl(k); if(l) l.style.display = (P[k][0]===HOME[k][0]&&P[k][1]===HOME[k][1]&&!(k==='bone2'&&st.tongs)&&!(k==='tongs'&&st.tongs))?'':'none'; });
+    host.querySelector('[data-spot="A"]').style.display = st.flask==='A'?'none':''; host.querySelector('[data-spot="B"]').style.display = st.lamp==='B'?'none':'';
+    Object.values(IT).forEach(g=>g.removeAttribute('filter')); if(sel&&IT[sel]) IT[sel].setAttribute('filter','url(#vlGlow)');
+    Object.values(IT).forEach(g=>g.classList.toggle('can', canDrag(g.dataset.it)));
+    steps();
+  }
+  function steps(){
+    const d1=[st.flask==='A', st.poured, st.bone1!=='shelf', st.acidT>=1440, st.bone1==='dish1', !!st.bent.b1];
+    const d2=[st.lamp==='B', st.capOff||st.done.off, st.lit||st.done.lit, st.tongs, st.fireT>=10, st.bone2==='dish2', st.done.off, !!st.bent.b2];
+    const li=(arr,done)=>{ const cur=done.indexOf(false); return arr.map((s,i)=>`<li class="${done[i]?'ok':i===cur?'cur':''}">${s}</li>`).join(''); };
+    host.querySelector('#vlS1').innerHTML=li(S1,d1); host.querySelector('#vlS2').innerHTML=li(S2,d2);
+    timers();
+  }
+  function timers(){
+    const t1=host.querySelector('#vlT1'), t2=host.querySelector('#vlT2');
+    const h=Math.floor(st.acidT/60), m=Math.floor(st.acidT%60);
+    t1.querySelector('b').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; t1.querySelector('em').style.width=(st.acidT/1440*100)+'%';
+    t1.classList.toggle('on', st.bone1==='flask'&&st.acidT<1440); t1.querySelector('.vlpause').textContent = st.acidRun?'⏸':'▶';
+    const fm=Math.floor(st.fireT), fs=Math.floor((st.fireT%1)*60);
+    t2.querySelector('b').textContent=`${String(fm).padStart(2,'0')}:${String(fs).padStart(2,'0')}`; t2.querySelector('em').style.width=(st.fireT/10*100)+'%';
+    t2.classList.toggle('on', st.bone2==='fire'&&st.fireT<10); t2.querySelector('.vlpause').textContent = st.fireRun===false?'▶':'⏸';
+    const wt=host.querySelector('#vlWt'), wl=host.querySelector('#vlWl');
+    if(st.bone2==='fire'){ wt.textContent=t2.querySelector('b').textContent; wl.textContent='КҮЙДІРУ · мин:сек'; }
+    else if(st.bone1==='flask'){ wt.textContent=t1.querySelector('b').textContent; wl.textContent='ҚЫШҚЫЛ · сағ:мин'; }
+    else { wt.textContent='--:--'; wl.textContent='ТАЙМЕР'; }
+  }
+  function hint(t,warn){ hintEl.innerHTML=t; hintEl.classList.toggle('warn',!!warn); }
+  function journal(html){ const j=host.querySelector('#vlJr'); const m=j.querySelector('.muted'); if(m) m.remove(); const li=document.createElement('li'); li.innerHTML=html; j.append(li); }
+  // ---- анимация көмекшісі
+  const tween=(ms,fn)=>new Promise(res=>{ const t0=performance.now(); const f=now=>{ const t=Math.min(1,(now-t0)/ms); fn(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2); if(t<1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  async function moveTo(k,x,y,ms=450){ const [x0,y0]=P[k]; await tween(ms,t=>{ P[k]=[lerp(x0,x,t),lerp(y0,y,t)]; place(k); }); P[k]=[x,y]; place(k); }
+  const goHome=k=>moveTo(k,...HOME[k],350);
+  // ---- не сүйретуге болады
+  function canDrag(k){
+    if(busy) return false;
+    switch(k){
+      case 'flask': return st.flask==='shelf';
+      case 'acid': return !st.poured;
+      case 'bone1': return st.bone1==='shelf' || (st.bone1==='flask'&&st.acidT>=1440);
+      case 'lamp': return st.lamp==='shelf';
+      case 'matchbox': return !st.match;
+      case 'match': return st.match;
+      case 'tongs': return !st.tongs;
+      case 'bone2': return st.bone2==='shelf' || st.bone2==='tongs' || (st.bone2==='fire'&&st.fireT>=10);
+      default: return false;
+    }
+  }
+  const near=(p,q,r)=>Math.hypot(p[0]-q[0],p[1]-q[1])<r;
+  const inBox=(p,x0,y0,x1,y1)=>p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1;
+  // ---- тастау ережелері
+  async function drop(k,pt){
+    const F=P.flask, L=P.lamp;
+    const onFlask=inBox(pt,F[0]-75,F[1]-180,F[0]+75,F[1]+20), onLampFlame=st.lamp==='B'&&inBox(pt,L[0]-70,L[1]-200,L[0]+70,L[1]-60), onLamp=inBox(pt,L[0]-70,L[1]-130,L[0]+70,L[1]+20);
+    busy=true;
+    try{
+    if(k==='flask'){ if(near(pt,[SPOT.A[0],SPOT.A[1]-60],130)||near(pt,SPOT.A,110)){ await moveTo('flask',...SPOT.A); st.flask='A'; hint('Жақсы! Енді <b>тұз қышқылын</b> колбаға апарып құйыңыз.'); } else await goHome(k); }
+    else if(k==='acid'){
+      if(st.flask==='A'&&onFlask){ await pour(); }
+      else { if(onFlask) hint('Алдымен колбаны үстелге қойыңыз.',true); await goHome(k); }
+    }
+    else if(k==='bone1'){
+      if(st.bone1==='shelf'&&onFlask&&st.flask==='A'){
+        if(!st.poured){ hint('Алдымен колбаға қышқыл құйыңыз.',true); await goHome(k); }
+        else { await moveTo('bone1',F[0],F[1]-175,300); await moveTo('bone1',F[0],F[1]-14,500); st.bone1='flask'; st.acidRun=true; drawInside(); hint('Сүйек қышқылға салынды. Көпіршіктер — сүйектегі кальций тұздарының қышқылмен әрекеттесуінен бөлінген <b>көмірқышқыл газы</b>. Таймер іске қосылды (24 сағат).'); }
+      } else if(st.bone1==='flask'&&near(pt,SPOT.dish1,110)){ await moveTo('bone1',SPOT.dish1[0],BENCH-8); st.bone1='dish1'; hint('Сүйек 1-табақта. Енді оны <b>басып</b>, иіп көріңіз.'); }
+      else if(st.bone1==='flask'){ await moveTo('bone1',F[0],F[1]-14,300); IT.bone1.style.display='none'; hint('Сүйекті 1-табаққа апарыңыз.',true); }
+      else { if(onFlask&&st.flask!=='A') hint('Алдымен колбаны үстелге қойып, қышқыл құйыңыз.',true); await goHome(k); }
+    }
+    else if(k==='lamp'){ if(near(pt,[SPOT.B[0],SPOT.B[1]-40],130)){ await moveTo('lamp',...SPOT.B); st.lamp='B'; hint('Спиртшамның <b>қақпағын</b> алу үшін оны басыңыз.'); } else await goHome(k); }
+    else if(k==='match'){
+      const wick=[L[0],L[1]-86], head=[P.match[0],P.match[1]-47];
+      if(st.lamp==='B'&&(near(head,wick,55)||onLamp||onLampFlame)){
+        if(!st.capOff){ hint('Алдымен спиртшамның қақпағын алыңыз!',true); }
+        else { await moveTo('match',L[0]+6,L[1]-40,300); st.lit=true; st.done.lit=true; st.match=false; clearTimeout(matchTimer); if(st.bone2==='fire') st.fireRun=true;
+          hint('Спиртшам жанды! 🔥 Енді <b>қысқашты</b> 2-сүйекке апарып, сүйекті ұстаңыз.'); }
+      }
+    }
+    else if(k==='matchbox'){ /* қорап өз орнында */ await goHome(k); }
+    else if(k==='tongs'){ if(st.bone2==='shelf'&&near(pt,P.bone2,90)){ st.tongs=true; st.bone2='tongs'; P.tongs=[...HOME.tongs]; hint('Сүйек қысқашпен ұсталды. Енді оны <b>жалынға</b> апарыңыз.'); } else await goHome(k); }
+    else if(k==='bone2'){
+      if(st.bone2==='fire'){ if(near(pt,SPOT.dish2,120)){ await moveTo('bone2',SPOT.dish2[0],BENCH-8); st.bone2='dish2'; st.tongs=false; P.tongs=[...HOME.tongs]; hint(st.lit?'Енді спиртшамды <b>қақпағымен</b> жабыңыз (қақпақты басыңыз).':'2-сүйекті басып көріңіз.'); } else await moveTo('bone2',L[0],L[1]-138,300); }
+      else if(onLampFlame||onLamp){
+        if(!st.tongs){ hint('Ыстық! Сүйекті қолмен ұстамаңыз — алдымен <b>қысқашты</b> сүйекке апарыңыз.',true); await goHome(k); }
+        else if(!st.lit){ hint('Алдымен спиртшамды жағыңыз.',true); await moveTo('bone2',...HOME.bone2); st.bone2='tongs'; }
+        else { await moveTo('bone2',L[0],L[1]-138); st.bone2='fire'; st.fireRun=true; hint('Сүйек жалында күйіп жатыр. Алдымен органикалық заты (оссеин) жанып, сүйек <b>қарайып</b>, түтін шығады; соңында <b>ақшыл</b> түсті болады.'); }
+      } else { if(st.tongs){ await moveTo('bone2',...HOME.bone2); } else await goHome(k); }
+    }
+    } finally { busy=false; sel=null; draw(); }
+  }
+  async function pour(){
+    const F=P.flask, mouth=[0,-112], c=[0,-50], ang=-118*Math.PI/180;
+    const rx=(mouth[0]-c[0])*Math.cos(ang)-(mouth[1]-c[1])*Math.sin(ang)+c[0], ry=(mouth[0]-c[0])*Math.sin(ang)+(mouth[1]-c[1])*Math.cos(ang)+c[1];
+    const tx=F[0]+16-rx, ty=F[1]-178-ry;
+    IT.acid.querySelector('.acap').style.display='none';
+    await moveTo('acid',tx,ty,500);
+    await tween(350,t=>{ P.acidRot=-118*t; place('acid'); });
+    const sg=host.querySelector('.vlstream'), ln=sg.querySelector('line'); sg.style.display='';
+    const liq=IT.flask.querySelector('.liq'), surf=IT.flask.querySelector('.surf');
+    let off=0;
+    await tween(1600,t=>{ const lv=60*t; liq.setAttribute('y',-lv); liq.setAttribute('height',lv); surf.setAttribute('y1',-lv); surf.setAttribute('y2',-lv); surf.setAttribute('opacity',t>0?1:0);
+      ln.setAttribute('x1',F[0]+16); ln.setAttribute('y1',F[1]-178); ln.setAttribute('x2',F[0]+4); ln.setAttribute('y2',F[1]-lv); off-=4; ln.setAttribute('stroke-dashoffset',off); });
+    sg.style.display='none';
+    await tween(300,t=>{ P.acidRot=-118*(1-t); place('acid'); }); P.acidRot=0;
+    IT.acid.querySelector('.acap').style.display='';
+    await goHome('acid'); st.poured=true;
+    hint('Колбаға 10% тұз қышқылы құйылды. Енді <b>1-сүйекті</b> колбаға салыңыз.');
+  }
+  function drawInside(){ const fin=host.querySelector('.fin'); fin.innerHTML = st.bone1==='flask'?`<g transform="translate(0,-14) rotate(-6) scale(.85)">${boneMk('bn')}</g>`:''; if(st.bone1==='flask') setBone(fin, st.acidT/1440*0, BONE_C, BONE_O); }
+  // ---- сүйреу (pointer)
+  const svgPt=e=>{ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x,q.y]; };
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{
+    if(busy) return;
+    const g=e.target.closest('[data-it]'), pt=svgPt(e);
+    if(e.target.closest('[data-cap]')&&st.lamp==='B'){ e.preventDefault(); toggleCap(); return; }
+    if(g&&g.dataset.it==='lamp'&&st.lamp==='B'&&!st.capOff&&!st.lit){ e.preventDefault(); toggleCap(); return; }
+    if(g&&(g.dataset.it==='bone0'||(g.dataset.it==='bone1'&&st.bone1==='dish1')||(g.dataset.it==='bone2'&&st.bone2==='dish2'))){ e.preventDefault(); test(g.dataset.it); return; }
+    if(g&&g.dataset.it==='flask'&&st.bone1==='flask'&&canDrag('bone1')){ P.bone1=[P.flask[0],P.flask[1]-14]; place('bone1'); }
+    const gk = (g&&g.dataset.it==='flask'&&st.bone1==='flask'&&canDrag('bone1')) ? 'bone1' : g&&g.dataset.it;
+    if(g&&canDrag(gk)){
+      e.preventDefault(); let k=gk;
+      if(k==='matchbox'){ strike(); k='match'; P.match=[pt[0],pt[1]+30]; place('match'); }
+      if(k==='bone1'&&st.bone1==='flask'){ IT.bone1.style.display=''; host.querySelector('.fin').innerHTML=''; }
+      drag={k, off:[P[k][0]-pt[0],P[k][1]-pt[1]], start:pt, moved:false}; svg.setPointerCapture(e.pointerId);
+      // жоғарғы қабатқа
+      IT[k].parentNode.appendChild(IT[k]);
+      return;
+    }
+    // басу-басу режимі: таңдалған затты осы жерге тастау
+    if(sel){ const k=sel; sel=null; drop(k,pt); }
+  });
+  svg.addEventListener('pointermove',e=>{ if(!drag) return; const pt=svgPt(e); if(!drag.moved&&Math.hypot(pt[0]-drag.start[0],pt[1]-drag.start[1])>6) drag.moved=true; if(drag.moved){ P[drag.k]=[pt[0]+drag.off[0],pt[1]+drag.off[1]]; place(drag.k); } });
+  const end=e=>{ if(!drag) return; const d=drag; drag=null; const pt=svgPt(e);
+    if(!d.moved){ // басу: таңдау
+      if(d.k==='bone1'&&st.bone1==='flask'){ IT.bone1.style.display='none'; drawInside(); }
+      sel = sel===d.k?null:d.k; hint(sel?`<b>${NAMES[d.k]||'Сіріңке'}</b> таңдалды — енді оны апаратын жерді басыңыз.`:hintEl.innerHTML); draw(); return; }
+    drop(d.k,pt); };
+  svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end);
+  function strike(){ st.match=true; clearTimeout(matchTimer); IT.match.style.display=''; P.match=[P.matchbox[0]+50,P.matchbox[1]+2]; place('match');
+    hint('Сіріңке жанды! Оны тез <b>спиртшамның білтесіне</b> апарыңыз.');
+    matchTimer=setTimeout(()=>{ if(st.match){ st.match=false; if(sel==='match') sel=null; hint('Сіріңке сөніп қалды. Сіріңке қорабын қайта басыңыз.',true); draw(); } },9000); draw(); }
+  async function toggleCap(){
+    if(!st.capOff){ st.capOff=true; st.lit=false; hint(st.done.lit&&st.bone2==='dish2'?'':'Қақпақ алынды. Енді <b>сіріңке қорабын</b> басып, сіріңкені жағыңыз.'); }
+    else { st.capOff=false; if(st.lit){ st.lit=false; st.done.off=true; if(st.bone2==='fire') st.fireRun=false; hint(st.bone2==='fire'&&st.fireT<10?'Спиртшам өшірілді — сүйек әлі толық күйген жоқ. Қайта жағыңыз.':'Спиртшам дұрыс өшірілді ✓ (қақпағымен жабылды). Енді 2-сүйекті басып көріңіз.', st.bone2==='fire'&&st.fireT<10); } else hint('Қақпақ жабылды.'); }
+    draw();
+  }
+  // ---- сүйектерді сынау
+  async function test(k){
+    if(busy) return; busy=true; const g=IT[k];
+    if(k==='bone0'){
+      const b=g.querySelector('.bn'); await tween(700,t=>{ b.style.transform=`rotate(${Math.sin(t*Math.PI*6)*3}deg)`; }); b.style.transform='';
+      hint('Қалыпты сүйек иілмейді — ол <b>берік әрі серпімді</b>: онда органикалық та, бейорганикалық та заттар бар.');
+      if(!st.bent.b0){ st.bent.b0=1; journal('<b>Қалыпты сүйек:</b> иілмейді, берік әрі серпімді — органикалық + бейорганикалық заттар.'); }
+    } else if(k==='bone1'){
+      const c='#f5ecd6', o='#d8c6a0';
+      await tween(900,t=>setBone(g,t,c,o,.85)); await new Promise(r=>setTimeout(r,500)); await tween(900,t=>setBone(g,1-t,c,o,.85));
+      hint('Қышқылда ұсталған сүйек <b>оңай иіледі</b>, тіпті түйін түюге болады: кальций тұздары еріп кетті, тек органикалық зат — <b>оссеин</b> қалды.');
+      if(!st.bent.b1){ st.bent.b1=1; journal('<b>1-сүйек (қышқылда):</b> оңай иіледі — тұздар еріген, тек органикалық зат (оссеин) қалды.'); }
+    } else if(k==='bone2'){
+      if(st.bent.b2){ busy=false; return; }
+      g.querySelector('.bn').style.display='none'; const fr=host.querySelector('.vlfrag'); const [x,y]=P.bone2;
+      const parts=Array.from({length:14},(_,i)=>({x:x-34+i*5+Math.random()*4, y:y+Math.random()*6-3, vx:(Math.random()-.5)*2.2, vy:-Math.random()*2.5, r:2+Math.random()*4, s:Math.random()*360}));
+      fr.innerHTML=parts.map(p=>`<rect width="${p.r*2}" height="${p.r*1.4}" rx="1" fill="#f5f5f3" stroke="#9ca3af"/>`).join('');
+      const els=[...fr.children];
+      await tween(900,t=>{ parts.forEach((p,i)=>{ const yy=Math.min(BENCH+2-p.r, p.y+p.vy*t*40+t*t*60); els[i].setAttribute('transform',`translate(${p.x+p.vx*t*40},${yy}) rotate(${p.s+t*90})`); }); });
+      hint('Күйдірілген сүйек <b>морт сынып, үгітіледі</b>: органикалық заты жанып кетті, тек бейорганикалық заттар — <b>кальций тұздары</b> қалды.');
+      st.bent.b2=1; journal('<b>2-сүйек (күйдірілген):</b> морт сынып үгітіледі — органикалық зат жанып кеткен, тек минерал тұздар қалды.');
+    }
+    if(st.bent.b0&&st.bent.b1&&st.bent.b2) journal('<b>Қорытынды:</b> сүйектің қаттылығын минерал тұздар, серпімділігін органикалық зат (оссеин) береді. Екеуі бірге болғанда ғана сүйек берік.');
+    busy=false; draw();
+  }
+  // ---- уақыт және эффектілер
+  let bubT=0, smkT=0;
+  function frame(now){
+    raf=requestAnimationFrame(frame); if(!host.isConnected){ cancelAnimationFrame(raf); return; }
+    const dt=Math.min(.1,(now-(last||now))/1000); last=now;
+    // 1-тәжірибе
+    if(st.bone1==='flask'&&st.acidRun&&st.acidT<1440){ st.acidT=Math.min(1440,st.acidT+dt*30*speed); if(st.acidT>=1440){ st.acidRun=false; hint('24 сағат өтті ✓ Сүйекті колбадан шығарып, <b>1-табаққа</b> апарыңыз.'); draw(); } else timers(); }
+    const p1=st.acidT/1440;
+    if(st.bone1==='flask'){ const fin=host.querySelector('.fin'); if(fin.firstChild) setBone(fin,0,mix(BONE_C,'#f6eed9',p1),mix(BONE_O,'#d8c6a0',p1),1-.15*p1); }
+    if(st.bone1!=='shelf') setBone(IT.bone1,0,mix(BONE_C,'#f5ecd6',p1),mix(BONE_O,'#d8c6a0',p1),1-.15*p1);
+    const bub=host.querySelector('.bub');
+    if(st.bone1==='flask'&&p1<1&&st.acidRun){ bubT+=dt*(28*(1-p1)+3)*Math.min(4,speed); while(bubT>1){ bubT--; const c=document.createElementNS(NS,'circle'); c.setAttribute('r',1.5+Math.random()*2.5); c.setAttribute('fill','none'); c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','1.2'); c.dataset.x=(Math.random()-.5)*50; c.dataset.y=-14; c.dataset.v=20+Math.random()*25; bub.append(c); } }
+    [...bub.children].forEach(c=>{ const y=+c.dataset.y-(+c.dataset.v)*dt; c.dataset.y=y; c.setAttribute('cx',+c.dataset.x+Math.sin(y/6)*1.5); c.setAttribute('cy',y); if(y<-58) c.remove(); });
+    // 2-тәжірибе
+    if(st.bone2==='fire'&&st.lit&&st.fireRun!==false&&st.fireT<10){ st.fireT=Math.min(10,st.fireT+dt*.5*speed); if(st.fireT>=10){ hint('10 минут өтті ✓ Сүйек ақшыл түсті болды. Оны қысқашпен <b>2-табаққа</b> апарыңыз.'); draw(); } else timers(); }
+    const p2=st.fireT/10;
+    const c2 = p2<.5 ? mix(BONE_C,'#2a1d14',p2/.5) : mix('#2a1d14','#f5f5f3',(p2-.5)/.5);
+    const o2 = p2<.5 ? mix(BONE_O,'#120c08',p2/.5) : mix('#120c08','#9ca3af',(p2-.5)/.5);
+    if(!st.bent.b2) setBone(IT.bone2,0,c2,(st.bone2==='fire'&&st.lit&&p2>.25&&p2<.85)?'#f97316':o2);
+    const smk=IT.bone2.querySelector('.smk');
+    if(st.bone2==='fire'&&st.lit&&p2>.03&&p2<.75){ smkT+=dt*10; while(smkT>1){ smkT--; const c=document.createElementNS(NS,'circle'); c.setAttribute('fill','#6b7280'); c.dataset.x=(Math.random()-.5)*40; c.dataset.y=-6; c.dataset.a=.5; c.dataset.r=4; c.setAttribute('filter','url(#vlBlur)'); smk.append(c); } }
+    [...smk.children].forEach(c=>{ const y=+c.dataset.y-40*dt, a=+c.dataset.a-.28*dt, r=+c.dataset.r+10*dt; c.dataset.y=y; c.dataset.a=a; c.dataset.r=r; c.setAttribute('cx',+c.dataset.x+Math.sin(y/10)*4); c.setAttribute('cy',y); c.setAttribute('r',r); c.setAttribute('opacity',Math.max(0,a)); if(a<=0) c.remove(); });
+    // жалын жыпылықтауы
+    if(st.lit){ const s=1+Math.sin(now/90)*.05+Math.random()*.05; IT.lamp.querySelector('.flame').setAttribute('transform',`translate(0,-84) scale(${1+Math.sin(now/130)*.04},${s}) translate(0,84)`); }
+    if(st.match){ IT.match.querySelector('.mfl').setAttribute('transform',`translate(0,-50) scale(1,${1+Math.random()*.15}) translate(0,50)`); }
+  }
+  host.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ speed=+b.dataset.sp; host.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+  host.querySelectorAll('.vlpause').forEach(b=>b.onclick=()=>{ if(b.dataset.t==='1'){ if(st.bone1==='flask'&&st.acidT<1440) st.acidRun=!st.acidRun; } else { if(st.bone2==='fire'&&st.fireT<10){ st.fireRun = st.fireRun===false; } } timers(); });
+  host.querySelector('#vlReset').onclick=()=>{ reset(); };
+  const stage=host.querySelector('.vlstage');
+  const exitF=()=>{ stage.classList.remove('full'); document.body.classList.remove('vlopen'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
+  host.querySelector('#vlFull').onclick=()=>{ stage.classList.add('full'); document.body.classList.add('vlopen'); if(stage.requestFullscreen) stage.requestFullscreen().catch(()=>{}); try{ screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{}); }catch(e){} };
+  host.querySelector('.vlx').onclick=exitF;
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&stage.classList.contains('full')){ stage.classList.remove('full'); document.body.classList.remove('vlopen'); } });
+  reset(); raf=requestAnimationFrame(frame);
 }
 
 function blindCard(host){
