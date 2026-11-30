@@ -12,8 +12,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Анатомия">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -91,7 +89,8 @@ a{color:inherit}
 .menu{max-width:1120px;margin:0 auto;padding:clamp(28px,6vh,64px) 24px 48px}
 .menu h2,.sec h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,48px);letter-spacing:-.02em;line-height:1.05;margin:8px 0 6px}
 .menu .sub{color:var(--muted);margin:0 0 30px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1200px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 .card6{position:relative;text-align:left;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:22px 22px 18px;border-radius:14px;background:var(--panel);
   border:1px solid var(--line);min-height:210px;transition:transform .3s var(--ease),border-color .25s,box-shadow .3s,background-color .5s;
   animation:cardIn .6s var(--ease) backwards}
@@ -594,6 +593,53 @@ body.bsopen{overflow:hidden}
 .crumbs .crumb{color:var(--muted);font-size:13px;padding:4px 8px;margin:0 -4px;border-radius:8px;transition:color .15s,background-color .15s}
 .crumbs .crumb:hover{color:var(--accent);background:var(--chip)}
 @media (max-width:440px){ .brand{font-size:15.5px;gap:8px} .top{padding-left:14px;padding-right:14px;gap:10px} }
+
+.anim{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.anstage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 10px 14px}
+.ansvg{width:100%;height:auto;display:block}
+.ansvg .obox{fill:color-mix(in srgb,var(--chip) 70%,transparent);stroke:var(--line);stroke-width:2}
+.ansvg .olab{font:700 15px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.ansvg .organ.dim{opacity:.35}
+.ansvg .hshape{fill:color-mix(in srgb,#e11d48 10%,var(--panel));stroke:color-mix(in srgb,#e11d48 45%,var(--line));stroke-width:2.5}
+.ansvg .ch{stroke-width:2}.ansvg .ch.ven{fill:color-mix(in srgb,#3b6fd8 18%,var(--panel));stroke:#3b6fd8}.ansvg .ch.art{fill:color-mix(in srgb,#d7263d 16%,var(--panel));stroke:#d7263d}
+.ansvg .septum{stroke:color-mix(in srgb,#e11d48 50%,var(--line));stroke-width:5;stroke-linecap:round}
+.ansvg .chl{font:700 13px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.ansvg .vseg{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;opacity:.32;transition:opacity .3s,stroke-width .3s}
+.ansvg .vseg.art{stroke:#d7263d}.ansvg .vseg.ven{stroke:#3b6fd8}.ansvg .vseg.lung{stroke:url(#gLung)}.ansvg .vseg.body{stroke:url(#gBody)}
+.ansvg .vseg.cap{stroke-width:9}
+.ansvg .vseg.dim{opacity:.08}.ansvg .vseg.focus{opacity:.65;stroke-width:18}
+.ansvg .bdot{stroke:#fff;stroke-width:1.5}
+.ansvg .vlab{font:600 14px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.anlegend{display:flex;gap:18px;justify-content:center;font-size:13px;color:var(--muted);margin-top:4px}
+.anlegend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.anlegend .dot.art{background:#d7263d}.anlegend .dot.ven{background:#3b6fd8}
+.anside{display:grid;gap:12px}
+.anmode button{flex:1;justify-content:center}
+.ansteps{display:grid;gap:6px}
+.anstep{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.anstep .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-weight:700;font-size:12.5px}
+.anstep:hover{border-color:var(--accent)}
+.anstep.on{border-color:transparent;background:linear-gradient(135deg,color-mix(in srgb,#e11d48 12%,var(--panel)),color-mix(in srgb,#7c3aed 12%,var(--panel)))}.anstep.on .n{background:var(--grad);color:#fff}
+.gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 10px}
+.gsearch{flex:1 1 280px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font:inherit;font-size:15.5px;color:var(--ink)}
+.gsearch:focus{outline:2px solid var(--accent);outline-offset:1px}
+.gcount{color:var(--muted);font-size:14px}
+.galpha{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 18px}
+.galpha button{min-width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;padding:0 6px}
+.galpha button:disabled{opacity:.3}
+.galpha button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.gletter{font-family:var(--serif,inherit);font-size:30px;margin:26px 0 8px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.gitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.gitem h4{margin:0;font-size:17px}
+.gitem .gru{font-size:13.5px;color:var(--muted)}
+.gitem .gru i{color:var(--ink);opacity:.75}
+.gitem p{margin:0;font-size:14.5px;line-height:1.55}
+.gitem a{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:10px;padding:4px 10px;margin-top:auto;line-height:1.35}
+.gitem a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.gitem mark{background:color-mix(in srgb,#facc15 55%,transparent);color:inherit;border-radius:3px}
+@media (max-width:560px){.glist{grid-template-columns:1fr}.gletter{font-size:24px}}
+.ancap{background:linear-gradient(135deg,color-mix(in srgb,#e11d48 8%,var(--panel)),color-mix(in srgb,#7c3aed 8%,var(--panel)));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.6;min-height:120px}
+@media (max-width:900px){ .anim{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -680,7 +726,7 @@ body.bsopen{overflow:hidden}
     <div class="menu">
       <button class="back" data-href="#home"><svg class="ic"><use href="#i-arrow"/></svg>Басты бет</button>
       <h2>Бөлімді таңдаңыз</h2>
-      <p class="sub">Оқу материалдары алты бөлімге топтастырылған.</p>
+      <p class="sub">Оқу материалдары сегіз бөлімге топтастырылған.</p>
       <div class="grid" id="menuGrid"></div>
     </div>
   </section>
@@ -892,6 +938,9 @@ body.bsopen{overflow:hidden}
   <!-- one topic -->
   <section class="page" data-page="topic" hidden><article class="doc" id="topicBody"></article></section>
   <!-- exam -->
+  <section class="page" data-page="anims" hidden><div class="sec wide" id="animsBody"></div></section>
+  <section class="page" data-page="anim" hidden><article class="doc" id="animBody" style="max-width:1180px"></article></section>
+  <section class="page" data-page="glossary" hidden><div class="sec wide" id="glossBody"></div></section>
   <section class="page" data-page="videos" hidden><div class="sec wide" id="videosBody"></div></section>
   <section class="page" data-page="exam" hidden><div class="sec wide" id="examBody"></div></section>
   <!-- generic lab -->
@@ -950,6 +999,8 @@ addEventListener('unhandledrejection', e=>showErr(String(e.reason&&e.reason.mess
 const SECTIONS = [
   { id:'books', icon:'i-book', title:'Кітаптар', text:'Оқулық: Биология, 8-сынып (Атамұра, 2018). Библиографиясы және адам анатомиясы тарауларының мазмұны.', ready:true, badge:'Оқулық' },
   { id:'videos', icon:'i-play', title:'Видеосабақтар', text:'Оқулық тақырыптары бойынша бейнесабақтар. Әр бейне өз тақырыбының бетінде де көрсетіледі.', ready:true, badge:'1 бейне' },
+  { id:'anims', icon:'i-pulse', title:'Анимациялар', text:'Күрделі үдерістер қозғалыспен: қан айналым шеңберлері, жүрек жұмысы, газ алмасу.', ready:true, badge:'Жаңа' },
+  { id:'glossary', icon:'i-book', title:'Терминдер сөздігі', text:'Оқулықтағы терминдер қазақша, орысша және латынша, қысқа анықтамасымен.', ready:true, badge:'Сөздік' },
   { id:'models', icon:'i-cube', title:'3D модельдер', text:'Мүшелерді айналдырып, ішін ашып, әр бөлігін қазақша және латынша атауымен зерттеңіз.', ready:true },
   { id:'labs', icon:'i-flask', title:'Зертханалық жұмыстар', text:'Көру, есту, тері, қан айналым, тыныс алу және тірек-қимыл жүйесіне арналған жұмыстар: нәтижені енгізсеңіз, сайт қорытынды шығарады.', ready:true, badge:'11 жұмыс' },
   { id:'tasks', icon:'i-check', title:'Тапсырмалар', text:'34 тақырып бойынша теориялық материал, негізгі терминдер және сұрақ-жауаптарды жаттау.', ready:true, badge:'34 тақырып' },
@@ -1164,7 +1215,7 @@ const app = $('#app');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pages = [...document.querySelectorAll('.page')];
 
-const CARDC = { books:['#0ea5a4','#2563eb'], videos:['#f97316','#e11d48'], models:['#e11d48','#7c3aed'], labs:['#06b6d4','#6366f1'], tasks:['#22c55e','#0ea5a4'], exam:['#a855f7','#ec4899'] };
+const CARDC = { anims:['#ef4444','#3b82f6'], glossary:['#0ea5a4','#84cc16'], books:['#0ea5a4','#2563eb'], videos:['#f97316','#e11d48'], models:['#e11d48','#7c3aed'], labs:['#06b6d4','#6366f1'], tasks:['#22c55e','#0ea5a4'], exam:['#a855f7','#ec4899'] };
 function buildMenu(){
   $('#menuGrid').innerHTML = SECTIONS.map((s,i)=>`
     <button class="card6${s.ready?' featured':''}" data-href="#${s.id}" style="animation-delay:${i*60}ms;--c1:${(CARDC[s.id]||CARDC.books)[0]};--c2:${(CARDC[s.id]||CARDC.books)[1]}">
@@ -1176,7 +1227,7 @@ function buildMenu(){
 }
 buildMenu();
 
-const CRUMB_HREF = { 'Бөлімдер':'#menu', 'Кітаптар':'#books', 'Видеосабақтар':'#videos', '3D модельдер':'#models', 'Зертханалық жұмыстар':'#labs', 'Тапсырмалар':'#tasks', 'Қосымша бекіту тапсырмалары':'#exam' };
+const CRUMB_HREF = { 'Анимациялар':'#anims', 'Терминдер сөздігі':'#glossary', 'Бөлімдер':'#menu', 'Кітаптар':'#books', 'Видеосабақтар':'#videos', '3D модельдер':'#models', 'Зертханалық жұмыстар':'#labs', 'Тапсырмалар':'#tasks', 'Қосымша бекіту тапсырмалары':'#exam' };
 function crumbs(list){
   $('#crumbs').innerHTML = list.map((c,i)=> (i?'<svg class="ic"><use href="#i-chev"/></svg>':'') + (i===list.length-1 ? `<b>${c}</b>` : CRUMB_HREF[c] ? `<button class="crumb" data-href="${CRUMB_HREF[c]}">${c}</button>` : `<span>${c}</span>`)).join('');
 }
@@ -1196,6 +1247,9 @@ function route(force){
   else if(/^topic-\d+$/.test(h)) page='topic';
   else if(h==='exam') page='exam';
   else if(h==='videos' || h==='sources') page='videos';
+  else if(h==='anims') page='anims';
+  else if(/^anim-[a-z]+$/.test(h)) page='anim';
+  else if(h==='glossary') page='glossary';
   else if(SECTIONS.some(s=>s.id===h)) page='sec';
   pages.forEach(p=>p.hidden = p.dataset.page!==page);
   app.classList.toggle('home', page==='home');
@@ -1215,6 +1269,9 @@ function route(force){
   if(page==='books'){ crumbs(['Бөлімдер','Кітаптар']); renderBooks().catch(e=>showErr(e.message)); }
   if(page==='tasks'){ crumbs(['Бөлімдер','Тапсырмалар']); renderTasks().catch(e=>showErr(e.message)); }
   if(page==='topic'){ crumbs(['Бөлімдер','Тапсырмалар']); renderTopic(+h.slice(6)).catch(e=>showErr(e.message)); }
+  if(page==='anims'){ crumbs(['Бөлімдер','Анимациялар']); renderAnims(); }
+  if(page==='anim') renderAnim(h.slice(5));
+  if(page==='glossary'){ crumbs(['Бөлімдер','Терминдер сөздігі']); renderGlossary().catch(e=>showErr(e.message)); }
   if(page==='videos'){ crumbs(['Бөлімдер','Видеосабақтар']); renderVideos().catch(e=>showErr(e.message)); }
   if(page==='exam'){ crumbs(['Бөлімдер','Қосымша бекіту тапсырмалары']); renderExam().catch(e=>showErr(e.message)); }
   if(page==='lab1'){ crumbs(['Бөлімдер','Зертханалық жұмыстар','№1 Көру өрісі']); lab1.render(); }
@@ -2522,13 +2579,14 @@ async function renderTopic(id){
     <p class="eyebrow">§${t.id} · ${t.sec} · Оқулық, ${t.pages} бет</p>
     <h1 class="dtitle">${esc(t.title)}</h1>
     <p class="lead"><b>Мақсаты:</b> ${esc(t.goal)}</p>
-    <nav class="toc">${th.map((s,i)=>`<button data-jump="t-s${i}">${esc(s[0])}</button>`).join('')}<button data-jump="t-terms">Терминдер</button>${vids.length?'<button data-jump="t-vid">Видеосабақ</button>':''}<button data-jump="t-learn">Жаттау</button></nav>
+    <nav class="toc">${th.map((s,i)=>`<button data-jump="t-s${i}">${esc(s[0])}</button>`).join('')}<button data-jump="t-terms">Терминдер</button>${ANIMS.filter(a=>a.topic===t.id).map(a=>`<button data-jump="t-anim-${a.id}">Анимация</button>`).join('')}${vids.length?'<button data-jump="t-vid">Видеосабақ</button>':''}<button data-jump="t-learn">Жаттау</button></nav>
     <section class="dsec theory"><h2><span class="n">01</span>Теориялық материал</h2>
       ${th.map((s,i)=>`<div class="tsub" id="t-s${i}"><h3>${esc(s[0])}</h3>${s.slice(1).map(x=>x.startsWith('•')?`<ul>${x.split('•').filter(y=>y.trim()).map(y=>`<li>${y.trim()}</li>`).join('')}</ul>`:`<p>${x}</p>`).join('')}</div>`).join('') || '<p class="small">Теориялық материал дайындалуда.</p>'}
     </section>
     <section class="dsec" id="t-terms"><h2><span class="n">02</span>Негізгі терминдер</h2>
       <div class="terms">${t.terms.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
     </section>
+    ${ANIMS.filter(a=>a.topic===t.id).map(a=>`<section class="dsec" id="t-anim-${a.id}"><h2><span class="n">▶</span>Анимация: ${a.title}</h2><div class="tanim" data-anim="${a.id}"></div></section>`).join('')}
     ${vids.length?`<section class="dsec" id="t-vid"><h2><span class="n">03</span>Видеосабақ</h2><div class="vgrid">${vids.map(videoCard).join('')}</div></section>`:''}
     <section class="dsec" id="t-learn"><h2><span class="n">${vids.length?'04':'03'}</span>Сұрақ-жауап: жаттау</h2>
       <p class="small" style="margin:0 0 12px">Үш тәсілдің бірін таңдаңыз: <b>флеш-карталар</b> — сұрақты оқып, жауабын есіңізге түсіріп, карточканы аударыңыз; <b>тест</b> — төрт нұсқаның бірін таңдаңыз; <b>база</b> — барлық сұрақ пен жауаптың тізімі.</p>
@@ -2540,6 +2598,7 @@ async function renderTopic(id){
     </nav>`;
   host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
   wireVideos(host);
+  host.querySelectorAll('[data-anim]').forEach(el=>ANIM_FN[el.dataset.anim](el));
   trainer($('#topicTrainer'), toItems(t), { onScore:pct=>{ const B=best(); B[t.id]=Math.max(pct, B[t.id]||0); store.set('atlas-best',B); } });
 }
 
@@ -2556,6 +2615,128 @@ function wireVideos(root){
     b.replaceWith(f);
   });
 }
+/* ---------- Анимациялар: қан айналым шеңберлері ---------- */
+const ANIMS = [
+  { id:'circ', title:'Қан айналым шеңберлері', topic:23, short:'Қанның үлкен және кіші шеңбер бойымен қозғалысы, жүрек камералары мен қақпақшалары, өкпе мен ұлпалардағы газ алмасу.' },
+];
+function circAnim(host){
+  const SEG = [
+    { id:'ra-rv', c:'heart', d:'M338 282 C 352 305 352 345 362 380' },
+    { id:'pa',    c:'small', d:'M362 380 C 400 392 428 360 428 310 L428 220 C 428 165 385 125 330 112' },
+    { id:'lcap',  c:'small', d:'M330 112 q 20 -34 40 0 q 20 34 40 0 q 20 -34 40 0 q 20 34 40 0 q 20 -34 40 0 q 20 34 40 0' },
+    { id:'pv',    c:'small', d:'M570 112 C 610 140 612 205 585 245 C 570 265 558 272 548 282' },
+    { id:'la-lv', c:'heart', d:'M548 282 C 560 310 556 350 540 380' },
+    { id:'ao',    c:'big',   d:'M540 380 C 500 392 472 360 472 310 L472 220 C 472 170 540 168 610 178 C 670 186 695 215 695 262 L695 480 C 695 525 640 548 570 552' },
+    { id:'bcap',  c:'big',   d:'M570 552 q -20 34 -40 0 q -20 -34 -40 0 q -20 34 -40 0 q -20 -34 -40 0 q -20 34 -40 0 q -20 -34 -40 0' },
+    { id:'vc',    c:'big',   d:'M330 552 C 255 548 205 522 205 470 L205 305 C 205 268 290 262 338 282' },
+  ];
+  const STEPS = [
+    { seg:'vc',    t:'Қуыс веналар → оң жүрекше', d:'Дененің барлық мүшелерінен келген веналық қан (оттегі аз, көмірқышқыл газы көп) жоғарғы және төменгі қуыс веналар арқылы оң жүрекшеге құйылады. Үлкен шеңбер осында аяқталады.' },
+    { seg:'ra-rv', t:'Оң жүрекше → оң қарынша', d:'Жүрекше жиырылып, қанды үшжармалы қақпақша арқылы оң қарыншаға айдайды. Қарынша жиырылғанда қақпақша жабылып, қанның кері ағуына жол бермейді.' },
+    { seg:'pa',    t:'Оң қарынша → өкпе артериясы', d:'Кіші (өкпелік) шеңбер оң қарыншадан басталады. Өкпе артериясымен ВЕНАЛЫҚ қан ағады — бұл артерия деп аталатын, бірақ ішінде веналық қан бар тамыр.' },
+    { seg:'lcap',  t:'Өкпе капиллярлары: газ алмасу', d:'Альвеолаларды торлаған капиллярларда қан көмірқышқыл газын беріп, оттекке қанығады. Веналық қан артериялық қанға айналады.' },
+    { seg:'pv',    t:'Өкпе веналары → сол жүрекше', d:'Оттекке бай АРТЕРИЯЛЫҚ қан өкпе веналары арқылы сол жүрекшеге құйылады. Кіші шеңбер осында аяқталады.' },
+    { seg:'la-lv', t:'Сол жүрекше → сол қарынша', d:'Қан қосжармалы (митральды) қақпақша арқылы сол қарыншаға өтеді. Сол қарыншаның қабырғасы ең қалың — ол қанды бүкіл денеге айдайды.' },
+    { seg:'ao',    t:'Сол қарынша → қолқа', d:'Үлкен шеңбер сол қарыншадан басталады. Ең ірі артерия — қолқа — тармақталып, артериялық қанды өкпеден басқа барлық мүшелерге жеткізеді.' },
+    { seg:'bcap',  t:'Дене капиллярлары: ұлпалардағы газ алмасу', d:'Капиллярларда оттек пен қоректік заттар ұлпаларға өтеді, ал көмірқышқыл газы мен қалдықтар қанға түседі. Артериялық қан веналық қанға айналады.' },
+  ];
+  host.innerHTML = `
+  <div class="anim">
+    <div class="anstage">
+      <svg viewBox="150 30 600 580" class="ansvg" role="img" aria-label="Қан айналымының үлкен және кіші шеңберлері">
+        <defs>
+          <linearGradient id="gLung" x1="0" x2="1"><stop offset="0" stop-color="#3b6fd8"/><stop offset="1" stop-color="#d7263d"/></linearGradient>
+          <linearGradient id="gBody" x1="1" x2="0"><stop offset="0" stop-color="#d7263d"/><stop offset="1" stop-color="#3b6fd8"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <g class="organ" data-z="lung"><rect x="300" y="52" width="300" height="100" rx="40" class="obox"/><text x="450" y="47" class="olab">Өкпе (альвеолалар)</text></g>
+        <g class="organ" data-z="body"><rect x="300" y="510" width="300" height="86" rx="34" class="obox"/><text x="450" y="606" class="olab">Дене мүшелері мен ұлпалары</text></g>
+        <g class="heart" id="anHeart">
+          <path d="M450 228 C 420 205 320 205 318 268 C 316 335 380 390 450 440 C 520 390 584 335 582 268 C 580 205 480 205 450 228 Z" class="hshape"/>
+          <rect x="332" y="250" width="76" height="62" rx="16" class="ch ven"/><rect x="332" y="330" width="76" height="72" rx="18" class="ch ven"/>
+          <rect x="492" y="250" width="76" height="62" rx="16" class="ch art"/><rect x="492" y="330" width="76" height="72" rx="18" class="ch art"/>
+          <line x1="450" y1="245" x2="450" y2="420" class="septum"/>
+        </g>
+        <g id="anSegs">${SEG.map(s=>`<path id="seg-${s.id}" data-c="${s.c}" d="${s.d}" class="vseg ${s.id==='lcap'?'cap lung':s.id==='bcap'?'cap body':['ao','pv','la-lv'].includes(s.id)?'art':'ven'}"/>`).join('')}</g>
+        <g id="anDots"></g>
+        <g class="chlabs">
+          <text x="370" y="276" class="chl">Оң</text><text x="370" y="293" class="chl">жүрекше</text>
+          <text x="370" y="360" class="chl">Оң</text><text x="370" y="377" class="chl">қарынша</text>
+          <text x="530" y="276" class="chl">Сол</text><text x="530" y="293" class="chl">жүрекше</text>
+          <text x="530" y="360" class="chl">Сол</text><text x="530" y="377" class="chl">қарынша</text>
+        </g>
+        <text x="350" y="200" class="vlab">Өкпе артериясы</text>
+        <text x="668" y="128" class="vlab">Өкпе</text><text x="668" y="145" class="vlab">веналары</text>
+        <text x="712" y="380" class="vlab" transform="rotate(90 712 380)">Қолқа</text>
+        <text x="190" y="390" class="vlab" transform="rotate(-90 190 390)">Қуыс веналар</text>
+      </svg>
+      <div class="anlegend"><span><i class="dot art"></i>Артериялық қан (O₂ көп)</span><span><i class="dot ven"></i>Веналық қан (CO₂ көп)</span></div>
+    </div>
+    <div class="anside">
+      <div class="seg2 anmode"><button data-mode="all" aria-pressed="true">Екі шеңбер</button><button data-mode="small">Кіші</button><button data-mode="big">Үлкен</button></div>
+      <div class="btnrow"><button class="sbtn primary" id="anPlay">⏸ Тоқтату</button><label class="fld" style="flex:1">Жылдамдық<input type="range" id="anSpeed" min="0.3" max="2.5" step="0.1" value="1"></label></div>
+      <div class="ansteps">${STEPS.map((s,i)=>`<button class="anstep" data-i="${i}"><span class="n">${i+1}</span><span><b>${s.t}</b></span></button>`).join('')}</div>
+      <div class="ancap" id="anCap">Қадамды таңдаңыз — сол бөлік сызбада ерекшеленіп, түсіндірмесі осында шығады.</div>
+    </div>
+  </div>`;
+  const svg=host.querySelector('.ansvg'), dotsG=host.querySelector('#anDots');
+  const els=SEG.map(s=>({ ...s, el:host.querySelector('#seg-'+s.id) }));
+  let total=0; els.forEach(s=>{ s.len=s.el.getTotalLength(); s.start=total; total+=s.len; });
+  const N=46, dots=[]; for(let i=0;i<N;i++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r','6.5'); c.setAttribute('class','bdot'); dotsG.appendChild(c); dots.push(c); }
+  const ART=[215,38,61], VEN=[59,111,216];
+  const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
+  const colorAt=(s,f)=> s.id==='lcap' ? mix(VEN,ART,f) : s.id==='bcap' ? mix(ART,VEN,f) : ['pv','la-lv','ao'].includes(s.id) ? mix(ART,ART,0) : mix(VEN,VEN,0);
+  let t0=performance.now(), pos=0, speed=1, playing=true, mode='all', focusSeg=null, alive=true;
+  function apply(){
+    els.forEach(s=>{ const on = mode==='all' || s.c===mode || (s.c==='heart' && (mode==='small' ? s.id==='ra-rv' : s.id==='la-lv'));
+      s.el.classList.toggle('dim', !on || (focusSeg && focusSeg!==s.id)); s.el.classList.toggle('focus', focusSeg===s.id); });
+    host.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.mode===mode));
+    host.querySelector('[data-z="lung"]').classList.toggle('dim', mode==='big'); host.querySelector('[data-z="body"]').classList.toggle('dim', mode==='small');
+  }
+  function frame(now){
+    if(!alive) return; if(!host.isConnected){ alive=false; return; }
+    const dt=Math.min(.05,(now-t0)/1000); t0=now; if(playing) pos=(pos+dt*90*speed)%total;
+    const beat = 1 + 0.035*Math.max(0,Math.sin(now/1000*Math.PI*2*1.15*speed))**8;
+    host.querySelector('#anHeart').setAttribute('transform',`translate(450 330) scale(${beat}) translate(-450 -330)`);
+    for(let i=0;i<N;i++){ let L=(pos+i*total/N)%total; let s=els[0]; for(const e of els){ if(L>=e.start && L<e.start+e.len){ s=e; break; } }
+      const f=(L-s.start)/s.len, p=s.el.getPointAtLength(L-s.start); const d=dots[i];
+      d.setAttribute('cx',p.x.toFixed(1)); d.setAttribute('cy',p.y.toFixed(1)); d.setAttribute('fill',colorAt(s,f));
+      d.style.opacity = s.el.classList.contains('dim') ? .12 : 1; }
+    requestAnimationFrame(frame);
+  }
+  host.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ mode=b.dataset.mode; focusSeg=null; host.querySelectorAll('.anstep').forEach(x=>x.classList.remove('on')); apply(); });
+  host.querySelector('#anPlay').onclick=e=>{ playing=!playing; e.currentTarget.textContent = playing ? '⏸ Тоқтату' : '▶ Ойнату'; };
+  host.querySelector('#anSpeed').oninput=e=>{ speed=+e.target.value; };
+  host.querySelectorAll('.anstep').forEach(b=>b.onclick=()=>{ const s=STEPS[+b.dataset.i]; const again = focusSeg===s.seg && b.classList.contains('on');
+    host.querySelectorAll('.anstep').forEach(x=>x.classList.toggle('on', x===b && !again)); focusSeg = again ? null : s.seg; mode='all';
+    host.querySelector('#anCap').innerHTML = again ? 'Қадамды таңдаңыз — сол бөлік сызбада ерекшеленіп, түсіндірмесі осында шығады.' : `<b>${+b.dataset.i+1}. ${s.t}</b><br>${s.d}`; apply(); });
+  apply(); requestAnimationFrame(frame);
+}
+const ANIM_FN = { circ: circAnim };
+async function renderAnims(){
+  const host=$('#animsBody');
+  host.innerHTML = `${backBtn('#menu','Бөлімдер')}
+    <h2>Анимациялар</h2>
+    <p class="lead">Оқулықтағы күрделі үдерістер қозғалыспен көрсетілген. Әр анимация өз тақырыбының бетінде де бар.</p>
+    <div class="tgrid">${ANIMS.map(a=>`<button class="tcard" data-href="#anim-${a.id}"><span class="sn">§${a.topic} тақырыбы</span><h5>${a.title}</h5><p class="small" style="margin:0">${a.short}</p></button>`).join('')}
+      <div class="tcard" style="opacity:.6"><span class="sn">Жақында</span><h5>Жүрек циклі</h5><p class="small" style="margin:0">Жүрекшелер мен қарыншалардың жиырылуы, қақпақшалардың жұмысы.</p></div>
+      <div class="tcard" style="opacity:.6"><span class="sn">Жақында</span><h5>Дем алу механизмі</h5><p class="small" style="margin:0">Көкет пен қабырғааралық бұлшық еттердің жұмысы.</p></div>
+      <div class="tcard" style="opacity:.6"><span class="sn">Жақында</span><h5>Зәрдің түзілуі</h5><p class="small" style="margin:0">Нефронда сүзілу және кері сорылу.</p></div>
+    </div>`;
+}
+function renderAnim(id){
+  const a=ANIMS.find(x=>x.id===id), host=$('#animBody');
+  if(!a){ host.innerHTML=backBtn('#anims','Анимациялар')+'<p>Анимация табылмады.</p>'; return; }
+  crumbs(['Бөлімдер','Анимациялар',a.title]);
+  host.innerHTML = `${backBtn('#anims','Анимациялар')}
+    <p class="eyebrow">Анимация · §${a.topic} тақырыбы</p>
+    <h1 class="dtitle">${a.title}</h1>
+    <p class="lead">${a.short}</p>
+    <div id="animHost"></div>
+    <p style="margin-top:18px"><button class="sbtn" data-href="#topic-${a.topic}">§${a.topic} тақырыбының теориясына өту →</button></p>`;
+  ANIM_FN[a.id]($('#animHost'));
+}
+
 async function renderVideos(){
   const host = $('#videosBody'); loading(host);
   const T = await loadTopics();
@@ -2569,6 +2750,44 @@ async function renderVideos(){
       return `<h3 class="h3s"><svg class="ic" style="width:22px;height:22px;color:var(--accent)"><use href="#${secIcon[sec]||'i-book'}"/></svg>${sec}<small>${vs.length} бейне</small></h3>
       ${vs.length ? `<div class="vgrid">${vs.map(v=>videoCard(v).replace('<figcaption>',`<figcaption><b>§${v.topic}</b> · `)).join('')}</div>` : `<p class="small">Бұл бөлімге әзірге бейне қосылмаған.</p>`}`; }).join('')}`;
   wireVideos(host);
+}
+
+
+/* ---------- Терминдер сөздігі ---------- */
+let GLOSS=null;
+const KZ_ABC='АӘБВГҒДЕЁЖЗИЙКҚЛМНҢОӨПРСТУҰҮФХҺЦЧШЩЪЫІЬЭЮЯ';
+const kzKey = w => [...w.toUpperCase()].map(c=>{const i=KZ_ABC.indexOf(c);return i<0?(c<'А'?' ':'~')+c:String.fromCharCode(0x100+i)}).join('');
+async function renderGlossary(){
+  const host=$('#glossBody'); loading(host);
+  const [T,G]=await Promise.all([loadTopics(), GLOSS?GLOSS:import(new URL('glossary.js',document.baseURI).href).then(m=>GLOSS=m.default)]);
+  const tt={}; T.forEach(t=>tt[t.id]=t);
+  const items=G.filter(g=>tt[g[0]]).map(([id,kk,ru,la,d])=>{const clean=kk.replace(/^[«"]+/,'');const L=clean[0].toUpperCase();return {id,kk,ru,la,d,L:/[А-ЯӘҒҚҢӨҰҮҺІЁ]/.test(L)?L:'A–Z',key:kzKey(clean),hay:(kk+' '+ru+' '+la+' '+d).toLowerCase()}}).sort((a,b)=>a.key<b.key?-1:1);
+  const secs=groupBy(T).map(([s])=>s);
+  let q='', letter='', sec='';
+  host.innerHTML=`${backBtn('#menu','Бөлімдер')}
+    <h2>Терминдер сөздігі</h2>
+    <p class="lead">Оқулықтағы ${items.length} термин: қазақша атауы, орысша және латынша баламасы, қысқа анықтамасы. Әр терминнен оның тақырыбына өтуге болады.</p>
+    <div class="gtools"><input class="gsearch" type="search" placeholder="Іздеу: қазақша, орысша не латынша…" aria-label="Терминді іздеу"><span class="gcount"></span></div>
+    <div class="chips" data-gsec><button data-s="" aria-pressed="true">Барлық бөлім</button>${secs.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <div class="galpha"></div>
+    <div class="gout"></div>`;
+  const out=host.querySelector('.gout'), alpha=host.querySelector('.galpha'), cnt=host.querySelector('.gcount');
+  const hl=(txt)=>{ txt=esc(txt); if(!q) return txt; const i=txt.toLowerCase().indexOf(q); return i<0?txt:txt.slice(0,i)+'<mark>'+txt.slice(i,i+q.length)+'</mark>'+txt.slice(i+q.length); };
+  function draw(){
+    const base=items.filter(it=>(!sec||tt[it.id].sec===sec)&&(!q||it.hay.includes(q)));
+    const letters=[...new Set(base.map(i=>i.L))];
+    if(letter&&!letters.includes(letter)) letter='';
+    alpha.innerHTML=`<button data-l="" aria-pressed="${!letter}">Бәрі</button>`+[...KZ_ABC].filter(c=>items.some(i=>i.L===c)).map(c=>`<button data-l="${c}" aria-pressed="${letter===c}" ${letters.includes(c)?'':'disabled'}>${c}</button>`).join('');
+    const list=base.filter(i=>!letter||i.L===letter);
+    cnt.textContent=`${list.length} термин`;
+    const m=new Map(); list.forEach(i=>{if(!m.has(i.L))m.set(i.L,[]);m.get(i.L).push(i)});
+    out.innerHTML=list.length?[...m].map(([L,arr])=>`<h3 class="gletter">${L}</h3><div class="glist">${arr.map(i=>`<article class="gitem"><h4>${hl(i.kk)}</h4><div class="gru">${hl(i.ru)}${i.la?` · <i>${hl(i.la)}</i>`:''}</div><p>${hl(i.d)}</p><a href="#topic-${i.id}">§${i.id}. ${esc(tt[i.id].title)} →</a></article>`).join('')}</div>`).join(''):`<p class="small" style="margin-top:20px">Ештеңе табылмады. Басқа сөзбен іздеп көріңіз.</p>`;
+  }
+  const inp=host.querySelector('.gsearch'); let tm;
+  inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=inp.value.trim().toLowerCase();draw()},120)});
+  alpha.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;letter=b.dataset.l;draw()});
+  host.querySelector('[data-gsec]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.s;host.querySelectorAll('[data-gsec] button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  draw();
 }
 
 /* ---------- Қосымша бекіту тапсырмалары ---------- */
@@ -2716,7 +2935,7 @@ const LABS = [
       <p><b>Қаңқаның көлденең жолақты</b> еті — ұзын, көп ядролы талшықтар; ядролары мембрананың астында шетте жатады. Ол еркімізге бағынады. <b>Жүрек</b> еті де көлденең жолақты, бірақ оның жасушалары тармақталған, 1–2 ядросы ортасында, жасушалар өзара арнайы түйіспелер арқылы байланысады; ол еріксіз, автоматты жиырылады.</p>`,
     tools:['Микроскоп','Бұлшық ет ұлпасы түрлерінің дайын микропрепараттары'],
     steps:['Әр препаратты кіші, сосын үлкен үлкейтуде қараңыз.','Жасушалардың пішінін және ядроларын (қою боялған) табыңыз. Ядро жасушаның қай жерінде орналасқан?','Көлденең жолақтардың бар-жоғын салыстырыңыз.','Көргендеріңіздің суретін салып, бөліктерін белгілеңіз.','Кестені толтырып, «Тексеру» батырмасын басыңыз.'],
-    calc:'check',
+    card:'micro', micro:'muscle', calc:'check',
     check:[ { title:'Бұлшық ет ұлпасының түрлері', cols:[ {h:'Ядро саны', o:['Бір','Бір не екі','Көп']}, {h:'Ядро орны', o:['Ортасында','Шетінде (мембрана астында)']}, {h:'Пішіні', o:['Ұршық тәрізді жасуша','Ұзын көпядролы талшық','Тармақталған жасушалар']}, {h:'Көлденең жолағы', o:['Бар','Жоқ']}, {h:'Жиырылуы', o:['Ерікті','Еріксіз']} ],
       rows:[ {h:'Бірыңғай салалы', a:[0,0,0,1,1]}, {h:'Қаңқа еті', a:[2,1,1,0,0]}, {h:'Жүрек еті', a:[1,0,2,0,1]} ] } ],
     concl:'Бірыңғай салалы ет ұршық тәрізді, бір ядролы жасушалардан тұрады, жолағы жоқ және еріксіз жиырылады. Қаңқа еті ұзын, көп ядролы, көлденең жолақты талшықтардан тұрады және ерікті түрде жиырылады. Жүрек еті көлденең жолақты, бірақ тармақталған жасушалары бір-бірімен тығыз байланысқан, сондықтан жүрек біртұтас әрі автоматты жиырылады.',
@@ -2786,7 +3005,7 @@ function renderLab(n){
     </nav>`;
   host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
   if(l.card==='blind') blindCard(host);
-  if(l.card==='micro') microscope($('#microHost'));
+  if(l.card==='micro') microscope($('#microHost'), l.micro);
   if(l.card==='bone'){ boneFigures(host); microscope($('#microHost'),'bone'); }
   CALC[l.calc](l, $('#labWork'));
 }
@@ -2809,7 +3028,11 @@ function blindCard(host){
 }
 /* ---------- Виртуал микроскоп: қан жағындысы ---------- */
 function microscope(host, kind){
-  const SPEC = kind==='bone' ? { bone:{ kz:'Сүйек ұлпасы (көлденең кесінді)', note:'Тығыз зат остеондардан тұрады: ортасында қан тамырлары өтетін орталық (Гаверс) өзек, оны айнала концентрлі сүйек пластинкалары, ал пластинкалар арасында өсінділері бар остеоциттер (лакуналарда) орналасқан.' } } : {
+  const SPEC = kind==='muscle' ? {
+    smooth:{ kz:'Бірыңғай салалы', note:'Ұршық тәрізді жасушалар тығыз, қатар орналасқан. Әр жасушаның ортасында бір созылыңқы ядро бар. Көлденең жолақтары жоқ.' },
+    skeletal:{ kz:'Қаңқа еті', note:'Ұзын, цилиндр тәрізді көп ядролы талшықтар. Ядролары талшықтың шетінде, мембрана астында жатады. Анық көлденең жолақтары бар (×400-ден жақсы көрінеді).' },
+    cardiac:{ kz:'Жүрек еті', note:'Талшықтар тармақталып, бір-бірімен жалғасады. Әр жасушада ортасында 1–2 ядро бар. Жасушалар арасындағы қою көлденең сызықтар — қосу дискілері. Көлденең жолақтары бар.' },
+  } : kind==='bone' ? { bone:{ kz:'Сүйек ұлпасы (көлденең кесінді)', note:'Тығыз зат остеондардан тұрады: ортасында қан тамырлары өтетін орталық (Гаверс) өзек, оны айнала концентрлі сүйек пластинкалары, ал пластинкалар арасында өсінділері бар остеоциттер (лакуналарда) орналасқан.' } } : {
     human:{ kz:'Адам қаны', note:'Эритроциттер дөңгелек, екі жағы ойыс (ортасы ақшыл), ядросыз. Арасында ядролы лейкоциттер мен ұсақ тромбоциттер бар.' },
     frog: { kz:'Бақа қаны', note:'Эритроциттер ірі, сопақша және ядролы. Тромбоциттер де ядролы ұсақ жасушалар.' },
     bird: { kz:'Құс қаны',  note:'Эритроциттер сопақша, ядролы, адамдікінен ірірек. Тромбоциттер ядролы.' },
@@ -2837,6 +3060,62 @@ function microscope(host, kind){
 
   // --- жасушаларды генерациялау (seed) ---
   function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+  function genMuscle(sp){
+    const R=rng({smooth:91,skeletal:92,cardiac:93}[sp]); const out=[]; const M={sp};
+    if(sp==='smooth'){
+      M.cells=[];
+      for(let y=2;y<WORLD;y+=5.2){ let x=-R()*90; const tilt=(R()-.5)*0.06;
+        while(x<WORLD+60){ const L=70+R()*45, a=L/2; const c={x:x+a, y:y+(R()-.5)*1.6, a, b:2.6+R()*0.6, rot:tilt+(R()-.5)*0.05, nx:(R()-.5)*a*0.2};
+          M.cells.push(c); x+=L*(0.55+R()*0.15); } }
+      for(const c of M.cells){ out.push({t:'snuc', x:c.x+c.nx, y:c.y, r:2}); out.push({t:'scell', x:c.x+c.a*0.55, y:c.y, r:2}); }
+    } else if(sp==='skeletal'){
+      M.fib=[]; let y=0; while(y<WORLD){ const w=28+R()*16; const f={y0:y+1.5, y1:y+w, nuc:[]};
+        for(let x=R()*12; x<WORLD; x+=8+R()*12){ const top=R()<.5; f.nuc.push({x, y: top? f.y0+2.4 : f.y1-2.4}); }
+        M.fib.push(f); y+=w+2.5; }
+      for(const f of M.fib){ for(const n of f.nuc) out.push({t:'knuc', x:n.x, y:n.y, r:2}); out.push({t:'kfib', x:WORLD/2, y:(f.y0+f.y1)/2, r:3}); for(let x=10;x<WORLD;x+=40) out.push({t:'kstr', x, y:f.y0+(f.y1-f.y0)*0.3, r:1.5}); }
+    } else {
+      M.fib=[]; let y=0; while(y<WORLD){ const w=17+R()*7; const f={y0:y, y1:y+w, cells:[], br:[]};
+        let x=-R()*80; while(x<WORLD+100){ const L=70+R()*45; f.cells.push({x0:x, x1:x+L, two:R()<.18, disc:x+L}); x+=L; }
+        M.fib.push(f); y+=w+2.5+R()*3; }
+      for(let i=0;i<M.fib.length-1;i++){ const a=M.fib[i], b=M.fib[i+1]; for(let x=R()*120; x<WORLD; x+=110+R()*160){ a.br.push({x, y0:a.y1-2, y1:b.y0+2, d:(R()<.5?-1:1)*(10+R()*14)}); } }
+      for(const f of M.fib){ for(const c of f.cells){ const cy=(f.y0+f.y1)/2; out.push({t:'cnuc', x:(c.x0+c.x1)/2, y:cy, r:2}); out.push({t:'cdisc', x:c.disc, y:cy, r:1.5}); } for(const b of f.br) out.push({t:'cbr', x:b.x+b.d/2, y:(b.y0+b.y1)/2, r:2}); }
+    }
+    out.muscle=M; return out;
+  }
+  function drawMuscle(k,tx,ty,x0,y0){
+    const M=cells.muscle, xe=x0+fov, ye=y0+fov;
+    if(M.sp==='smooth'){
+      for(const c of M.cells){ if(c.x+c.a<x0||c.x-c.a>xe||c.y+5<y0||c.y-5>ye) continue;
+        ctx.save(); ctx.translate(tx(c.x),ty(c.y)); ctx.rotate(c.rot);
+        ctx.beginPath(); ctx.ellipse(0,0,c.a*k,c.b*k,0,0,6.283); ctx.fillStyle='#e49aac'; ctx.fill();
+        if(k>1.5){ ctx.lineWidth=Math.max(.5,k*.25); ctx.strokeStyle='rgba(150,50,80,.45)'; ctx.stroke(); }
+        ctx.beginPath(); ctx.ellipse(c.nx*k,0,Math.min(c.a*.16,7)*k,Math.max(.9,c.b*.42)*k,0,0,6.283); ctx.fillStyle='#4b2c7a'; ctx.fill();
+        ctx.restore(); }
+    } else if(M.sp==='skeletal'){
+      for(const f of M.fib){ if(f.y1<y0||f.y0>ye) continue;
+        const Y0=ty(f.y0), Y1=ty(f.y1);
+        ctx.fillStyle='#d9879b'; ctx.fillRect(0,Y0,fov*k,Y1-Y0);
+        if(k>2.2){ ctx.fillStyle='rgba(110,25,60,.38)'; const s=2.5; for(let x=Math.floor(x0/s)*s; x<xe; x+=s){ ctx.fillRect(tx(x),Y0,Math.max(.8,1.1*k),Y1-Y0); } }
+        else if(k>0.8){ ctx.fillStyle='rgba(110,25,60,.14)'; ctx.fillRect(0,Y0,fov*k,Y1-Y0); }
+        ctx.fillStyle='#432672'; for(const n of f.nuc){ if(n.x<x0-8||n.x>xe+8) continue; ctx.beginPath(); ctx.ellipse(tx(n.x),ty(n.y),6.5*k,1.6*k,0,0,6.283); ctx.fill(); }
+      }
+    } else {
+      for(const f of M.fib){ if(f.y1+30<y0||f.y0-30>ye) continue;
+        const Y0=ty(f.y0), Y1=ty(f.y1), cy=(f.y0+f.y1)/2;
+        ctx.fillStyle='#cf7e93'; ctx.fillRect(0,Y0,fov*k,Y1-Y0);
+        for(const b of f.br){ if(b.x<x0-40||b.x>xe+40) continue; ctx.beginPath(); ctx.moveTo(tx(b.x-6),ty(b.y0)); ctx.lineTo(tx(b.x+b.d-6),ty(b.y1)); ctx.lineTo(tx(b.x+b.d+6),ty(b.y1)); ctx.lineTo(tx(b.x+6),ty(b.y0)); ctx.closePath(); ctx.fill(); }
+        if(k>2.6){ ctx.fillStyle='rgba(110,25,60,.22)'; const s=2.4; for(let x=Math.floor(x0/s)*s; x<xe; x+=s) ctx.fillRect(tx(x),Y0,Math.max(.6,k*.8),Y1-Y0); }
+        for(const c of f.cells){ if(c.x1<x0-10||c.x0>xe+10) continue;
+          const nx=(c.x0+c.x1)/2;
+          ctx.fillStyle='rgba(255,235,240,.55)'; ctx.beginPath(); ctx.ellipse(tx(nx),ty(cy),9*k,3.2*k,0,0,6.283); ctx.fill();
+          ctx.fillStyle='#432672'; ctx.beginPath(); ctx.ellipse(tx(nx-(c.two?5:0)),ty(cy),4.6*k,2.1*k,0,0,6.283); ctx.fill();
+          if(c.two){ ctx.beginPath(); ctx.ellipse(tx(nx+5),ty(cy),4.6*k,2.1*k,0,0,6.283); ctx.fill(); }
+          ctx.strokeStyle='#5a1530'; ctx.lineWidth=Math.max(1,k*.9); ctx.beginPath(); const h=(f.y1-f.y0)/3;
+          ctx.moveTo(tx(c.disc),ty(f.y0)); ctx.lineTo(tx(c.disc),ty(f.y0+h)); ctx.lineTo(tx(c.disc+2),ty(f.y0+h)); ctx.lineTo(tx(c.disc+2),ty(f.y0+2*h)); ctx.lineTo(tx(c.disc),ty(f.y0+2*h)); ctx.lineTo(tx(c.disc),ty(f.y1)); ctx.stroke();
+        }
+      }
+    }
+  }
   function genBone(){
     const R=rng(77); const out=[]; const ost=[];
     for(let t=0;t<400 && ost.length<40;t++){
@@ -2872,6 +3151,7 @@ function microscope(host, kind){
   }
   function gen(sp){
     if(sp==='bone') return genBone();
+    if(sp==='smooth'||sp==='skeletal'||sp==='cardiac') return genMuscle(sp);
     const R=rng({human:11,frog:22,bird:33,camel:44}[sp]); const out=[]; const G=new Map(), cs=12;
     const key=(x,y)=>((x/cs)|0)+','+((y/cs)|0);
     const fits=(x,y,r,ov)=>{ const gx=(x/cs)|0, gy=(y/cs)|0; for(let i=-3;i<=3;i++) for(let j=-3;j<=3;j++){ const L=G.get((gx+i)+','+(gy+j)); if(!L) continue; for(const c of L){ const d=Math.hypot(c.x-x,c.y-y); if(d < (c.r+r)*ov) return false; } } return true; };
@@ -2900,12 +3180,12 @@ function microscope(host, kind){
     ctx.setTransform(dpr,0,0,dpr,0,0); tctx.setTransform(dpr,0,0,dpr,0,0); tctx.clearRect(0,0,S,S);
     const k=S/fov; // px / мкм
     // фон (плазма)
-    ctx.fillStyle= spec==='bone' ? '#e6d6b8' : '#f4e4e6'; ctx.fillRect(0,0,S,S);
+    ctx.fillStyle= spec==='bone' ? '#e6d6b8' : kind==='muscle' ? '#f3dde3' : '#f4e4e6'; ctx.fillRect(0,0,S,S);
     const x0=cx-fov/2, y0=cy-fov/2;
     const tx=x=>(x-x0)*k, ty=y=>(y-y0)*k;
     const vis=c=>c.x+c.r>x0 && c.x-c.r<x0+fov && c.y+c.r>y0 && c.y-c.r<y0+fov;
     const lw=Math.max(0.6, k*0.35);
-    if(spec==='bone') drawBone(k,tx,ty,x0,y0); else {
+    if(spec==='bone') drawBone(k,tx,ty,x0,y0); else if(kind==='muscle') drawMuscle(k,tx,ty,x0,y0); else {
     // эритроциттер алдымен
     for(const c of cells){ if(c.t!=='rbc' || !vis(c)) continue;
       ctx.save(); ctx.translate(tx(c.x),ty(c.y)); ctx.rotate(c.rot);
@@ -2940,8 +3220,8 @@ function microscope(host, kind){
     }
     }
     // белгілер
-    if(labels && fov<=(spec==='bone'?220:60)){
-      const want = spec==='bone' ? [['ost','Остеон'],['canal','Орталық (Гаверс) өзек'],['lam','Сүйек пластинкалары'],['lac','Остеоцит (лакунада)']] : spec==='human'||spec==='camel' ? [['rbc','Эритроцит'],['neut','Лейкоцит (нейтрофил)'],['lymph','Лейкоцит (лимфоцит)'],['mono','Лейкоцит (моноцит)'],['eos','Лейкоцит (эозинофил)'],['plt','Тромбоцит']] : [['rbc','Эритроцит (ядролы)'],['neut','Лейкоцит'],['lymph','Лейкоцит (лимфоцит)'],['thr','Тромбоцит (ядролы)']];
+    if(labels && fov<=(spec==='bone'?220:kind==='muscle'?120:60)){
+      const want = spec==='smooth' ? [['scell','Миоцит (ұршық тәрізді)'],['snuc','Ядро (ортасында)']] : spec==='skeletal' ? [['kfib','Бұлшық ет талшығы'],['knuc','Ядро (шетінде)'],['kstr','Көлденең жолақтар']] : spec==='cardiac' ? [['cdisc','Қосу дискісі'],['cnuc','Ядро (ортасында)'],['cbr','Тармақталу']] : spec==='bone' ? [['ost','Остеон'],['canal','Орталық (Гаверс) өзек'],['lam','Сүйек пластинкалары'],['lac','Остеоцит (лакунада)']] : spec==='human'||spec==='camel' ? [['rbc','Эритроцит'],['neut','Лейкоцит (нейтрофил)'],['lymph','Лейкоцит (лимфоцит)'],['mono','Лейкоцит (моноцит)'],['eos','Лейкоцит (эозинофил)'],['plt','Тромбоцит']] : [['rbc','Эритроцит (ядролы)'],['neut','Лейкоцит'],['lymph','Лейкоцит (лимфоцит)'],['thr','Тромбоцит (ядролы)']];
       const L=tctx; L.font=`600 ${Math.max(11,S*0.028)}px Inter,system-ui,sans-serif`; L.textBaseline='middle';
       for(const [t,name] of want){
         let best=null, bd=1e9; for(const c of cells){ if(c.t!==t || !vis(c)) continue; const d=Math.hypot(c.x-cx,c.y-cy); if(d<bd && d<fov*0.42){ bd=d; best=c; } }
