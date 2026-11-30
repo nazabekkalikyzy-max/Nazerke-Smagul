@@ -660,11 +660,7 @@ body.rb-open-m{overflow:hidden}
 body[data-page="models"] .rb-fab{right:auto;left:18px}
 body[data-page="models"] .rb-panel{right:auto;left:18px;transform-origin:bottom left}
 .vlab{display:flex;flex-direction:column;gap:14px}
-.vlstage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#eef2f8}
-.vlsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
-.vlhint{background:#fff;color:#11132a;border-bottom:1px solid #e3e6f0;padding:10px 14px;font-size:14.5px;line-height:1.45;min-height:44px}
 .vlsvg .wt{font:700 30px ui-monospace,Menlo,monospace;fill:#4ade80;text-anchor:middle}.vlsvg .wtl{font:600 11px Inter,system-ui,sans-serif;fill:#94a3b8;text-anchor:middle}
-.vlhint.warn{background:#fff1f2;border-color:#fda4af;color:#9f1239}
 .vlsvg [data-it].can{cursor:grab}
 .vlsvg [data-it].can:active{cursor:grabbing}
 .vlsvg [data-it="bone0"],.vlsvg [data-cap]{cursor:pointer}
@@ -694,6 +690,29 @@ body.vlopen{overflow:hidden}body.vlopen .rb-fab{display:none}
 .vljr{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}.vljr li{margin-bottom:6px}.vljr .muted{color:var(--muted);list-style:none;margin-left:-18px}
 .vlsafe{font-size:12.5px;color:var(--muted);margin:0}
 @media (max-width:900px){.vlside{grid-template-columns:1fr}.vlhint{font-size:13px;padding:8px 10px}}
+.vlstage{position:relative;border-radius:18px;overflow:hidden;padding:10px;background:linear-gradient(180deg,#e9eef2,#c9d3dc);border:1px solid #a9b6c2;box-shadow:inset 0 1px 0 #fff,0 18px 40px -26px rgba(30,41,59,.6)}
+.vlsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px;border:1px solid #9fb0be;background:#f6f8fa}
+.vlfoot{display:flex;gap:10px;margin-top:10px;align-items:stretch}
+.vlmsg{flex:1;background:#fff;border:1px solid #9fb0be;border-radius:8px;padding:9px 12px;min-height:46px;display:flex;align-items:center;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+#vlHint{font-size:14.5px;line-height:1.45;color:#1e293b}
+#vlHint.warn{color:#be123c;font-weight:600}
+.vlnav{display:flex;gap:8px;align-items:center}
+.vlsp{display:flex;border:1px solid #9fb0be;border-radius:8px;overflow:hidden;background:#f1f5f9}
+.vlsp button{height:44px;min-width:44px;padding:0 10px;border:0;background:transparent;font:700 13px Inter,system-ui,sans-serif;color:#475569}
+.vlsp button[aria-pressed="true"]{background:linear-gradient(180deg,#fff,#dfe6ec);color:#0f172a;box-shadow:inset 0 0 0 1px #94a3b8}
+.vlbtn{width:46px;height:46px;border-radius:8px;border:1px solid #8c9cab;background:linear-gradient(180deg,#f8fafc,#d5dde4);font-size:20px;color:#334155;box-shadow:0 1px 0 #fff inset}
+.vlbtn:active{background:linear-gradient(180deg,#d5dde4,#f8fafc)}
+.vlsvg .vltitle{font:700 19px Inter,system-ui,sans-serif;fill:#30485f;text-anchor:middle;letter-spacing:.01em}
+.vlsvg .vlgr{font:600 7px Inter,system-ui,sans-serif;fill:#6b8597}
+.vlsvg .vltag.xs2{font-size:7.5px;font-weight:600;fill:#64748b}
+.vlsvg .vllbl{fill:#52667a}
+.vlsvg .vllbl2{fill:#52667a}
+.vlspots ellipse{stroke:#9aabbb}
+.vlspots text{fill:#8a9bab}
+.vlstage.full{padding:8px}
+.vlstage.full .vlsvg{flex:1;min-height:0;height:100%;width:100%}
+.vlstage.full .vlx{bottom:auto;top:16px;right:16px}
+@media (max-width:640px){.vlfoot{flex-direction:column}.vlnav{justify-content:flex-end}#vlHint{font-size:13px}}
 .gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 10px}
 .gsearch{flex:1 1 280px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font:inherit;font-size:15.5px;color:var(--ink)}
 .gsearch:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -3046,7 +3065,7 @@ function renderLab(n){
     <section class="dsec" id="x-tools"><h2><span class="n">03</span>Құрал-жабдықтар</h2><ul>${l.tools.map(a=>`<li>${a}</li>`).join('')}</ul></section>
     <section class="dsec" id="x-steps"><h2><span class="n">04</span>Жұмыс барысы</h2><ol class="steps">${l.steps.map(a=>`<li><span>${a}</span></li>`).join('')}</ol></section>
     ${l.card==='bone'?`<section class="dsec" id="x-vlab"><h2><span class="n">★</span>Виртуал зертхана: сүйектің химиялық құрамы</h2>
-      <p class="small" style="margin:0 0 12px">Заттарды сөреден сүйреп алып, тәжірибені өзіңіз жасаңыз: колбаға қышқыл құйып, сүйекті салыңыз; спиртшамды жағып, екінші сүйекті күйдіріңіз. Таймер уақытты жылдамдатып көрсетеді. Соңында үш сүйекті табақта басып, салыстырыңыз.</p>
+      <p class="small" style="margin:0 0 12px">Заттарды үстелдің артқы жағынан сүйреп алып, тәжірибені өзіңіз жасаңыз: колбаға қышқыл құйып, сүйекті салыңыз; спиртшамды жағып, екінші сүйекті күйдіріңіз. Таймер уақытты жылдамдатып көрсетеді. Соңында үш сүйекті табақта басып, салыстырыңыз.</p>
       <div id="vlabHost"></div></section>`:''}
     ${l.card==='bone'?`<section class="dsec" id="x-bonefig"><h2><span class="n">★</span>Сүйектің бойлық кесіндісі</h2>
       <div class="bonewrap"><div class="bonefig" id="boneSvg"></div>
@@ -3087,67 +3106,85 @@ function renderLab(n){
 /* ---------- Виртуал зертхана: сүйектің химиялық құрамы ---------- */
 function boneLab(host){
   const NS='http://www.w3.org/2000/svg';
-  const SHELF=170, BENCH=400;
-  const HOME={ bone1:[80,SHELF-12], bone2:[175,SHELF-12], acid:[275,SHELF], flask:[385,SHELF], lamp:[505,SHELF], matchbox:[610,SHELF], tongs:[730,SHELF] };
+  const BACK=330, BENCH=452, H=560;
+  const HOME={ bone1:[85,BACK-9], bone2:[185,BACK-9], acid:[300,BACK], flask:[420,BACK], lamp:[548,BACK], matchbox:[650,BACK], tongs:[770,BACK] };
   const SPOT={ A:[330,BENCH], B:[690,BENCH], dish1:[120,BENCH], dish0:[510,BENCH], dish2:[885,BENCH] };
   const NAMES={ bone1:'1-сүйек', bone2:'2-сүйек', acid:'Тұз қышқылы', flask:'Колба', lamp:'Спиртшам', matchbox:'Сіріңке', tongs:'Қысқаш' };
   const BONE_C='#efe3c8', BONE_O='#b39a70';
   const boneMk = cls => `<g class="${cls}"><path class="bo" fill="none" stroke="${BONE_O}" stroke-width="16" stroke-linecap="round"/><path class="bi" fill="none" stroke="${BONE_C}" stroke-width="12" stroke-linecap="round"/>
     <circle class="k k1" r="8.5"/><circle class="k k2" r="8.5"/><circle class="k k3" r="8.5"/><circle class="k k4" r="8.5"/></g>`;
   const FLAME = `<g class="flame"><path d="M0 -152 C 16 -124 22 -100 0 -84 C -22 -100 -16 -124 0 -152Z" fill="url(#vlFl)"/><path d="M0 -118 C 7 -104 8 -94 0 -86 C -8 -94 -7 -104 0 -118Z" fill="#60a5fa" opacity=".85"/></g>`;
+  const FLASK='M-58 -2 Q-60 1 -54 1 L54 1 Q60 1 58 -2 L18 -100 L18 -150 L23 -154 L-23 -154 L-18 -150 L-18 -100 Z';
+  const plate = (d,lab) => `<g class="vldish" transform="translate(${SPOT[d][0]},${BENCH})"><ellipse cx="0" cy="10" rx="82" ry="7" fill="#9fb0bf" opacity=".35"/><polygon points="-84,8 74,8 84,-6 -74,-6" fill="url(#vlPlate)" stroke="#a9bccb" stroke-width="1.5"/><line x1="-64" y1="-2" x2="40" y2="-2" stroke="#fff" stroke-width="2" opacity=".8"/><text x="0" y="40" class="vllbl2">${lab}</text></g>`;
   host.innerHTML = `
   <div class="vlab">
     <div class="vlstage">
-      <div class="vlhint" id="vlHint"></div><button class="vlx" type="button" aria-label="Толық экраннан шығу">✕</button>
-      <svg viewBox="0 0 1000 540" class="vlsvg" aria-label="Виртуал зертхана үстелі">
+      <button class="vlx" type="button" aria-label="Толық экраннан шығу">✕</button>
+      <svg viewBox="0 0 1000 ${H}" class="vlsvg" aria-label="Виртуал зертхана үстелі">
         <defs>
-          <linearGradient id="vlWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#dfe6f1"/></linearGradient>
-          <linearGradient id="vlBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4a5e"/><stop offset=".08" stop-color="#2d3646"/><stop offset="1" stop-color="#1f2632"/></linearGradient>
+          <pattern id="vlTile" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#f6f8fa"/><path d="M0 .75H56M.75 0V56" stroke="#d6dee6" stroke-width="1.5"/><path d="M3 3H53" stroke="#fff" stroke-width="1.5"/></pattern>
+          <linearGradient id="vlWallSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#7a8a9a" stop-opacity=".18"/></linearGradient>
+          <linearGradient id="vlTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6ec"/><stop offset="1" stop-color="#eef2f5"/></linearGradient>
+          <linearGradient id="vlEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3dc"/><stop offset="1" stop-color="#aab7c3"/></linearGradient>
+          <linearGradient id="vlGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dcebf5" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#e3f0f8" stop-opacity=".25"/><stop offset=".85" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#c8dbe8" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="vlFrost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8c2cb"/><stop offset=".22" stop-color="#eef2f5"/><stop offset=".55" stop-color="#d3dae1"/><stop offset="1" stop-color="#9aa6b1"/></linearGradient>
+          <linearGradient id="vlPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f8fb" stop-opacity=".95"/><stop offset="1" stop-color="#c9d8e3" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="vlBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#9a3412"/></linearGradient>
+          <linearGradient id="vlMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
           <radialGradient id="vlFl" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fff7cc"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316" stop-opacity=".15"/></radialGradient>
           <clipPath id="vlFlaskClip"><path d="M-55 -3 L55 -3 L16 -100 L16 -150 L-16 -150 L-16 -100 Z"/></clipPath>
           <clipPath id="vlLampClip"><path d="M-40 -2 Q-46 -38 -19 -50 L19 -50 Q46 -38 40 -2 Z"/></clipPath>
           <filter id="vlGlow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#e11d48" flood-opacity=".9"/></filter>
           <filter id="vlBlur"><feGaussianBlur stdDeviation="3"/></filter>
+          <filter id="vlSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#5b6b7b" flood-opacity=".28"/></filter>
         </defs>
-        <rect width="1000" height="${BENCH}" fill="url(#vlWall)"/>
-        <g opacity=".35" stroke="#c7d0de">${Array.from({length:12},(_,i)=>`<line x1="${i*90}" y1="0" x2="${i*90}" y2="${BENCH}"/>`).join('')}${Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*90}" x2="1000" y2="${i*90}"/>`).join('')}</g>
-        <g transform="translate(880,40)"><rect x="-85" y="0" width="170" height="78" rx="12" fill="#0f172a" stroke="#334155" stroke-width="3"/><text class="wtl" x="0" y="20" id="vlWl">ТАЙМЕР</text><text class="wt" x="0" y="58" id="vlWt">--:--</text></g>
-        <rect x="30" y="${SHELF}" width="940" height="12" rx="3" fill="#a47c52"/><rect x="30" y="${SHELF+12}" width="940" height="5" fill="#7c5a37"/>
-        <g class="vllabels">${Object.entries(HOME).map(([k,[x]])=>`<text data-lbl="${k}" x="${x}" y="${SHELF+36}" class="vllbl">${NAMES[k]}</text>`).join('')}</g>
-        <rect y="${BENCH}" width="1000" height="${540-BENCH}" fill="url(#vlBench)"/>
+        <rect width="1000" height="292" fill="url(#vlTile)"/><rect width="1000" height="292" fill="url(#vlWallSh)"/>
+        <text x="500" y="34" class="vltitle">Сүйектің химиялық құрамын анықтау</text>
+        <g transform="translate(880,52)"><rect x="-82" y="0" width="164" height="74" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/><text class="wtl" x="0" y="20" id="vlWl">ТАЙМЕР</text><text class="wt" x="0" y="56" id="vlWt">--:--</text></g>
+        <rect y="290" width="1000" height="${H-290}" fill="url(#vlTable)"/><line x1="0" x2="1000" y1="291" y2="291" stroke="#b9c6d1" stroke-width="3"/>
+        <rect y="${H-34}" width="1000" height="34" fill="url(#vlEdge)"/><line x1="0" x2="1000" y1="${H-34}" y2="${H-34}" stroke="#f8fafc" stroke-width="2"/>
+        <g transform="translate(905,${BACK})" filter="url(#vlSh)"><rect x="-72" y="-62" width="144" height="10" rx="2" fill="#d6dde3" stroke="#a7b4bf"/>
+          ${[['#93c5fd',-46],['#fde68a',-16],['#fca5a5',14],['#e5e7eb',44]].map(([c,x])=>`<rect x="${x-9}" y="-104" width="18" height="96" rx="9" fill="url(#vlGlass)" stroke="#9fb6c8" stroke-width="1.5"/><rect x="${x-7}" y="-46" width="14" height="36" rx="7" fill="${c}" opacity=".75"/>`).join('')}
+          <rect x="-72" y="-30" width="144" height="10" rx="2" fill="#e5eaee" stroke="#a7b4bf"/><rect x="-72" y="-4" width="144" height="6" rx="2" fill="#cfd8df"/><rect x="-72" y="-62" width="7" height="64" fill="#cbd4db"/><rect x="65" y="-62" width="7" height="64" fill="#cbd4db"/></g>
+        <g class="vllabels">${Object.entries(HOME).map(([k,[x]])=>`<text data-lbl="${k}" x="${x}" y="${BACK+24}" class="vllbl">${NAMES[k]}</text>`).join('')}</g>
         <g class="vlspots">
-          <g data-spot="A"><ellipse cx="${SPOT.A[0]}" cy="${BENCH+6}" rx="78" ry="16"/><text x="${SPOT.A[0]}" y="${BENCH+48}">Колбаның орны</text></g>
-          <g data-spot="B"><ellipse cx="${SPOT.B[0]}" cy="${BENCH+6}" rx="78" ry="16"/><text x="${SPOT.B[0]}" y="${BENCH+48}">Спиртшамның орны</text></g>
+          <g data-spot="A"><ellipse cx="${SPOT.A[0]}" cy="${BENCH+4}" rx="76" ry="15"/><text x="${SPOT.A[0]}" y="${BENCH+40}">Колбаның орны</text></g>
+          <g data-spot="B"><ellipse cx="${SPOT.B[0]}" cy="${BENCH+4}" rx="76" ry="15"/><text x="${SPOT.B[0]}" y="${BENCH+40}">Спиртшамның орны</text></g>
         </g>
-        ${['dish1','dish0','dish2'].map(d=>`<g class="vldish" transform="translate(${SPOT[d][0]},${BENCH})"><ellipse cx="0" cy="4" rx="70" ry="13" fill="#cfe3f3" opacity=".55" stroke="#9cc0dc"/><ellipse cx="0" cy="1" rx="62" ry="9" fill="#e8f3fb" opacity=".7"/>
-          <text x="0" y="48" class="vllbl2">${d==='dish0'?'Қалыпты сүйек (бақылау)':d==='dish1'?'1-табақ':'2-табақ'}</text></g>`).join('')}
+        ${plate('dish1','1-табақ')}${plate('dish0','Қалыпты сүйек (бақылау)')}${plate('dish2','2-табақ')}
         <g id="vlItems">
-          <g data-it="bone0" transform="translate(${SPOT.dish0[0]},${BENCH-8})">${boneMk('bn')}</g>
-          <g data-it="flask"><path d="M-58 -2 Q-60 1 -54 1 L54 1 Q60 1 58 -2 L18 -100 L18 -150 L23 -154 L-23 -154 L-18 -150 L-18 -100 Z" fill="#dff1ff" fill-opacity=".35"/>
-            <g clip-path="url(#vlFlaskClip)"><g class="fin"></g><rect class="liq" x="-60" y="0" width="120" height="0" fill="#b7e4c7" fill-opacity=".55"/><line class="surf" x1="-60" x2="60" y1="0" y2="0" stroke="#86c99a" stroke-width="2" opacity="0"/><g class="bub"></g></g>
-            <path d="M-58 -2 Q-60 1 -54 1 L54 1 Q60 1 58 -2 L18 -100 L18 -150 L23 -154 L-23 -154 L-18 -150 L-18 -100 Z" fill="none" stroke="#8fb3cc" stroke-width="3"/>
-            <path d="M-40 -14 L-8 -94" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>
-            ${[0,1,2].map(i=>`<line x1="${-46+i*7}" x2="${-38+i*7}" y1="${-18-i*20}" y2="${-18-i*20}" stroke="#8fb3cc" stroke-width="2"/>`).join('')}</g>
-          <g data-it="acid"><rect x="-24" y="-92" width="48" height="92" rx="9" fill="#7a4a1d" fill-opacity=".88"/><rect x="-9" y="-106" width="18" height="16" fill="#7a4a1d" fill-opacity=".88"/><rect class="acap" x="-12" y="-117" width="24" height="12" rx="2" fill="#1f2937"/>
-            <rect x="-19" y="-74" width="38" height="36" rx="3" fill="#fff8e6"/><text x="0" y="-58" class="vltag">HCl</text><text x="0" y="-45" class="vltag sm">10%</text>
-            <path d="M-17 -88 L-17 -8" stroke="#fff" stroke-width="3" opacity=".25"/></g>
-          <g data-it="lamp"><path d="M-42 0 Q-49 -40 -20 -52 L-11 -56 L-11 -66 L11 -66 L11 -56 L20 -52 Q49 -40 42 0 Z" fill="#e8f4ff" fill-opacity=".55" stroke="#8fb3cc" stroke-width="3"/>
-            <g clip-path="url(#vlLampClip)"><rect x="-50" y="-26" width="100" height="26" fill="#c4b5fd" fill-opacity=".6"/></g>
-            <rect x="-13" y="-74" width="26" height="9" rx="2" fill="#9ca3af"/><rect x="-3" y="-86" width="6" height="13" rx="2" fill="#f5f5f4" stroke="#d6d3d1"/>
+          <g data-it="bone0" transform="translate(${SPOT.dish0[0]},${BENCH-10})">${boneMk('bn')}</g>
+          <g data-it="flask" filter="url(#vlSh)"><path d="${FLASK}" fill="url(#vlGlass)"/>
+            <g clip-path="url(#vlFlaskClip)"><g class="fin"></g><rect class="liq" x="-60" y="0" width="120" height="0" fill="#bfe6cf" fill-opacity=".6"/><line class="surf" x1="-60" x2="60" y1="0" y2="0" stroke="#86c99a" stroke-width="2" opacity="0"/><g class="bub"></g></g>
+            <path d="${FLASK}" fill="none" stroke="#8eaabf" stroke-width="2.5"/>
+            <path d="M-40 -14 L-9 -94" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+            ${[0,1,2].map(i=>`<line x1="${-46+i*7}" x2="${-36+i*7}" y1="${-18-i*20}" y2="${-18-i*20}" stroke="#8eaabf" stroke-width="2"/><text x="${-32+i*7}" y="${-15-i*20}" class="vlgr">${(i+1)*50}</text>`).join('')}</g>
+          <g data-it="acid" filter="url(#vlSh)"><path d="M-33 -6 Q-34 0 -27 0 L27 0 Q34 0 33 -6 L33 -102 Q33 -116 18 -120 L12 -122 L12 -134 L-12 -134 L-12 -122 L-18 -120 Q-33 -116 -33 -102 Z" fill="url(#vlFrost)" stroke="#8b97a3" stroke-width="1.5"/>
+            <rect class="acap" x="-15" y="-148" width="30" height="16" rx="3" fill="#1f2937"/><rect class="acap" x="-15" y="-136" width="30" height="3" fill="#374151"/>
+            <rect x="-26" y="-92" width="52" height="46" rx="3" fill="#fff" stroke="#cbd5e1"/><text x="0" y="-75" class="vltag">HCl</text><text x="0" y="-62" class="vltag sm">10%</text><text x="0" y="-51" class="vltag xs2">ерітінді</text>
+            <path d="M-24 -110 L-24 -8" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></g>
+          <g data-it="lamp" filter="url(#vlSh)"><path d="M-42 0 Q-49 -40 -20 -52 L-11 -56 L-11 -66 L11 -66 L11 -56 L20 -52 Q49 -40 42 0 Z" fill="url(#vlGlass)" stroke="#8eaabf" stroke-width="2.5"/>
+            <g clip-path="url(#vlLampClip)"><rect x="-50" y="-26" width="100" height="26" fill="#c4b5fd" fill-opacity=".65"/></g>
+            <path d="M-30 -8 Q-36 -32 -16 -44" stroke="#fff" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+            <rect x="-13" y="-74" width="26" height="9" rx="2" fill="url(#vlMetal)"/><rect x="-3" y="-86" width="6" height="13" rx="2" fill="#f5f5f4" stroke="#d6d3d1"/>
             ${FLAME}
-            <g class="lcap" data-cap="1"><path d="M-17 -64 L-15 -98 Q0 -108 15 -98 L17 -64 Z" fill="#e8f4ff" fill-opacity=".7" stroke="#8fb3cc" stroke-width="3"/></g></g>
-          <g data-it="matchbox"><rect x="-30" y="-22" width="60" height="22" rx="3" fill="#b45309"/><rect x="-30" y="-6" width="60" height="6" fill="#7c2d12"/><rect x="-22" y="-19" width="44" height="11" rx="2" fill="#fde68a"/><text x="0" y="-10.5" class="vltag xs">Сіріңке</text></g>
-          <g data-it="tongs"><path d="M-62 -6 L52 -14 M-62 -18 L52 -14" stroke="#64748b" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="-62" cy="-12" r="7" fill="none" stroke="#64748b" stroke-width="4"/></g>
-          <g data-it="bone1">${boneMk('bn')}</g>
-          <g data-it="bone2"><path class="tg" d="M-150 46 L-30 4 M-150 34 L-30 -4" stroke="#64748b" stroke-width="5" stroke-linecap="round" fill="none" style="display:none"/>${boneMk('bn')}<g class="smk"></g></g>
+            <g class="lcap" data-cap="1"><path d="M-17 -64 L-15 -98 Q0 -108 15 -98 L17 -64 Z" fill="url(#vlGlass)" stroke="#8eaabf" stroke-width="2.5"/></g></g>
+          <g data-it="matchbox" filter="url(#vlSh)"><rect x="-32" y="-24" width="64" height="24" rx="3" fill="url(#vlBox)"/><rect x="-32" y="-7" width="64" height="7" fill="#57270e"/><rect x="-24" y="-20" width="48" height="11" rx="2" fill="#fde68a"/><text x="0" y="-11.5" class="vltag xs">Сіріңке</text></g>
+          <g data-it="tongs" filter="url(#vlSh)"><path d="M-62 -6 L52 -14 M-62 -18 L52 -14" stroke="url(#vlMetal)" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="-62" cy="-12" r="7" fill="none" stroke="#64748b" stroke-width="4"/></g>
+          <g data-it="bone1" filter="url(#vlSh)">${boneMk('bn')}</g>
+          <g data-it="bone2" filter="url(#vlSh)"><path class="tg" d="M-150 46 L-30 4 M-150 34 L-30 -4" stroke="#64748b" stroke-width="5" stroke-linecap="round" fill="none" style="display:none"/>${boneMk('bn')}<g class="smk"></g></g>
           <g data-it="match" style="display:none"><line x1="0" y1="0" x2="0" y2="-46" stroke="#e7c08a" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-47" r="4.5" fill="#7f1d1d"/><g class="mfl"><path d="M0 -70 C 6 -62 7 -55 0 -50 C -7 -55 -6 -62 0 -70Z" fill="url(#vlFl)"/></g></g>
-          <g class="vlstream" style="display:none"><line stroke="#a7e3c0" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/></g>
+          <g class="vlstream" style="display:none"><line stroke="#bfe6cf" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/></g>
           <g class="vlfrag"></g>
         </g>
       </svg>
+      <div class="vlfoot">
+        <div class="vlmsg"><div id="vlHint"></div></div>
+        <div class="vlnav"><div class="vlsp" role="group" aria-label="Жылдамдық">${[[1,'×1'],[4,'×4'],[20,'×20']].map(([v,l],i)=>`<button type="button" data-sp="${v}" aria-pressed="${i===0}" title="Таймер жылдамдығы">${l}</button>`).join('')}</div>
+          <button class="vlbtn" id="vlReset" type="button" title="Қайта бастау" aria-label="Қайта бастау">↺</button><button class="vlbtn" id="vlFull" type="button" title="Толық экран" aria-label="Толық экран">⛶</button></div>
+      </div>
     </div>
     <aside class="vlside">
-      <div class="vlbar"><span>Жылдамдық</span><div class="seg2 vlsp">${[[1,'×1'],[4,'×4'],[20,'×20']].map(([v,l],i)=>`<button data-sp="${v}" aria-pressed="${i===0}">${l}</button>`).join('')}</div><button class="sbtn" id="vlFull" type="button">⛶ Толық экран</button><button class="sbtn" id="vlReset" type="button">↺ Қайта бастау</button></div>
       <div class="vlexp"><h4>1-тәжірибе. Қышқылмен әсер ету</h4><ol id="vlS1"></ol>
         <div class="vltimer" id="vlT1"><span class="tl">⏱ Таймер</span><b>00:00</b><span class="of">/ 24:00 сағ</span><button type="button" class="vlpause" data-t="1">⏸</button><i><em></em></i></div></div>
       <div class="vlexp"><h4>2-тәжірибе. Күйдіру</h4><ol id="vlS2"></ol>
@@ -3159,7 +3196,7 @@ function boneLab(host){
   const svg=host.querySelector('svg'), hintEl=host.querySelector('#vlHint');
   const IT={}; host.querySelectorAll('[data-it]').forEach(g=>IT[g.dataset.it]=g);
   const lbl=k=>host.querySelector(`[data-lbl="${k}"]`);
-  const S1=['Колбаны сөреден алып, үстелге қойыңыз','Колбаға 10% тұз қышқылын құйыңыз','1-сүйекті қышқылға салыңыз','Таймер: 24 сағат күтіңіз','Сүйекті шығарып, 1-табаққа қойыңыз','1-сүйекті басып, иіп көріңіз'];
+  const S1=['Колбаны алып, үстелдің алдыңғы жағына қойыңыз','Колбаға 10% тұз қышқылын құйыңыз','1-сүйекті қышқылға салыңыз','Таймер: 24 сағат күтіңіз','Сүйекті шығарып, 1-табаққа қойыңыз','1-сүйекті басып, иіп көріңіз'];
   const S2=['Спиртшамды үстелге қойыңыз','Қақпағын алыңыз (спиртшамды басыңыз)','Сіріңкені жағып, білтеге апарыңыз','2-сүйекті қысқашпен ұстаңыз (қысқашты сүйекке апарыңыз)','Сүйекті жалынға ұстаңыз — 10 минут','Сүйекті 2-табаққа қойыңыз','Спиртшамды қақпағымен өшіріңіз','2-сүйекті басып көріңіз'];
   let st, speed=1, sel=null, busy=false, raf=0, last=0, matchTimer=0;
   const P={}; // ағымдағы орындар
@@ -3171,7 +3208,7 @@ function boneLab(host){
     host.querySelector('.vlfrag').innerHTML=''; host.querySelector('.bub').innerHTML=''; host.querySelector('.fin').innerHTML=''; IT.bone2.querySelector('.smk').innerHTML='';
     host.querySelector('#vlJr').innerHTML='<li class="muted">Сүйектерді табақта басып, иіп көріңіз — нәтижесі осында жазылады.</li>';
     [IT.bone0,IT.bone1,IT.bone2].forEach(g=>setBone(g,0,BONE_C,BONE_O));
-    hint('Сөредегі заттарды тышқанмен (саусақпен) сүйреп, үстелге апарыңыз. Немесе затты басып, сосын баратын жерін басыңыз.');
+    hint('Үстелдің артындағы заттарды тышқанмен (саусақпен) сүйреп, үстелге апарыңыз. Немесе затты басып, сосын баратын жерін басыңыз.');
     draw();
   }
   // ---- сүйек пішіні: k=0 түзу, k=1 иілген
@@ -3186,9 +3223,11 @@ function boneLab(host){
   }
   const mix=(a,b,t)=>{ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a),B=p(b); return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],Math.max(0,Math.min(1,t)))).toString(16).padStart(2,'0')).join(''); };
   // ---- көрініс
-  function place(k){ const g=IT[k]; if(!g||!P[k]) return; g.setAttribute('transform',`translate(${P[k][0]},${P[k][1]})${k==='acid'&&P.acidRot?` rotate(${P.acidRot} 0 -50)`:''}`); }
+  function place(k){ const g=IT[k]; if(!g||!P[k]) return; g.setAttribute('transform',`translate(${P[k][0]},${P[k][1]})${k==='acid'&&P.acidRot?` rotate(${P.acidRot} 0 -65)`:''}`); }
   function draw(){
     ['flask','acid','lamp','matchbox','tongs','bone1','bone2','match'].forEach(place);
+    const par=IT.flask.parentNode; ['bone0','flask','acid','lamp','matchbox','tongs','bone1','bone2','match'].map(k=>[k,k==='bone0'?BENCH-10:P[k][1]+(k==='bone2'&&st.bone2==='fire'?200:0)]).sort((x,y)=>x[1]-y[1]).forEach(([k])=>par.appendChild(IT[k]));
+    par.appendChild(host.querySelector('.vlstream')); par.appendChild(host.querySelector('.vlfrag'));
     IT.flask.style.display=''; IT.bone1.style.display = st.bone1==='flask'?'none':'';
     IT.tongs.style.display = st.tongs?'none':'';
     IT.bone2.querySelector('.tg').style.display = st.tongs?'':'none';
@@ -3259,7 +3298,7 @@ function boneLab(host){
       if(st.bone1==='shelf'&&onFlask&&st.flask==='A'){
         if(!st.poured){ hint('Алдымен колбаға қышқыл құйыңыз.',true); await goHome(k); }
         else { await moveTo('bone1',F[0],F[1]-175,300); await moveTo('bone1',F[0],F[1]-14,500); st.bone1='flask'; st.acidRun=true; drawInside(); hint('Сүйек қышқылға салынды. Көпіршіктер — сүйектегі кальций тұздарының қышқылмен әрекеттесуінен бөлінген <b>көмірқышқыл газы</b>. Таймер іске қосылды (24 сағат).'); }
-      } else if(st.bone1==='flask'&&near(pt,SPOT.dish1,110)){ await moveTo('bone1',SPOT.dish1[0],BENCH-8); st.bone1='dish1'; hint('Сүйек 1-табақта. Енді оны <b>басып</b>, иіп көріңіз.'); }
+      } else if(st.bone1==='flask'&&near(pt,SPOT.dish1,110)){ await moveTo('bone1',SPOT.dish1[0],BENCH-10); st.bone1='dish1'; hint('Сүйек 1-табақта. Енді оны <b>басып</b>, иіп көріңіз.'); }
       else if(st.bone1==='flask'){ await moveTo('bone1',F[0],F[1]-14,300); IT.bone1.style.display='none'; hint('Сүйекті 1-табаққа апарыңыз.',true); }
       else { if(onFlask&&st.flask!=='A') hint('Алдымен колбаны үстелге қойып, қышқыл құйыңыз.',true); await goHome(k); }
     }
@@ -3275,7 +3314,7 @@ function boneLab(host){
     else if(k==='matchbox'){ /* қорап өз орнында */ await goHome(k); }
     else if(k==='tongs'){ if(st.bone2==='shelf'&&near(pt,P.bone2,90)){ st.tongs=true; st.bone2='tongs'; P.tongs=[...HOME.tongs]; hint('Сүйек қысқашпен ұсталды. Енді оны <b>жалынға</b> апарыңыз.'); } else await goHome(k); }
     else if(k==='bone2'){
-      if(st.bone2==='fire'){ if(near(pt,SPOT.dish2,120)){ await moveTo('bone2',SPOT.dish2[0],BENCH-8); st.bone2='dish2'; st.tongs=false; P.tongs=[...HOME.tongs]; hint(st.lit?'Енді спиртшамды <b>қақпағымен</b> жабыңыз (қақпақты басыңыз).':'2-сүйекті басып көріңіз.'); } else await moveTo('bone2',L[0],L[1]-138,300); }
+      if(st.bone2==='fire'){ if(near(pt,SPOT.dish2,120)){ await moveTo('bone2',SPOT.dish2[0],BENCH-10); st.bone2='dish2'; st.tongs=false; P.tongs=[...HOME.tongs]; hint(st.lit?'Енді спиртшамды <b>қақпағымен</b> жабыңыз (қақпақты басыңыз).':'2-сүйекті басып көріңіз.'); } else await moveTo('bone2',L[0],L[1]-138,300); }
       else if(onLampFlame||onLamp){
         if(!st.tongs){ hint('Ыстық! Сүйекті қолмен ұстамаңыз — алдымен <b>қысқашты</b> сүйекке апарыңыз.',true); await goHome(k); }
         else if(!st.lit){ hint('Алдымен спиртшамды жағыңыз.',true); await moveTo('bone2',...HOME.bone2); st.bone2='tongs'; }
@@ -3285,13 +3324,13 @@ function boneLab(host){
     } finally { busy=false; sel=null; draw(); }
   }
   async function pour(){
-    const F=P.flask, mouth=[0,-112], c=[0,-50], ang=-118*Math.PI/180;
+    const F=P.flask, mouth=[0,-136], c=[0,-65], ang=-118*Math.PI/180;
     const rx=(mouth[0]-c[0])*Math.cos(ang)-(mouth[1]-c[1])*Math.sin(ang)+c[0], ry=(mouth[0]-c[0])*Math.sin(ang)+(mouth[1]-c[1])*Math.cos(ang)+c[1];
     const tx=F[0]+16-rx, ty=F[1]-178-ry;
     IT.acid.querySelector('.acap').style.display='none';
     await moveTo('acid',tx,ty,500);
     await tween(350,t=>{ P.acidRot=-118*t; place('acid'); });
-    const sg=host.querySelector('.vlstream'), ln=sg.querySelector('line'); sg.style.display='';
+    const sg=host.querySelector('.vlstream'), ln=sg.querySelector('line'); sg.style.display=''; sg.parentNode.appendChild(sg);
     const liq=IT.flask.querySelector('.liq'), surf=IT.flask.querySelector('.surf');
     let off=0;
     await tween(1600,t=>{ const lv=60*t; liq.setAttribute('y',-lv); liq.setAttribute('height',lv); surf.setAttribute('y1',-lv); surf.setAttribute('y2',-lv); surf.setAttribute('opacity',t>0?1:0);
@@ -3359,7 +3398,7 @@ function boneLab(host){
       const parts=Array.from({length:14},(_,i)=>({x:x-34+i*5+Math.random()*4, y:y+Math.random()*6-3, vx:(Math.random()-.5)*2.2, vy:-Math.random()*2.5, r:2+Math.random()*4, s:Math.random()*360}));
       fr.innerHTML=parts.map(p=>`<rect width="${p.r*2}" height="${p.r*1.4}" rx="1" fill="#f5f5f3" stroke="#9ca3af"/>`).join('');
       const els=[...fr.children];
-      await tween(900,t=>{ parts.forEach((p,i)=>{ const yy=Math.min(BENCH+2-p.r, p.y+p.vy*t*40+t*t*60); els[i].setAttribute('transform',`translate(${p.x+p.vx*t*40},${yy}) rotate(${p.s+t*90})`); }); });
+      await tween(900,t=>{ parts.forEach((p,i)=>{ const yy=Math.min(BENCH-4-p.r, p.y+p.vy*t*40+t*t*60); els[i].setAttribute('transform',`translate(${p.x+p.vx*t*40},${yy}) rotate(${p.s+t*90})`); }); });
       hint('Күйдірілген сүйек <b>морт сынып, үгітіледі</b>: органикалық заты жанып кетті, тек бейорганикалық заттар — <b>кальций тұздары</b> қалды.');
       st.bent.b2=1; journal('<b>2-сүйек (күйдірілген):</b> морт сынып үгітіледі — органикалық зат жанып кеткен, тек минерал тұздар қалды.');
     }
