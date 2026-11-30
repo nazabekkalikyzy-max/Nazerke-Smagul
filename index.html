@@ -348,6 +348,12 @@ textarea.notes:focus{outline:2px solid var(--accent);outline-offset:1px}
 .pill button:hover{background:var(--chip)}
 .pill .ic{width:17px;height:17px}
 
+.vstyle{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px;box-shadow:0 8px 20px -14px rgba(var(--shadow),.5)}
+.vstyle button{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:11px;font-size:13px;font-weight:600;color:var(--muted)}
+.vstyle button b{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;background:var(--chip);font-size:11.5px;color:var(--ink)}
+.vstyle button:hover{background:var(--chip)}
+.vstyle button[aria-pressed="true"]{background:var(--grad);color:#fff}.vstyle button[aria-pressed="true"] b{background:rgba(255,255,255,.25);color:#fff}
+@media (max-width:700px){.vstyle{bottom:56px}.vstyle button{padding:0 7px;font-size:12px}.vstyle button span{display:none}.vstyle button[aria-pressed="true"] span{display:inline}}
 /* labels */
 .labels{position:absolute;inset:0;pointer-events:none;z-index:5}
 .labels svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -410,7 +416,7 @@ textarea.notes:focus{outline:2px solid var(--accent);outline-offset:1px}
   .mlist{display:flex!important}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.mlist{display:none;gap:6px;position:absolute;left:14px;bottom:62px;z-index:6;flex-wrap:wrap;max-width:calc(100% - 28px)}
+.mlist{display:none;gap:6px;position:absolute;left:0;right:0;top:64px;z-index:6;flex-wrap:nowrap;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mlist::-webkit-scrollbar{display:none}.mlist button{flex:none}
 .mlist button{height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;background:var(--panel);border:1px solid var(--line)}
 .mlist button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:760px){
@@ -438,7 +444,7 @@ textarea.notes:focus{outline:2px solid var(--accent);outline-offset:1px}
   .rail{left:10px;gap:6px}
   .rbtn{width:34px;height:34px}
   .pill{bottom:10px}
-  .mlist{left:10px;bottom:54px}
+  .mlist{padding:0 10px 4px}
   .lab{padding:3px 7px}
   .lab b{font-size:11px}.lab i{font-size:10px}
   #detail h1{font-size:32px}
@@ -1156,6 +1162,12 @@ body.aropen{overflow:hidden}body.aropen .rb-fab{display:none}
           <button class="rbtn" id="expand" aria-label="Толық экран" aria-pressed="false"><svg class="ic"><use href="#i-expand"/></svg></button>
         </div>
         <div class="mlist" id="mlist"></div>
+        <div class="vstyle" role="group" aria-label="Көрініс түрі">
+          <button data-vs="real" aria-pressed="true" title="Шынайы көрініс"><b>1</b><span>Шынайы</span></button>
+          <button data-vs="xray" aria-pressed="false" title="Рентген: мүше мөлдір, ішкі бөліктер көрінеді"><b>2</b><span>Рентген</span></button>
+          <button data-vs="draw" aria-pressed="false" title="Оқулықтағы суреттей: түсті, контурлы"><b>3</b><span>Сызба</span></button>
+          <button data-vs="clay" aria-pressed="false" title="Мүсін: бір түсті, пішіні айқын"><b>4</b><span>Мүсін</span></button>
+        </div>
         <div class="pill">
           <button id="turnL" aria-label="Солға 90° бұру"><svg class="ic"><use href="#i-ccw"/></svg></button>
           <button id="turn360" aria-label="Толық айналым">360°</button>
@@ -1186,20 +1198,22 @@ const SECTIONS = [
   { id:'videos', icon:'i-play', title:'Видеосабақтар', text:'Оқулық тақырыптары бойынша бейнесабақтар. Әр бейне өз тақырыбының бетінде де көрсетіледі.', ready:true, badge:'1 бейне' },
   { id:'anims', icon:'i-pulse', title:'Анимациялар', text:'Күрделі үдерістер қозғалыспен: қан айналым шеңберлері, жүрек жұмысы, газ алмасу.', ready:true, badge:'Жаңа' },
   { id:'glossary', icon:'i-book', title:'Терминдер сөздігі', text:'Оқулықтағы терминдер қазақша, орысша және латынша, қысқа анықтамасымен.', ready:true, badge:'Сөздік' },
-  { id:'models', icon:'i-cube', title:'3D модельдер', text:'8 мүше: жүрек, ми, көз, тістер, өкпе, бүйрек, қаңқа, тізе буыны. Айналдырып, бөліктерін зерттеңіз және AR арқылы бөлмеде көріңіз.', ready:true, badge:'8 модель · AR' },
+  { id:'models', icon:'i-cube', title:'3D модельдер', text:'15 модель: жүректен бастап жүйке, асқорыту, бұлшық ет жүйелеріне дейін. Айналдырып, бөліктерін зерттеңіз және AR арқылы бөлмеде көріңіз.', ready:true, badge:'15 модель · AR' },
   { id:'labs', icon:'i-flask', title:'Зертханалық жұмыстар', text:'Көру, есту, тері, қан айналым, тыныс алу және тірек-қимыл жүйесіне арналған жұмыстар: нәтижені енгізсеңіз, сайт қорытынды шығарады.', ready:true, badge:'11 жұмыс' },
   { id:'tasks', icon:'i-check', title:'Тақырыптар', text:'34 тақырып бойынша теориялық материал, негізгі терминдер және сұрақ-жауаптарды жаттау.', ready:true, badge:'34 тақырып' },
   { id:'exam', icon:'i-cap', title:'Бақылауға дайындық', text:'Бірнеше бөлімнің сұрақтарын араластырып бекіту: флеш-карталар, тест және база.', ready:true, badge:'429 сұрақ' },
 ];
 
 const SYSTEMS = [
-  { name:'Қан айналым жүйесі', items:[{ key:'heart', name:'Жүрек', lat:'Cor', icon:'i-heart' }] },
+  { name:'Қан айналым жүйесі', items:[{ key:'heart', name:'Жүрек', lat:'Cor', icon:'i-heart' },{ key:'vessels', name:'Қан тамырлары', icon:'i-pulse' }] },
   { name:'Жүйке жүйесі', items:[{ key:'brain', name:'Ми', lat:'Encephalon', icon:'i-brain' }] },
-  { name:'Асқорыту жүйесі', items:[{ key:'teeth', name:'Тістер', lat:'Dentes', icon:'i-tooth' }] },
-  { name:'Сезім мүшелері', items:[{ key:'eye', name:'Көз', lat:'Oculus', icon:'i-eye' }] },
+  { name:'Асқорыту жүйесі', items:[{ key:'digestive', name:'Асқорыту жүйесі', icon:'i-stomach' },{ key:'teeth', name:'Тістер', lat:'Dentes', icon:'i-tooth' }] },
+  { name:'Сезім мүшелері', items:[{ key:'eye', name:'Көз', lat:'Oculus', icon:'i-eye' },{ key:'ear', name:'Құлақ', icon:'i-info' }] },
   { name:'Тыныс алу жүйесі', items:[{ key:'lungs', name:'Өкпе', icon:'i-lungs' }] },
   { name:'Зәр шығару жүйесі', items:[{ key:'kidney', name:'Бүйрек', icon:'i-kidney' }] },
-  { name:'Тірек-қимыл жүйесі', items:[{ key:'skeleton', name:'Қаңқа', icon:'i-bone' },{ key:'knee', name:'Тізе буыны', icon:'i-bone' }] },
+  { name:'Тірек-қимыл жүйесі', items:[{ key:'skeleton', name:'Қаңқа', icon:'i-bone' },{ key:'muscles', name:'Бұлшық еттер', icon:'i-body' },{ key:'knee', name:'Тізе буыны', icon:'i-bone' }] },
+  { name:'Реттелу жүйелері', items:[{ key:'nervous', name:'Жүйке жүйесі', icon:'i-nodes' },{ key:'endocrine', name:'Ішкі секреция бездері', icon:'i-bolt' }] },
+  { name:'Иммундық жүйе', items:[{ key:'lymph', name:'Лимфа жүйесі', icon:'i-nodes' }] },
 ];
 
 const ORGANS = {
@@ -1491,6 +1505,199 @@ const ORGANS = {
       ligament:{ kz:'Буын байламдары', layer:'out', col:'#e8a65a', desc:'Сүйектерді бір-біріне бекітетін берік дәнекер ұлпа тяждары. Буынның тұрақтылығын сақтайды.' },
     },
   }
+,
+  digestive: {
+    name:'Асқорыту жүйесі', system:'Асқорыту жүйесі', noCut:true,
+    real:{ file:'digestive_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['tongue', 'salivary', 'pharynx', 'esophagus', 'stomach', 'duodenum', 'small', 'large', 'appendix', 'liver', 'gallbladder', 'pancreas'],
+      dirs:{ tongue:[0.3,1,1], salivary:[-1,1,0.4], pharynx:[-0.6,1,0.3], esophagus:[0.6,0.6,0.6], stomach:[1,0.3,0.8], duodenum:[0.4,0,1], small:[0.3,-0.6,1], large:[-1,-0.4,0.6], appendix:[-0.8,-1,0.6], liver:[-1,0.4,1], gallbladder:[-0.6,-0.1,1], pancreas:[0.9,-0.1,0.6] },
+      mat:{ tongue:['#e07a86',0.55,0,0.2], salivary:['#e8c07a',0.55,0,0.2], pharynx:['#e9a0a0',0.55,0,0.2], esophagus:['#e48a7c',0.55,0,0.2], stomach:['#e8977f',0.55,0,0.2], duodenum:['#f0b48a',0.55,0,0.2], small:['#f3c2a0',0.55,0,0.2], large:['#d9a07c',0.55,0,0.2], appendix:['#c98a6a',0.55,0,0.2], liver:['#9b3b2e',0.45,0,0.2], gallbladder:['#5aa34a',0.4,0,0.2], pancreas:['#e8c58a',0.55,0,0.2] } },
+    tags:['Асқорыту жолы', 'Ас қорыту бездері', '~8–9 м'],
+    desc:'Асқорыту жүйесі асқорыту жолынан (ауыз қуысы, жұтқыншақ, өңеш, асқазан, ашішек, тоқішек) және ас қорыту бездерінен (сілекей бездері, бауыр, ұйқы безі) тұрады. Мұнда тағам ұсақталып, ыдырайды да, қоректік заттар қанға сіңеді.',
+    traits:[
+      {icon:'i-stomach',label:'Асқорыту жолы',value:'Ауыздан аналь тесігіне дейін'},
+      {icon:'i-liver',label:'Ең ірі без',value:'Бауыр'},
+      {icon:'i-layers',label:'Бездері',value:'Сілекей бездері, бауыр, ұйқы безі'},
+      {icon:'i-info',label:'Сіңу',value:'Негізінен ашішекте'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      tongue:{ kz:'Тіл', layer:'out', col:'#e07a86', desc:'Ауыз қуысындағы бұлшық етті мүше. Тағамды араластырады, дәмді сезеді, жұтуға және сөйлеуге қатысады.' },
+      salivary:{ kz:'Сілекей бездері', layer:'out', col:'#e8c07a', desc:'Үш жұп ірі без: шықшыт, жақасты және тіласты бездері. Сілекей тағамды шылап, крахмалды ыдырата бастайды.' },
+      pharynx:{ kz:'Жұтқыншақ', layer:'out', col:'#e9a0a0', desc:'Ауыз қуысын өңешпен жалғайтын бұлшық етті түтік. Мұнда асқорыту және тыныс жолдары қиылысады.' },
+      esophagus:{ kz:'Өңеш', layer:'out', col:'#e48a7c', desc:'Жұтқыншақтан асқазанға тағам өткізетін ұзындығы ~25 см бұлшық етті түтік. Толқын тәрізді жиырылып, тағамды төмен итереді.' },
+      stomach:{ kz:'Асқазан', layer:'out', col:'#e8977f', desc:'Тағам жиналатын қапшық тәрізді мүше. Асқазан сөліндегі тұз қышқылы мен ферменттер нәруыздарды ыдырата бастайды.' },
+      duodenum:{ kz:'Ұлтабар', layer:'out', col:'#f0b48a', desc:'Ашішектің бірінші бөлімі. Оған бауырдан өт, ұйқы безінен ас қорыту сөлі құйылады.' },
+      small:{ kz:'Ашішек', layer:'out', col:'#f3c2a0', desc:'Ең ұзын бөлім. Мұнда қорытылу аяқталып, ішек бүрлері арқылы қоректік заттар қанға сіңеді.' },
+      large:{ kz:'Тоқішек', layer:'out', col:'#d9a07c', desc:'Ашішекті айнала орналасқан жуан ішек. Мұнда су мен тұздар сіңіп, нәжіс түзіледі.' },
+      appendix:{ kz:'Құрт тәрізді өсінді (аппендикс)', layer:'out', col:'#c98a6a', desc:'Соқырішектің кішкентай өсіндісі. Қабынуы — аппендицит.' },
+      liver:{ kz:'Бауыр', layer:'out', col:'#9b3b2e', desc:'Ағзадағы ең ірі без. Өт түзеді, қанды зиянды заттардан тазартады, гликоген қорын жинайды.' },
+      gallbladder:{ kz:'Өт қабы', layer:'out', col:'#5aa34a', desc:'Бауыр түзген өт жиналатын шағын қапшық. Өт майларды ұсақ тамшыларға бөледі.' },
+      pancreas:{ kz:'Ұйқы безі', layer:'out', col:'#e8c58a', desc:'Асқазанның артында жатқан аралас без: ас қорыту сөлін ұлтабарға, ал инсулин мен глюкагонды қанға бөледі.' },
+    },
+  },
+  ear: {
+    name:'Есту мүшесі', system:'Сезім мүшелері', noCut:true,
+    real:{ file:'ear_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0.9, pitch:0.15 },
+      parts:['temporal', 'membrane', 'malleus', 'incus', 'stapes', 'cochlea', 'vestibule', 'tube', 'nerve'],
+      dirs:{ temporal:[-0.4,1,0.3], membrane:[1,0.4,0.6], malleus:[0.6,1,0.6], incus:[0.2,1,-0.2], stapes:[0.4,-1,0.6], cochlea:[-0.4,-0.6,1], vestibule:[-1,0.8,0], tube:[0.8,-1,1], nerve:[-1,-0.3,-0.4] },
+      mat:{ temporal:['#e9dcc0',0.6,0,0.2,0.22], membrane:['#f2b8a0',0.5,0,0.4], malleus:['#f2d16b',0.4,0,0.2], incus:['#f2a65a',0.4,0,0.2], stapes:['#e06b5a',0.4,0,0.2], cochlea:['#6fb3e0',0.4,0,0.2], vestibule:['#8fd18a',0.4,0,0.2], tube:['#c79be0',0.55,0,0.2], nerve:['#f5e05a',0.55,0,0.2] } },
+    tags:['Ортанғы құлақ', 'Ішкі құлақ', '3 есту сүйекшесі'],
+    desc:'Құлақ үш бөлімнен тұрады: сыртқы, ортанғы және ішкі құлақ. Үлгіде самай сүйегі мөлдір етіліп, оның ішіндегі дабыл жарғағы, үш есту сүйекшесі, ұлу мен тепе-теңдік мүшесі көрсетілген.',
+    traits:[
+      {icon:'i-layers',label:'Бөлімдері',value:'Сыртқы, ортанғы, ішкі құлақ'},
+      {icon:'i-bone',label:'Есту сүйекшелері',value:'Балғашық, төстік, үзеңгі'},
+      {icon:'i-target',label:'Есту рецепторлары',value:'Ұлудың ішінде'},
+      {icon:'i-info',label:'Тепе-теңдік',value:'Вестибула аппараты'},
+    ],
+    home:{ yaw:0.9, pitch:0.15 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      temporal:{ kz:'Самай сүйегі', layer:'out', col:'#e9dcc0', desc:'Бас сүйектің бүйір сүйегі. Ортанғы және ішкі құлақ осы сүйектің ішінде қорғалып жатады.' },
+      membrane:{ kz:'Дабыл жарғағы', layer:'out', col:'#f2b8a0', desc:'Сыртқы және ортанғы құлақты бөлетін жұқа жарғақ. Дыбыс толқындары оны тербелтеді.' },
+      malleus:{ kz:'Балғашық', layer:'out', col:'#f2d16b', desc:'Дабыл жарғағына бекіген бірінші есту сүйекшесі. Тербелісті төстікке береді.' },
+      incus:{ kz:'Төстік', layer:'out', col:'#f2a65a', desc:'Балғашық пен үзеңгінің арасындағы есту сүйекшесі.' },
+      stapes:{ kz:'Үзеңгі', layer:'out', col:'#e06b5a', desc:'Адам денесіндегі ең кішкентай сүйек. Сопақ терезеге тіреліп, тербелісті ішкі құлаққа береді.' },
+      cochlea:{ kz:'Ұлу', layer:'out', col:'#6fb3e0', desc:'Ширатылған өзек, ішінде есту рецепторлары (кірпікшелі жасушалар) орналасқан.' },
+      vestibule:{ kz:'Вестибула аппараты', layer:'out', col:'#8fd18a', desc:'Кіреберіс пен үш жартылай дөңгелек өзекшеден тұратын тепе-теңдік мүшесі.' },
+      tube:{ kz:'Евстахий түтігі', layer:'out', col:'#c79be0', desc:'Ортанғы құлақты жұтқыншақпен жалғайтын түтік. Дабыл жарғағының екі жағындағы қысымды теңестіреді.' },
+      nerve:{ kz:'Есту жүйкесі', layer:'out', col:'#f5e05a', desc:'Ұлу мен вестибула аппаратынан шыққан импульстерді миға жеткізеді.' },
+    },
+  },
+  endocrine: {
+    name:'Ішкі секреция бездері', system:'Координация және реттелу', noCut:true,
+    real:{ file:'endocrine_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['pituitary', 'pineal', 'thyroid', 'parathyroid', 'thymus', 'adrenal', 'pancreas'],
+      dirs:{ pituitary:[1,-0.2,0.6], pineal:[-1,0.4,-0.3], thyroid:[1,0.3,1], parathyroid:[-1,0,-0.4], thymus:[-1,0.3,1], adrenal:[1,0.6,0], pancreas:[1,-0.6,1] },
+      mat:{ pituitary:['#5bc2e7',0.4,0,0.2], pineal:['#a78bfa',0.4,0,0.2], thyroid:['#e86f8a',0.45,0,0.2], parathyroid:['#f5b041',0.4,0,0.2], thymus:['#f0a0c0',0.5,0,0.2], adrenal:['#f2c14e',0.45,0,0.2], pancreas:['#e8c58a',0.55,0,0.2], ctx:['#b8c4cf',0.6,0,0.2,0.13] } },
+    tags:['Гормондар', 'Өзегі жоқ', 'Қанға бөледі'],
+    desc:'Ішкі секреция бездерінің өзегі болмайды: олар гормондарын тікелей қанға бөледі. Гормондар қанмен тарап, мүшелердің жұмысын реттейді. Үлгіде бездер орналасқан жерлерінде көрсетілген, ал ми, кеңірдек және бүйректер бағдар үшін мөлдір етілген.',
+    traits:[
+      {icon:'i-nodes',label:'Бөлетіні',value:'Гормондар'},
+      {icon:'i-brain',label:'Басқарушы без',value:'Гипофиз'},
+      {icon:'i-pulse',label:'Жолы',value:'Тікелей қанға'},
+      {icon:'i-layers',label:'Аралас без',value:'Ұйқы безі'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      pituitary:{ kz:'Гипофиз', layer:'out', col:'#5bc2e7', desc:'Мидың астыңғы бетіндегі кішкентай без — «бездер патшасы». Өсу гормонын бөледі және басқа бездерді басқарады.' },
+      pineal:{ kz:'Эпифиз', layer:'out', col:'#a78bfa', desc:'Мидың ішіндегі шағын без. Ұйқы мен сергектік ырғағын реттейтін гормон бөледі.' },
+      thyroid:{ kz:'Қалқанша без', layer:'out', col:'#e86f8a', desc:'Көмейдің алдында жатқан без. Йоды бар тироксин гормонын бөледі, ол зат алмасуды күшейтеді.' },
+      parathyroid:{ kz:'Қалқанша маңы бездері', layer:'out', col:'#f5b041', desc:'Қалқанша бездің артқы бетіндегі 4 ұсақ без. Қандағы кальций мөлшерін реттейді.' },
+      thymus:{ kz:'Айырша без', layer:'out', col:'#f0a0c0', desc:'Кеуде қуысының жоғарғы жағындағы без. Т-лимфоциттерді жетілдіреді, балаларда жақсы дамыған.' },
+      adrenal:{ kz:'Бүйрекүсті бездері', layer:'out', col:'#f2c14e', desc:'Бүйректердің үстінде жатқан жұп без. Адреналин және басқа гормондар бөледі.' },
+      pancreas:{ kz:'Ұйқы безі', layer:'out', col:'#e8c58a', desc:'Аралас без: инсулин мен глюкагонды қанға бөліп, қандағы глюкоза мөлшерін реттейді.' },
+      ctx:{ kz:'Бағдар мүшелері (ми, кеңірдек, бүйрек)', layer:'out', col:'#b8c4cf', desc:'Бездердің қай жерде орналасқанын түсіну үшін мөлдір етіп көрсетілген мүшелер.' },
+    },
+  },
+  nervous: {
+    name:'Жүйке жүйесі', system:'Координация және реттелу', noCut:true,
+    real:{ file:'nervous_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['cerebrum', 'cerebellum', 'brainstem', 'spinal', 'cranial', 'spinalnerves'],
+      dirs:{ cerebrum:[0.3,1,0.6], cerebellum:[-1,0.2,-0.6], brainstem:[1,-0.2,0.2], spinal:[-0.3,0.2,-1], cranial:[1,0.5,1], spinalnerves:[1,-0.5,0.4] },
+      mat:{ cerebrum:['#f2b8a8',0.55,0,0.2], cerebellum:['#c792d6',0.55,0,0.2], brainstem:['#7fc8c0',0.55,0,0.2], spinal:['#f5e1a4',0.55,0,0.2], cranial:['#f2d16b',0.45,0,0.2], spinalnerves:['#f5d76e',0.45,0,0.2] } },
+    tags:['Орталық жүйке жүйесі', 'Шеткі жүйке жүйесі', 'Нейрондар'],
+    desc:'Жүйке жүйесі ағзаның барлық мүшелерінің жұмысын басқарады. Ол орталық (ми мен жұлын) және шеткі (ми және жұлын жүйкелері) бөлімдерден тұрады. Жүйкелер сезім мүшелерінен хабарды миға жеткізеді, ал мидан бұлшық еттерге бұйрық апарады.',
+    traits:[
+      {icon:'i-brain',label:'Орталық бөлімі',value:'Ми және жұлын'},
+      {icon:'i-nodes',label:'Шеткі бөлімі',value:'Жүйкелер мен түйіндер'},
+      {icon:'i-layers',label:'Ми жүйкелері',value:'12 жұп'},
+      {icon:'i-bolt',label:'Жұлын жүйкелері',value:'31 жұп'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      cerebrum:{ kz:'Үлкен ми жарты шарлары', layer:'out', col:'#f2b8a8', desc:'Мидың ең үлкен бөлімі. Ойлау, есте сақтау, сөйлеу, сезу және ерікті қозғалыстар орталықтары осында.' },
+      cerebellum:{ kz:'Мишық', layer:'out', col:'#c792d6', desc:'Қозғалыстардың үйлесімділігі мен дене тепе-теңдігін сақтайды.' },
+      brainstem:{ kz:'Ми бағаны', layer:'out', col:'#7fc8c0', desc:'Сопақша ми, ми көпірі және ортаңғы ми. Тыныс алу мен жүрек жұмысының орталықтары осында.' },
+      spinal:{ kz:'Жұлын', layer:'out', col:'#f5e1a4', desc:'Омыртқа өзегінде орналасқан. Рефлекстерді жүзеге асырады және миды дене мүшелерімен байланыстырады.' },
+      cranial:{ kz:'Ми жүйкелері', layer:'out', col:'#f2d16b', desc:'Мидан шығатын 12 жұп жүйке: көру, есту, иіс сезу жүйкелері және басқалар.' },
+      spinalnerves:{ kz:'Жұлын жүйкелері', layer:'out', col:'#f5d76e', desc:'Жұлыннан шығатын 31 жұп жүйке. Олар тармақталып, қол-аяқ пен тұлғаның барлық мүшелеріне барады.' },
+    },
+  },
+  muscles: {
+    name:'Бұлшық еттер', system:'Тірек-қимыл жүйесі', noCut:true,
+    real:{ file:'muscles_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['biceps', 'triceps', 'deltoid', 'pectoralis', 'abdominis', 'oblique', 'trapezius', 'latissimus', 'scm', 'chew', 'mimic', 'gluteus', 'quadriceps', 'hamstring', 'sartorius', 'calf', 'shin'],
+      dirs:{ biceps:[1,0.3,1], deltoid:[1,1,0.5], pectoralis:[0.4,0.4,1], abdominis:[0,0,1], oblique:[1,-0.2,0.6], quadriceps:[0.6,-0.3,1], sartorius:[-0.8,-0.3,1], shin:[0.6,-1,1], mimic:[0.4,1,1], scm:[-1,0.6,1], chew:[-1,1,0.5], triceps:[-1,0.2,-0.4], calf:[-1,-1,-0.3], trapezius:[-0.3,1,-1], latissimus:[-1,0,-1], gluteus:[-0.5,-0.4,-1], hamstring:[0.6,-0.6,-1] },
+      mat:{ biceps:['#d9534f',0.6,0,0.1], triceps:['#c0392b',0.6,0,0.1], deltoid:['#e06666',0.6,0,0.1], pectoralis:['#cc4b4b',0.6,0,0.1], abdominis:['#e57373',0.6,0,0.1], oblique:['#d45d5d',0.6,0,0.1], trapezius:['#b94a48',0.6,0,0.1], latissimus:['#c45050',0.6,0,0.1], scm:['#e06c6c',0.6,0,0.1], chew:['#d46a6a',0.6,0,0.1], mimic:['#e88a8a',0.6,0,0.1], gluteus:['#b84444',0.6,0,0.1], quadriceps:['#d65252',0.6,0,0.1], hamstring:['#bf4747',0.6,0,0.1], sartorius:['#e07a5a',0.6,0,0.1], calf:['#c94c4c',0.6,0,0.1], shin:['#d96060',0.6,0,0.1], diaphragm:['#e0915a',0.6,0,0.1], intercostal:['#cf6a6a',0.6,0,0.1], other:['#b55656',0.6,0,0.1] } },
+    tags:['600-ден астам', 'Көлденең жолақты', 'Еркімізге бағынады'],
+    desc:'Қаңқа бұлшық еттері сүйектерге сіңірлер арқылы бекіп, жиырылғанда оларды қозғалтады. Адамда 600-ден астам бұлшық ет бар. Үлгіде басты бұлшық еттер түрлі түспен ажыратылған, қалғандары жалпы түспен берілген.',
+    traits:[
+      {icon:'i-layers',label:'Ұлпасы',value:'Көлденең жолақты'},
+      {icon:'i-bolt',label:'Жұмысы',value:'Жиырылу және босаңсу'},
+      {icon:'i-ccw',label:'Антагонистер',value:'Бицепс — трицепс'},
+      {icon:'i-info',label:'Бекуі',value:'Сіңірлер арқылы'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      biceps:{ kz:'Иықтың екі басты бұлшық еті (бицепс)', layer:'out', col:'#d9534f', desc:'Қолды шынтақтан бүгеді.' },
+      triceps:{ kz:'Иықтың үш басты бұлшық еті (трицепс)', layer:'out', col:'#c0392b', desc:'Қолды шынтақтан жазады — бицепстің антагонисі.' },
+      deltoid:{ kz:'Дельта тәрізді бұлшық ет', layer:'out', col:'#e06666', desc:'Иық буынын жауып тұрады, қолды жоғары көтереді.' },
+      pectoralis:{ kz:'Үлкен кеуде бұлшық еті', layer:'out', col:'#cc4b4b', desc:'Қолды денеге жақындатады және алға тартады.' },
+      abdominis:{ kz:'Құрсақтың түзу бұлшық еті', layer:'out', col:'#e57373', desc:'Тұлғаны алға бүгеді, ішкі мүшелерді ұстап тұрады.' },
+      oblique:{ kz:'Құрсақтың сыртқы қиғаш бұлшық еті', layer:'out', col:'#d45d5d', desc:'Тұлғаны бұрады және бүйірге иеді.' },
+      trapezius:{ kz:'Трапеция тәрізді бұлшық ет', layer:'out', col:'#b94a48', desc:'Жауырынды қозғалтады, басты артқа тартады.' },
+      latissimus:{ kz:'Арқаның жалпақ бұлшық еті', layer:'out', col:'#c45050', desc:'Қолды төмен және артқа тартады.' },
+      scm:{ kz:'Төс-бұғана-емізік бұлшық еті', layer:'out', col:'#e06c6c', desc:'Басты бұрады және иеді.' },
+      chew:{ kz:'Шайнау бұлшық еттері', layer:'out', col:'#d46a6a', desc:'Төменгі жақты қозғалтып, тағамды шайнайды.' },
+      mimic:{ kz:'Мимикалық бұлшық еттер', layer:'out', col:'#e88a8a', desc:'Беттің терісін қозғалтып, күлу, қабақ шыту сияқты сезімдерді білдіреді.' },
+      gluteus:{ kz:'Бөксе бұлшық еттері', layer:'out', col:'#b84444', desc:'Аяқты жамбас буынынан жазады, тік тұруға көмектеседі.' },
+      quadriceps:{ kz:'Санның төрт басты бұлшық еті', layer:'out', col:'#d65252', desc:'Аяқты тізеден жазады. Денедегі ең күшті бұлшық еттердің бірі.' },
+      hamstring:{ kz:'Санның артқы бұлшық еттері', layer:'out', col:'#bf4747', desc:'Аяқты тізеден бүгеді.' },
+      sartorius:{ kz:'Тігінші бұлшық ет', layer:'out', col:'#e07a5a', desc:'Денедегі ең ұзын бұлшық ет; аяқты бүгіп, бұрады.' },
+      calf:{ kz:'Балтыр бұлшық еттері', layer:'out', col:'#c94c4c', desc:'Өкшені көтеріп, аяқтың ұшымен тұруға мүмкіндік береді. Өкше сіңіріне бекиді.' },
+      shin:{ kz:'Сирақтың алдыңғы бұлшық еттері', layer:'out', col:'#d96060', desc:'Табанды жоғары көтереді.' },
+      diaphragm:{ kz:'Көкет', layer:'out', col:'#e0915a', desc:'Кеуде мен құрсақ қуысын бөледі; жиырылғанда дем аламыз.' },
+      intercostal:{ kz:'Қабырғааралық бұлшық еттер', layer:'out', col:'#cf6a6a', desc:'Қабырғаларды көтеріп-түсіріп, тыныс алуға қатысады.' },
+      other:{ kz:'Басқа бұлшық еттер', layer:'out', col:'#b55656', desc:'Үлгідегі қалған бұлшық еттер.' },
+    },
+  },
+  vessels: {
+    name:'Қан тамырлар жүйесі', system:'Қан айналым жүйесі', noCut:true,
+    real:{ file:'vessels_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['heart', 'aorta', 'pulmart', 'pulmvein', 'venacava', 'arteries', 'veins'],
+      dirs:{ heart:[0.6,0.4,1], aorta:[1,1,0.5], pulmart:[-1,1,0.5], pulmvein:[1,0.2,-0.4], venacava:[-1,0.4,0.4], arteries:[1,-0.6,1], veins:[-1,-0.8,0.6] },
+      mat:{ heart:['#c0453a',0.45,0,0.2], aorta:['#d63c2f',0.4,0,0.2], pulmart:['#3557b0',0.4,0,0.2], pulmvein:['#e0605a',0.4,0,0.2], venacava:['#27408a',0.4,0,0.2], arteries:['#e0443a',0.45,0,0.2], veins:['#3b5fc0',0.45,0,0.2] } },
+    tags:['Артериялар', 'Веналар', 'Тұйық жүйе'],
+    desc:'Жүрек пен қан тамырлары тұйық жүйе түзеді. Артериялар қанды жүректен мүшелерге, веналар мүшелерден жүрекке әкеледі. Үлгіде оттегіне бай қан ағатын тамырлар — қызыл, оттегі аз қан ағатын тамырлар — көк түспен берілген.',
+    traits:[
+      {icon:'i-heart',label:'Сорғы',value:'Жүрек'},
+      {icon:'i-pulse',label:'Артериялар',value:'Жүректен мүшелерге'},
+      {icon:'i-layers',label:'Веналар',value:'Мүшелерден жүрекке'},
+      {icon:'i-nodes',label:'Капиллярлар',value:'Зат алмасу жүретін жер'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      heart:{ kz:'Жүрек', layer:'out', col:'#c0453a', desc:'Қанды бүкіл денеге айдайтын бұлшық етті сорғы.' },
+      aorta:{ kz:'Қолқа', layer:'out', col:'#d63c2f', desc:'Сол қарыншадан шығатын ең ірі артерия. Үлкен қан айналым шеңбері осыдан басталады.' },
+      pulmart:{ kz:'Өкпе артериялары', layer:'out', col:'#3557b0', desc:'Оң қарыншадан веналық қанды өкпеге апарады.' },
+      pulmvein:{ kz:'Өкпе веналары', layer:'out', col:'#e0605a', desc:'Өкпеден оттегіне қаныққан қанды сол жүрекшеге әкеледі.' },
+      venacava:{ kz:'Қуыс веналар', layer:'out', col:'#27408a', desc:'Денеден веналық қанды оң жүрекшеге әкелетін ең ірі веналар.' },
+      arteries:{ kz:'Артериялар', layer:'out', col:'#e0443a', desc:'Қанды жүректен мүшелерге апаратын тамырлар; қабырғасы қалың әрі серпімді.' },
+      veins:{ kz:'Веналар', layer:'out', col:'#3b5fc0', desc:'Мүшелерден қанды жүрекке әкелетін тамырлар; ішінде қанды кері ағызбайтын қақпақшалары бар.' },
+    },
+  },
+  lymph: {
+    name:'Лимфа жүйесі', system:'Заттардың тасымалдануы', noCut:true,
+    real:{ file:'lymph_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['nodes', 'tonsils', 'thymus', 'spleen'],
+      dirs:{ nodes:[1,0.6,1], tonsils:[-1,1,0.6], thymus:[-1,0.2,1], spleen:[1,-0.4,0.6] },
+      mat:{ nodes:['#7fcf9a',0.45,0,0.2], tonsils:['#f0a0c0',0.45,0,0.2], thymus:['#e98fb8',0.5,0,0.2], spleen:['#9c3b5a',0.45,0,0.2] } },
+    tags:['Лимфа түйіндері', 'Иммунитет', 'Қорғаныс'],
+    desc:'Лимфа жүйесі ұлпа сұйықтығын жинап, қанға қайтарады және ағзаны жұқпалардан қорғайды. Лимфа түйіндері лимфаны микробтардан сүзеді. Айырша без бен көкбауыр, бадамша бездер иммундық жасушаларды түзеді.',
+    traits:[
+      {icon:'i-nodes',label:'Түйіндері',value:'Мойында, қолтықта, шапта'},
+      {icon:'i-layers',label:'Сұйықтығы',value:'Лимфа'},
+      {icon:'i-target',label:'Қызметі',value:'Қорғаныс, сүзу'},
+      {icon:'i-info',label:'Жасушалары',value:'Лимфоциттер'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      nodes:{ kz:'Лимфа түйіндері', layer:'out', col:'#7fcf9a', desc:'Лимфа тамырларының бойындағы ұсақ мүшелер. Лимфаны микробтардан сүзеді; ауырғанда ісінуі мүмкін.' },
+      tonsils:{ kz:'Бадамша бездер', layer:'out', col:'#f0a0c0', desc:'Жұтқыншақтағы лимфоидты ұлпа. Ауыз бен мұрын арқылы енген микробтардан қорғайды.' },
+      thymus:{ kz:'Айырша без', layer:'out', col:'#e98fb8', desc:'Т-лимфоциттер жетілетін без. Кеуде қуысының жоғарғы бөлігінде орналасқан.' },
+      spleen:{ kz:'Көкбауыр', layer:'out', col:'#9c3b5a', desc:'Құрсақ қуысының сол жағындағы мүше. Ескі эритроциттерді жояды, лимфоциттер түзеді.' },
+    },
+  }
 
 };
 
@@ -1630,7 +1837,7 @@ function makeViewer(){
   let active=null, mode='full', host=null;
   let W=1,H=1;
   const st = { zoom:1, zoomT:1, panX:0, panY:0, panTX:0, panTY:0, vx:0, vy:0, turn:0, homing:false, homeQ:new THREE.Quaternion(),
-    open:false, cut:0, labels: innerWidth>=700, color:false, isolate:false, sel:null, hover:null, lastInteract:performance.now() };
+    open:false, cut:0, labels: innerWidth>=700, color:false, isolate:false, sel:null, hover:null, lastInteract:performance.now(), vstyle:'real' };
 
   /* ---------- loading packs ---------- */
   function srgbToLin(c){ return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4); }
@@ -1897,12 +2104,25 @@ float vnoise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
         } else if(e.role==='back' && e.kind!=='cavity'){
           m.color.copy(st.color ? tmpC.copy(pc).multiplyScalar(.82) : e.base);
         }
-        const al = m.userData && m.userData.alpha!=null ? m.userData.alpha : 1;
+        const VS = st.vstyle;
+        if(e.r0===undefined && 'roughness' in m){ e.r0=m.roughness; e.c0=m.clearcoat||0; }
+        if(VS!=='real' && (e.kind==='real' || e.role==='front' || e.role==='back')){
+          if(m.map){ m.map=null; m.needsUpdate=true; }
+          if(m.vertexColors){ m.vertexColors=false; m.needsUpdate=true; }
+          if(VS==='clay') m.color.set(0xe9e1d3); else if(VS==='draw') m.color.copy(pc).offsetHSL(0,.08,.06); else m.color.copy(pc).offsetHSL(0,-.05,.12);
+          if('roughness' in m){ m.roughness = VS==='xray' ? .25 : VS==='draw' ? 1 : .85; if('clearcoat' in m) m.clearcoat = VS==='xray' ? 1 : 0; }
+        } else if(e.r0!==undefined){ m.roughness=e.r0; if('clearcoat' in m) m.clearcoat=e.c0; }
+        let al = m.userData && m.userData.alpha!=null ? m.userData.alpha : 1;
+        if(VS==='xray') al = (sel && isSel) ? 0.92 : (e.kind==='cavity' ? .05 : .2);
+        else if(VS!=='real') al = Math.max(al, al<1 ? .35 : 1);
         const tr = ghost || al<1;
         if(m.transparent!==tr){ m.transparent=tr; m.depthWrite=!tr; m.needsUpdate=true; }
         m.opacity = qHide ? (st.quiz.reveal ? 0.12 : 0) : ghost ? 0.1 : al;
       }
-      p.meshes.forEach(ms=>{ ms.renderOrder = ghost ? 2 : (ms.material.userData&&ms.material.userData.alpha<1 ? 1 : 0); ms.visible = !(qHide && !st.quiz.reveal); });
+      p.meshes.forEach(ms=>{ ms.renderOrder = ghost ? 2 : (ms.material.transparent ? 1 : 0); ms.visible = !(qHide && !st.quiz.reveal);
+        const wantE = st.vstyle==='draw' && ms.visible && !ghost;
+        if(wantE && !ms.userData.edges){ try{ const eg=new THREE.EdgesGeometry(ms.geometry, 32); const ln=new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color:0x2b2f3a, transparent:true, opacity:.55, clippingPlanes:ms.material.clippingPlanes||null})); ln.raycast=()=>{}; ln.userData.edgeOf=true; ms.add(ln); ms.userData.edges=ln; }catch(err){} }
+        if(ms.userData.edges) ms.userData.edges.visible = wantE; });
     }
   }
   function setEmissive(rig, t){
@@ -2287,6 +2507,9 @@ float vnoise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
   $('#vOpen').addEventListener('click',()=>{ touch(); if(!st.open) setOpen(true); });
   $('#tLabels').addEventListener('click',()=>{ touch(); st.labels=!st.labels; ui.sync(); });
   $('#tColor').addEventListener('click',()=>{ touch(); st.color=!st.color; Object.values(rigs).forEach(applyMaterials); ui.sync(); });
+  const setVS=v=>{ touch(); st.vstyle=v; document.querySelectorAll('[data-vs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vs===v)); Object.values(rigs).forEach(applyMaterials); };
+  document.querySelectorAll('[data-vs]').forEach(b=>b.addEventListener('click',()=>setVS(b.dataset.vs)));
+  addEventListener('keydown',e=>{ if(mode!=='full'||e.target.closest('input,textarea')) return; const v={'1':'real','2':'xray','3':'draw','4':'clay'}[e.key]; if(v) setVS(v); });
   $('#zin').addEventListener('click',()=>{ touch(); zoomAt(1.3); });
   $('#zout').addEventListener('click',()=>{ touch(); zoomAt(1/1.3); });
   $('#reset').addEventListener('click',()=>{ touch(); goHome(); });
@@ -2346,7 +2569,7 @@ const ui = {
         <h2>${O.noCut?'Құрылысы':'Сыртқы құрылысы'}</h2><div class="plist">${O.real ? O.real.parts.map(k=>[k,O.parts[k]]).map(([k,p])=>`<button class="pbtn" data-part="${k}"><span class="dot" style="background:${p.col}"></span><span>${p.kz}</span></button>`).join('') : group(['out','both'])}</div>
         ${O.noCut?'':`<h2>Ішкі құрылысы</h2><div class="plist">${O.real ? entries.filter(([k,p])=>!O.real.parts.includes(k) && p.layer!=='out' && k!=='stem').map(([k,p])=>`<button class="pbtn" data-part="${k}"><span class="dot" style="background:${p.col}"></span><span>${p.kz}</span></button>`).join('') : group(['in'])}</div>
         <div class="note"><svg class="ic"><use href="#i-info"/></svg><span>Үлгіні жақындатсаңыз немесе «Іші» батырмасын бассаңыз, мүше кесіліп, ішкі құрылысы ашылады.</span></div>`}
-        ${O.real&&O.real.credit.text ? `<p class="credit">${O.real.credit.text}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Бөліктерге топтастырылып, белгілер қосылды.</p>` : ''}${O.real&&!O.real.credit.text ? `<p class="credit">${O.noCut?'':'Сыртқы '}3D үлгі: <a href="${O.real.credit.url}" target="_blank" rel="noopener">«${O.real.credit.title}»</a>, авторы ${O.real.credit.author} (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Бөліктерге бөлініп, белгілер қосылды.${O.noCut?'':' Ішкі кесінді — сызбалық үлгі.'}</p>` : ''}`;
+        ${O.real&&O.real.credit.text ? `<p class="credit">${O.real.credit.text}, ${O.real.credit.lic==='CC BY-SA 4.0'?'<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>':'<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'}. Бөліктерге топтастырылып, белгілер қосылды.</p>` : ''}${O.real&&!O.real.credit.text ? `<p class="credit">${O.noCut?'':'Сыртқы '}3D үлгі: <a href="${O.real.credit.url}" target="_blank" rel="noopener">«${O.real.credit.title}»</a>, авторы ${O.real.credit.author} (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Бөліктерге бөлініп, белгілер қосылды.${O.noCut?'':' Ішкі кесінді — сызбалық үлгі.'}</p>` : ''}`;
       $('#qStart').onclick=()=>quiz.start();
       d.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>viewer.select(b.dataset.part));
     }
@@ -2365,6 +2588,7 @@ const ui = {
     const iso=$('#pIso'); if(iso) iso.setAttribute('aria-pressed',st.isolate);
     const key=viewer.active;
     document.querySelectorAll('[data-organ]').forEach(b=>b.setAttribute('aria-current', b.dataset.organ===key));
+    { const cur=document.querySelector('#mlist [aria-current="true"]'); if(cur&&cur.parentNode.scrollWidth>cur.parentNode.clientWidth) cur.parentNode.scrollTo({left:cur.offsetLeft-cur.parentNode.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'}); }
   },
 };
 
@@ -4872,7 +5096,7 @@ route();
 })();
 
 /* ---------- AR: толықтырылған шындық (model-viewer) ---------- */
-const AR_SIZE={heart:.3,brain:.35,eye:.3,teeth:.3,lungs:.5,kidney:.5,skeleton:1.75,knee:.45};
+const AR_SIZE={heart:.3,brain:.35,eye:.3,teeth:.3,lungs:.5,kidney:.5,skeleton:1.75,knee:.45,digestive:.7,ear:.3,endocrine:.9,nervous:1.75,muscles:1.75,vessels:1.75,lymph:1.2};
 const PAGES_URL='https://nazabekkalikyzy-max.github.io/Nazerke-Smagul/';
 const onPages=/github\.io$/.test(location.hostname);
 const loadScript=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=new URL(src,document.baseURI).href; s.onload=res; s.onerror=()=>rej(new Error('жүктелмеді: '+src)); document.head.appendChild(s); });
