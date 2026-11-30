@@ -772,6 +772,37 @@ body.vlopen{overflow:hidden}body.vlopen .rb-fab{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .vlstage.full .v3c{flex:1;aspect-ratio:auto;min-height:0}
 @media (max-width:1100px){.vlab{grid-template-columns:1fr}.vlab .vlside{position:static;max-height:none;overflow:visible}}
+.armodal{position:fixed;inset:0;z-index:400;background:rgba(10,12,24,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.armodal[hidden]{display:none}
+.arbox{width:min(1040px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.arbox header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.arbox header b{font-size:18px}.arbadge{background:var(--grad);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:4px 8px}
+.arx{margin-left:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:22px;color:var(--muted)}
+.arbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:0;overflow:auto}
+.arview{position:relative;min-height:420px;background:radial-gradient(circle at 50% 40%,#ffffff,#e9eef5)}
+.arview model-viewer{width:100%;height:100%;min-height:420px;--poster-color:transparent}
+.arload{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--muted);font-weight:600}
+.arload .ring{width:34px;height:34px;border-radius:50%;border:4px solid #cbd5e1;border-top-color:#e11d48;animation:spin 1s linear infinite}
+.arbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;box-shadow:0 10px 24px -10px #e11d48}
+.arfail{position:absolute;left:12px;right:12px;bottom:12px;background:#fff1f2;color:#9f1239;border-radius:12px;padding:10px;font-size:13.5px;text-align:center}
+.arside{padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.55}
+.arside h4{margin:0;font-size:16px}.arside ol{margin:0;padding-left:20px}
+.arqr{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;background:var(--chip);border-radius:14px;padding:10px}
+.arqr [data-qr] svg{width:132px;height:132px;background:#fff;border-radius:8px;display:block}
+.arqr p{margin:0;font-size:13px}
+.arnote{font-size:12.5px;color:var(--muted);margin:0}
+.arcta .cic{background:linear-gradient(135deg,#0ea5e9,#6366f1)!important}
+body.aropen{overflow:hidden}body.aropen .rb-fab{display:none}
+@media (max-width:760px){.arbody{grid-template-columns:1fr}.arview,.arview model-viewer{min-height:360px}}
+.simcard{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.simstage{aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0f172a}
+.simstage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.simplay{width:100%;height:100%;border:0;background-size:cover;background-position:center;position:relative;cursor:pointer}
+.simplay span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--grad);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
+.simplay::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.25)}
+.simside{font-size:14.5px;line-height:1.55}.simside h4{margin:10px 0 6px}.simside ol{margin:0;padding-left:20px}
+.simshort{margin:0;color:var(--ink)}.simnote{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media (max-width:860px){.simcard{grid-template-columns:1fr}}
 .gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 10px}
 .gsearch{flex:1 1 280px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font:inherit;font-size:15.5px;color:var(--ink)}
 .gsearch:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -1115,6 +1146,7 @@ body.vlopen{overflow:hidden}body.vlopen .rb-fab{display:none}
           <button class="chipbtn" id="tLabels" aria-pressed="true" title="Белгілер"><svg class="ic"><use href="#i-tag"/></svg><span class="t">Белгілер</span></button>
           <button class="chipbtn" id="tColor" aria-pressed="false" title="Бөліктерді түспен ажырату"><svg class="ic"><use href="#i-palette"/></svg><span class="t">Түспен бөлу</span></button>
           <button class="chipbtn quizbtn" id="tQuiz" aria-pressed="false" title="3D тапсырма"><svg class="ic"><use href="#i-check"/></svg><span class="t">Тапсырма</span></button>
+          <button class="chipbtn archip" id="tAR" title="AR — мүшені бөлмеде көру"><svg class="ic"><use href="#i-cube"/></svg><span class="t">AR</span></button>
           <span class="zhint" id="zhint"><svg class="ic"><use href="#i-hand"/></svg>Жақындатсаңыз, ішкі құрылысы ашылады</span>
         </div>
         <div class="rail">
@@ -1154,7 +1186,7 @@ const SECTIONS = [
   { id:'videos', icon:'i-play', title:'Видеосабақтар', text:'Оқулық тақырыптары бойынша бейнесабақтар. Әр бейне өз тақырыбының бетінде де көрсетіледі.', ready:true, badge:'1 бейне' },
   { id:'anims', icon:'i-pulse', title:'Анимациялар', text:'Күрделі үдерістер қозғалыспен: қан айналым шеңберлері, жүрек жұмысы, газ алмасу.', ready:true, badge:'Жаңа' },
   { id:'glossary', icon:'i-book', title:'Терминдер сөздігі', text:'Оқулықтағы терминдер қазақша, орысша және латынша, қысқа анықтамасымен.', ready:true, badge:'Сөздік' },
-  { id:'models', icon:'i-cube', title:'3D модельдер', text:'Мүшелерді айналдырып, ішін ашып, әр бөлігін қазақша және латынша атауымен зерттеңіз.', ready:true },
+  { id:'models', icon:'i-cube', title:'3D модельдер', text:'8 мүше: жүрек, ми, көз, тістер, өкпе, бүйрек, қаңқа, тізе буыны. Айналдырып, бөліктерін зерттеңіз және AR арқылы бөлмеде көріңіз.', ready:true, badge:'8 модель · AR' },
   { id:'labs', icon:'i-flask', title:'Зертханалық жұмыстар', text:'Көру, есту, тері, қан айналым, тыныс алу және тірек-қимыл жүйесіне арналған жұмыстар: нәтижені енгізсеңіз, сайт қорытынды шығарады.', ready:true, badge:'11 жұмыс' },
   { id:'tasks', icon:'i-check', title:'Тақырыптар', text:'34 тақырып бойынша теориялық материал, негізгі терминдер және сұрақ-жауаптарды жаттау.', ready:true, badge:'34 тақырып' },
   { id:'exam', icon:'i-cap', title:'Бақылауға дайындық', text:'Бірнеше бөлімнің сұрақтарын араластырып бекіту: флеш-карталар, тест және база.', ready:true, badge:'429 сұрақ' },
@@ -1165,6 +1197,9 @@ const SYSTEMS = [
   { name:'Жүйке жүйесі', items:[{ key:'brain', name:'Ми', lat:'Encephalon', icon:'i-brain' }] },
   { name:'Асқорыту жүйесі', items:[{ key:'teeth', name:'Тістер', lat:'Dentes', icon:'i-tooth' }] },
   { name:'Сезім мүшелері', items:[{ key:'eye', name:'Көз', lat:'Oculus', icon:'i-eye' }] },
+  { name:'Тыныс алу жүйесі', items:[{ key:'lungs', name:'Өкпе', icon:'i-lungs' }] },
+  { name:'Зәр шығару жүйесі', items:[{ key:'kidney', name:'Бүйрек', icon:'i-kidney' }] },
+  { name:'Тірек-қимыл жүйесі', items:[{ key:'skeleton', name:'Қаңқа', icon:'i-bone' },{ key:'knee', name:'Тізе буыны', icon:'i-bone' }] },
 ];
 
 const ORGANS = {
@@ -1354,6 +1389,109 @@ const ORGANS = {
         desc:'Ми ішіндегі сұйықтыққа толы қуыс. Бұл сұйықтық миды соққыдан қорғайды.' },
     },
   },
+  lungs: {
+    name:'Тыныс алу мүшелері', system:'Тыныс алу жүйесі', noCut:true,
+    real:{ file:'lungs_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Human Reference Atlas (HuBMAP), «3D Reference Organ Set for Female v1.5», K. Browne, H. Schlehlein' }, home:{ yaw:0.0, pitch:0.08 },
+      parts:['larynx','trachea','bronchi','rul','rml','rll','lul','lll'],
+      dirs:{ larynx:[0.3,1,1], trachea:[1,0.1,1], bronchi:[0.1,0.1,1], rul:[-1,1,0.4], rml:[-1,-0.1,1], rll:[-1,-1,0.3], lul:[1,1,0.4], lll:[1,-1,0.3] },
+      mat:{ rul:['#f39aa8',0.55,0,0.2,0.55], rml:['#ec8fb9',0.55,0,0.2,0.55], rll:['#e07a90',0.55,0,0.2,0.55], lul:['#f4a796',0.55,0,0.2,0.55], lll:['#dc8a8d',0.55,0,0.2,0.55],
+        trachea:['#a9cbe6',0.4,0,0.4], larynx:['#b9dcae',0.45,0,0.3], bronchi:['#f6efd3',0.45,0,0.3] } },
+    tags:['Ауа жолдары','Оң өкпе — 3 бөлік','Сол өкпе — 2 бөлік'],
+    desc:'Тыныс алу жүйесі ауа жолдарынан және өкпеден тұрады. Ауа көмей, кеңірдек және бронхылар арқылы өкпеге жетеді. Бронхылар ұсақ бронхиолаларға тармақталып, альвеолалармен аяқталады — газ алмасу осы жерде жүреді. Оң өкпе үш бөліктен, сол өкпе екі бөліктен тұрады, себебі сол жақта жүрекке орын қалған.',
+    traits:[
+      {icon:'i-lungs',label:'Өкпе бөліктері',value:'Оң өкпе — 3, сол өкпе — 2'},
+      {icon:'i-layers',label:'Ауа жолдары',value:'Мұрын, көмей, кеңірдек, бронхылар'},
+      {icon:'i-target',label:'Газ алмасу',value:'Альвеолалар мен капиллярларда'},
+      {icon:'i-pulse',label:'Тыныс жиілігі',value:'Минутына 16–18 рет'},
+    ],
+    home:{ yaw:0, pitch:0.08 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#f39aa8',
+    parts:{
+      larynx:{ kz:'Көмей', layer:'out', col:'#8fc27f', desc:'Ауа жолының кеңірдекке дейінгі бөлігі. Шеміршектерден тұрады, ішінде дыбыс шығаратын дыбыс байламдары бар. Жұтынғанда көмейқақпақ оның кіреберісін жауып, тамақтың тыныс жолына түсуіне жол бермейді.' },
+      trachea:{ kz:'Кеңірдек', layer:'out', col:'#7fb0dc', desc:'Көмейден басталатын шеміршекті түтік. Шеміршек жартылай сақиналары оның қабысып қалмауын қамтамасыз етеді. Төменгі ұшында екі бронхыға бөлінеді.' },
+      bronchi:{ kz:'Бронхылар', layer:'out', col:'#e8d9a0', desc:'Кеңірдектен тармақталып, өкпеге кіретін ауа түтіктері. Өкпе ішінде ағаш бұтақтарындай ұсақ бронхиолаларға бөлінеді, ал олардың ұшында альвеолалар орналасқан.' },
+      rul:{ kz:'Оң өкпенің жоғарғы бөлігі', layer:'out', col:'#f39aa8', desc:'Оң өкпе үш бөліктен тұрады, бұл — оның жоғарғы бөлігі. Әр бөлікке өз бронхысы кіреді.' },
+      rml:{ kz:'Оң өкпенің ортаңғы бөлігі', layer:'out', col:'#ec8fb9', desc:'Тек оң өкпеде болатын ортаңғы бөлік. Сол өкпеде оның орнында жүрек орналасқан.' },
+      rll:{ kz:'Оң өкпенің төменгі бөлігі', layer:'out', col:'#e07a90', desc:'Оң өкпенің ең үлкен бөлігі. Табаны көкетке жатады: көкет жиырылғанда өкпе төмен қарай созылады.' },
+      lul:{ kz:'Сол өкпенің жоғарғы бөлігі', layer:'out', col:'#f4a796', desc:'Сол өкпе екі бөліктен тұрады. Жоғарғы бөлігінің ішкі жағында жүрекке арналған ойыс бар.' },
+      lll:{ kz:'Сол өкпенің төменгі бөлігі', layer:'out', col:'#dc8a8d', desc:'Сол өкпенің төменгі бөлігі. Табаны көкетке жатады, тыныс алғанда көлемі ұлғаяды.' },
+    },
+  },
+  kidney: {
+    name:'Бүйрек', system:'Зәр шығару жүйесі', noCut:true,
+    real:{ file:'kidney_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Human Reference Atlas (HuBMAP), «3D Reference Organ Set for Female v1.5», K. Browne, H. Schlehlein' }, home:{ yaw:0.0, pitch:0.1 },
+      parts:['capsule','cortex','pyramid','calyx','pelvis','ureter','bladder'],
+      dirs:{ capsule:[1,0.7,0.5], cortex:[-1,0.5,0.6], pyramid:[-0.7,-0.2,1], calyx:[0.6,-0.2,1], pelvis:[0.3,-0.4,1], ureter:[-0.5,-1,0.6], bladder:[0.2,-1,1] },
+      mat:{ capsule:['#d08a7c',0.5,0,0.3,0.16], cortex:['#b9584c',0.55,0,0.2,0.42], pyramid:['#7d2f3a',0.55,0,0.2], calyx:['#ebc57d',0.45,0,0.3], pelvis:['#f3d78f',0.45,0,0.3], ureter:['#e2ad5f',0.45,0,0.3], bladder:['#d8a45a',0.5,0,0.3] } },
+    tags:['Жұп мүше','Нефрондардан тұрады','Зәр түзеді'],
+    desc:'Бүйректер — бел тұсында, омыртқа жотасының екі жағында орналасқан бұршақ тәрізді жұп мүше. Олар қанды сүзіп, зәр түзеді. Зәр бүйрек астауынан несепағар арқылы қуыққа барып жиналады. Үлгіде бүйректің сыртқы қабаттары мөлдір етіліп, ішкі құрылысы көрсетілген.',
+    traits:[
+      {icon:'i-kidney',label:'Орналасуы',value:'Бел тұсында, екі жақта'},
+      {icon:'i-nodes',label:'Құрылымдық бірлігі',value:'Нефрон (~1 млн)'},
+      {icon:'i-layers',label:'Қабаттары',value:'Қыртысты және ми қабаты'},
+      {icon:'i-pulse',label:'Тәулігіне',value:'~1,5 л екінші реттік зәр'},
+    ],
+    home:{ yaw:0, pitch:0.1 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#b9584c',
+    parts:{
+      capsule:{ kz:'Бүйректің сыртқы қабығы', layer:'out', col:'#d08a7c', desc:'Бүйректі сыртынан қаптап тұратын жұқа, берік қабық. Бүйректі қорғайды.' },
+      cortex:{ kz:'Қыртысты қабат', layer:'out', col:'#b9584c', desc:'Бүйректің сыртқы қабаты. Мұнда нефрондардың капсулалары орналасқан: қан осы жерде сүзіліп, бірінші реттік зәр түзіледі.' },
+      pyramid:{ kz:'Ми қабаты (пирамидалар)', layer:'out', col:'#7d2f3a', desc:'Бүйректің ішкі қабаты пирамидалардан тұрады. Пирамидаларда зәр жинайтын түтікшелер бар, олардың ұшы тостағаншаларға ашылады.' },
+      calyx:{ kz:'Бүйрек тостағаншалары', layer:'out', col:'#ebc57d', desc:'Пирамидалардан шыққан зәрді жинап, бүйрек астауына жеткізетін шағын қуыстар.' },
+      pelvis:{ kz:'Бүйрек астауы', layer:'out', col:'#f3d78f', desc:'Тостағаншалардан келген зәр жиналатын қуыс. Астаудан несепағар басталады.' },
+      ureter:{ kz:'Несепағар', layer:'out', col:'#e2ad5f', desc:'Бүйрек астауынан зәрді қуыққа өткізетін ұзын, жіңішке түтік.' },
+      bladder:{ kz:'Қуық', layer:'out', col:'#d8a45a', desc:'Зәр жиналатын бұлшық етті қапшық. Толғанда қабырғасы созылады, зәр шығару түтігі арқылы сыртқа шығарылады.' },
+    },
+  },
+  skeleton: {
+    name:'Қаңқа', system:'Тірек-қимыл жүйесі', noCut:true,
+    real:{ file:'skeleton_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: BodyParts3D, © The Database Center for Life Science (DBCLS)' }, home:{ yaw:0.0, pitch:0.05 },
+      parts:['skull','spine','thorax','shoulder','arm','pelvis','leg'],
+      dirs:{ skull:[0.2,1,0.6], spine:[0.1,-0.45,1], thorax:[-0.3,0.3,1], shoulder:[1,1,0.4], arm:[1,-0.3,0.3], pelvis:[-0.7,-0.4,1], leg:[-0.6,-1,0.5] },
+      mat:{ skull:['#f1e4c6',0.6,0,0.1], spine:['#e9cf9b',0.6,0,0.1], thorax:['#efdcb3',0.6,0,0.1], shoulder:['#e7c98f',0.6,0,0.1], arm:['#f3e6cb',0.6,0,0.1], pelvis:['#e3c17e',0.6,0,0.1], leg:['#ecdcb9',0.6,0,0.1] } },
+    tags:['200-ден астам сүйек','Тірек','Қорғаныс'],
+    desc:'Қаңқа — ағзаның тірегі. Ол ішкі мүшелерді қорғайды, бұлшық еттермен бірге қозғалысты қамтамасыз етеді, ал сүйектердің қызыл кемігінде қан жасушалары түзіледі. Қаңқа бас сүйектен, тұлға қаңқасынан (омыртқа жотасы мен кеуде қуысы), қол мен аяқ белдеулерінен және еркін қол мен аяқ сүйектерінен тұрады.',
+    traits:[
+      {icon:'i-bone',label:'Сүйектер саны',value:'200-ден астам'},
+      {icon:'i-layers',label:'Қызметі',value:'Тірек, қорғау, қозғалыс'},
+      {icon:'i-pulse',label:'Қан түзу',value:'Сүйектің қызыл кемігінде'},
+      {icon:'i-info',label:'Омыртқа жотасы',value:'33–34 омыртқа'},
+    ],
+    home:{ yaw:0, pitch:0.05 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#ecdcb9',
+    parts:{
+      skull:{ kz:'Бас сүйек', layer:'out', col:'#d9c08a', desc:'Миды және сезім мүшелерін қорғайды. Ми сауыты мен бет бөлімінен тұрады; оның қозғалмалы жалғыз сүйегі — төменгі жақ.' },
+      spine:{ kz:'Омыртқа жотасы', layer:'out', col:'#c9a45a', desc:'Дененің негізгі тірегі, 33–34 омыртқадан тұрады: мойын, кеуде, бел, сегізкөз және құйымшақ бөлімдері. S-тәрізді иілімдері жүргенде соққыны жұмсартады. Ішінде жұлын орналасқан.' },
+      thorax:{ kz:'Кеуде қуысы', layer:'out', col:'#e2c58e', desc:'12 жұп қабырға, төс және кеуде омыртқаларынан түзіледі. Жүрек пен өкпені қорғайды, тыныс алуға қатысады.' },
+      shoulder:{ kz:'Иық белдеуі', layer:'out', col:'#d6a957', desc:'Жауырын мен бұғанадан тұрады. Қолды тұлғаға бекітеді.' },
+      arm:{ kz:'Қол сүйектері', layer:'out', col:'#e8d3a7', desc:'Тоқпан жілік, білек сүйектері (кәрі жілік пен шынтақ сүйегі), білезік, алақан және саусақ сүйектері. Қол түрлі нәзік қозғалыстарға бейімделген.' },
+      pelvis:{ kz:'Жамбас белдеуі', layer:'out', col:'#cfa250', desc:'Екі жамбас сүйегінен тұрады. Аяқты тұлғаға бекітеді, құрсақ қуысындағы мүшелерді ұстап тұрады.' },
+      leg:{ kz:'Аяқ сүйектері', layer:'out', col:'#ddc496', desc:'Сан сүйегі, тізе тобығы, үлкен және кіші жіліншік, тілерсек, табан және саусақ сүйектері. Дене салмағын көтеріп, жүруге мүмкіндік береді.' },
+    },
+  },
+  knee: {
+    name:'Тізе буыны', system:'Тірек-қимыл жүйесі', noCut:true,
+    real:{ file:'knee_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Human Reference Atlas (HuBMAP), «3D Reference Organ Set for Female v1.5», K. Browne, H. Schlehlein' }, home:{ yaw:0.0, pitch:0.08 },
+      parts:['femur','patella','tibia','fibula','meniscus','cartilage','ligament'],
+      dirs:{ femur:[-0.6,1,0.6], patella:[0,0.3,1], tibia:[0.5,-1,0.6], fibula:[-1,-1,0.2], meniscus:[1,0,0.7], cartilage:[0.6,0.6,1], ligament:[-1,0.1,0.6] },
+      mat:{ femur:['#eadfc8',0.6,0,0.1], tibia:['#e6d8bb',0.6,0,0.1], fibula:['#dccca9',0.6,0,0.1], patella:['#f2e6cc',0.55,0,0.1], meniscus:['#7fb3d5',0.4,0,0.4], cartilage:['#a8d5e2',0.35,0,0.5], ligament:['#e8a65a',0.5,0,0.2] } },
+    tags:['Күрделі буын','Мениск','Тізе тобығы'],
+    desc:'Тізе буыны — адам денесіндегі ең ірі әрі күрделі буын. Оны сан сүйегі, үлкен жіліншік және тізе тобығы түзеді. Буын беттері тегіс шеміршекпен жабылған, ал олардың арасындағы мениск соққыны жұмсартады. Берік байламдар буынды бекітіп тұрады.',
+    traits:[
+      {icon:'i-bone',label:'Түрі',value:'Күрделі буын'},
+      {icon:'i-ccw',label:'Қозғалысы',value:'Бүгу және жазу'},
+      {icon:'i-layers',label:'Ерекшелігі',value:'Мениск — шеміршек төсеме'},
+      {icon:'i-info',label:'Қорғаны',value:'Тізе тобығы'},
+    ],
+    home:{ yaw:0, pitch:0.08 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#eadfc8',
+    parts:{
+      femur:{ kz:'Сан сүйегі', layer:'out', col:'#d8c69c', desc:'Адам денесіндегі ең ұзын әрі берік түтік тәрізді сүйек. Оның төменгі ұшы тізе буынын түзуге қатысады.' },
+      patella:{ kz:'Тізе тобығы', layer:'out', col:'#e6cf9c', desc:'Тізе буынының алдындағы шағын жалпақ сүйек. Буынды алдынан қорғайды.' },
+      tibia:{ kz:'Үлкен жіліншік', layer:'out', col:'#cdb685', desc:'Сирақтың ішкі жағындағы ірі сүйек. Дене салмағын көтереді, тізе буынын түзуге қатысады.' },
+      fibula:{ kz:'Кіші жіліншік', layer:'out', col:'#bfa676', desc:'Сирақтың сыртқы жағындағы жіңішке сүйек. Тізе буынын түзуге қатыспайды, оған бұлшық еттер бекиді.' },
+      meniscus:{ kz:'Мениск', layer:'out', col:'#7fb3d5', desc:'Сан сүйегі мен үлкен жіліншік арасындағы орақ тәрізді шеміршек төсеме. Соққыны жұмсартып, буын беттерін бір-біріне сәйкестендіреді.' },
+      cartilage:{ kz:'Буын шеміршегі', layer:'out', col:'#8cc7d8', desc:'Сүйектердің буын беттерін жабатын тегіс шеміршек. Үйкелісті азайтады.' },
+      ligament:{ kz:'Буын байламдары', layer:'out', col:'#e8a65a', desc:'Сүйектерді бір-біріне бекітетін берік дәнекер ұлпа тяждары. Буынның тұрақтылығын сақтайды.' },
+    },
+  }
+
 };
 
 /* =====================================================================
@@ -1387,7 +1525,7 @@ function route(force){
   if(h===lastRoute && !force) return; lastRoute=h;
   let page='home';
   if(h==='menu') page='menu';
-  else if(h==='models' || h.startsWith('model-') || h.startsWith('quiz-')) page='models';
+  else if(h==='models' || h.startsWith('model-') || h.startsWith('quiz-') || h.startsWith('ar-')) page='models';
   else if(h==='labs') page='labs';
   else if(h==='lab-1') page='lab1';
   else if(/^lab-\d+$/.test(h)) page='labx';
@@ -1404,11 +1542,12 @@ function route(force){
   app.classList.toggle('home', page==='home');
   if(page==='home'){ viewer.mount($('#heroHost'),'hero'); viewer.show('heart'); }
   else if(page==='models'){
-    const key = h.startsWith('model-') ? h.slice(6) : h.startsWith('quiz-') ? h.slice(5) : 'heart';
+    const key = h.startsWith('model-') ? h.slice(6) : h.startsWith('quiz-') ? h.slice(5) : h.startsWith('ar-') ? h.slice(3) : 'heart';
     crumbs(['Бөлімдер','3D модельдер', ORGANS[key]?.name || '']);
     viewer.mount($('#stage'),'full');
     viewer.show(ORGANS[key]?key:'heart');
     if(h.startsWith('quiz-') && THREE && ORGANS[key]) setTimeout(()=>quiz.start(),60);
+    if(h.startsWith('ar-') && ORGANS[key]) setTimeout(()=>openAR(key),200);
     if(!THREE){ viewer.active = ORGANS[key]?key:'heart'; ui.renderInfo(); ui.sync(); $('#loader').classList.add('on'); }
   }
   else { viewer.unmount(); }
@@ -1537,6 +1676,7 @@ function makeViewer(){
       if(n==='6'||n==='10'||x>1.42) return null;
       return ({'2':'gum','7':'dentin','8':'pulp','9':'nerves','11':'bone'})[n] || 'gum';
     },
+    byname(x,y,z,name){ return name.replace(/[_.]\d+$/,''); },
     brain(x,y,z,name,col){
       if(/Part_01/.test(name)) return 'pituitary';
       if(/Part_02/.test(name)) return 'cerebellum';
@@ -2202,10 +2342,11 @@ const ui = {
         <h2>Негізгі көрсеткіштер</h2>
         <dl class="traits">${O.traits.map(t=>`<div class="trait"><svg class="ic"><use href="#${t.icon}"/></svg><dt>${t.label}</dt><dd>${t.value}</dd></div>`).join('')}</dl>
         <button class="quizcta" id="qStart"><span class="cic"><svg class="ic"><use href="#i-check"/></svg></span><span><b>3D тапсырма</b><small>Белгіленген бөлікті тест арқылы анықтаңыз</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+        ${O.real?`<button class="quizcta arcta" id="arStart"><span class="cic"><svg class="ic"><use href="#i-cube"/></svg></span><span><b>Бөлмеде көру (AR)</b><small>Телефон камерасы арқылы мүшені үстел үстінде қарау</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>`:''}
         <h2>${O.noCut?'Құрылысы':'Сыртқы құрылысы'}</h2><div class="plist">${O.real ? O.real.parts.map(k=>[k,O.parts[k]]).map(([k,p])=>`<button class="pbtn" data-part="${k}"><span class="dot" style="background:${p.col}"></span><span>${p.kz}</span></button>`).join('') : group(['out','both'])}</div>
         ${O.noCut?'':`<h2>Ішкі құрылысы</h2><div class="plist">${O.real ? entries.filter(([k,p])=>!O.real.parts.includes(k) && p.layer!=='out' && k!=='stem').map(([k,p])=>`<button class="pbtn" data-part="${k}"><span class="dot" style="background:${p.col}"></span><span>${p.kz}</span></button>`).join('') : group(['in'])}</div>
         <div class="note"><svg class="ic"><use href="#i-info"/></svg><span>Үлгіні жақындатсаңыз немесе «Іші» батырмасын бассаңыз, мүше кесіліп, ішкі құрылысы ашылады.</span></div>`}
-        ${O.real ? `<p class="credit">${O.noCut?'':'Сыртқы '}3D үлгі: <a href="${O.real.credit.url}" target="_blank" rel="noopener">«${O.real.credit.title}»</a>, авторы ${O.real.credit.author} (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Бөліктерге бөлініп, белгілер қосылды.${O.noCut?'':' Ішкі кесінді — сызбалық үлгі.'}</p>` : ''}`;
+        ${O.real&&O.real.credit.text ? `<p class="credit">${O.real.credit.text}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Бөліктерге топтастырылып, белгілер қосылды.</p>` : ''}${O.real&&!O.real.credit.text ? `<p class="credit">${O.noCut?'':'Сыртқы '}3D үлгі: <a href="${O.real.credit.url}" target="_blank" rel="noopener">«${O.real.credit.title}»</a>, авторы ${O.real.credit.author} (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Бөліктерге бөлініп, белгілер қосылды.${O.noCut?'':' Ішкі кесінді — сызбалық үлгі.'}</p>` : ''}`;
       $('#qStart').onclick=()=>quiz.start();
       d.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>viewer.select(b.dataset.part));
     }
@@ -2726,7 +2867,7 @@ async function renderTopic(id){
     <p class="eyebrow">§${t.id} · ${t.sec} · Оқулық, ${t.pages} бет</p>
     <h1 class="dtitle">${esc(t.title)}</h1>
     <p class="lead"><b>Мақсаты:</b> ${esc(t.goal)}</p>
-    <nav class="toc">${th.map((s,i)=>`<button data-jump="t-s${i}">${esc(s[0])}</button>`).join('')}<button data-jump="t-terms">Терминдер</button>${ANIMS.filter(a=>a.topic===t.id).map(a=>`<button data-jump="t-anim-${a.id}">▶ ${a.title}</button>`).join('')}${vids.length?'<button data-jump="t-vid">Видеосабақ</button>':''}<button data-jump="t-learn">Жаттау</button></nav>
+    <nav class="toc">${th.map((s,i)=>`<button data-jump="t-s${i}">${esc(s[0])}</button>`).join('')}<button data-jump="t-terms">Терминдер</button>${ANIMS.filter(a=>a.topic===t.id).map(a=>`<button data-jump="t-anim-${a.id}">▶ ${a.title}</button>`).join('')}${SIMS.filter(x=>x.topic===t.id).map(x=>`<button data-jump="t-sim-${x.id}">⚗ Симуляция</button>`).join('')}${vids.length?'<button data-jump="t-vid">Видеосабақ</button>':''}<button data-jump="t-learn">Жаттау</button></nav>
     <section class="dsec theory"><h2><span class="n">01</span>Теориялық материал</h2>
       ${th.map((s,i)=>`<div class="tsub" id="t-s${i}"><h3>${esc(s[0])}</h3>${s.slice(1).map(x=>x.startsWith('•')?`<ul>${x.split('•').filter(y=>y.trim()).map(y=>`<li>${y.trim()}</li>`).join('')}</ul>`:`<p>${x}</p>`).join('')}</div>`).join('') || '<p class="small">Теориялық материал дайындалуда.</p>'}
     </section>
@@ -2734,6 +2875,7 @@ async function renderTopic(id){
       <div class="terms">${t.terms.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
     </section>
     ${ANIMS.filter(a=>a.topic===t.id).map(a=>`<section class="dsec" id="t-anim-${a.id}"><h2><span class="n">▶</span>Анимация: ${a.title}</h2><div class="tanim" data-anim="${a.id}"></div></section>`).join('')}
+    ${SIMS.filter(x=>x.topic===t.id).map(x=>`<section class="dsec" id="t-sim-${x.id}"><h2><span class="n">⚗</span>Симуляция: ${x.title}</h2>${simCard(x)}</section>`).join('')}
     ${vids.length?`<section class="dsec" id="t-vid"><h2><span class="n">03</span>Видеосабақ</h2><div class="vgrid">${vids.map(videoCard).join('')}</div></section>`:''}
     <section class="dsec" id="t-learn"><h2><span class="n">${vids.length?'04':'03'}</span>Сұрақ-жауап: жаттау</h2>
       <p class="small" style="margin:0 0 12px">Үш тәсілдің бірін таңдаңыз: <b>флеш-карталар</b> — сұрақты оқып, жауабын есіңізге түсіріп, карточканы аударыңыз; <b>тест</b> — төрт нұсқаның бірін таңдаңыз; <b>база</b> — барлық сұрақ пен жауаптың тізімі.</p>
@@ -2746,6 +2888,7 @@ async function renderTopic(id){
   host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
   wireVideos(host);
   host.querySelectorAll('[data-anim]').forEach(el=>ANIM_FN[el.dataset.anim](el));
+  wireSims(host);
   trainer($('#topicTrainer'), toItems(t), { onScore:pct=>{ const B=best(); B[t.id]=Math.max(pct, B[t.id]||0); store.set('atlas-best',B); } });
 }
 
@@ -2862,6 +3005,26 @@ function circAnim(host){
     host.querySelector('#anCap').innerHTML = again ? 'Қадамды таңдаңыз — сол бөлік сызбада ерекшеленіп, түсіндірмесі осында шығады.' : `<b>${+b.dataset.i+1}. ${s.t}</b><br>${s.d}`; apply(); });
   apply(); requestAnimationFrame(frame);
 }
+
+/* ---------- PhET симуляциялары ---------- */
+const SIMS=[
+  { id:'diffusion', slug:'diffusion', title:'Диффузия', topic:25, short:'Бөлшектер жоғары концентрациядан төменге өздігінен өтеді — альвеола мен қан арасындағы газ алмасу осыған негізделген.',
+    task:['Ыдыстың екі бөлігіне әр түрлі мөлшерде бөлшек салып, ортадағы қалқаны алыңыз.','Бөлшектер қай жаққа қарай көбірек жылжиды? Неге?','Температураны арттырсаңыз, диффузия жылдамдығы қалай өзгереді?','Альвеоладағы ауа мен қандағы оттек туралы осындай қорытынды жасаңыз.'] },
+  { id:'gases', slug:'gases-intro', title:'Газдың көлемі мен қысымы', topic:26, short:'Ыдыстың көлемін өзгерткенде газ қысымы қалай өзгеретінін бақылаңыз — дем алу мен дем шығару осы заңдылыққа негізделген.',
+    task:['«Законы» (Заңдар) экранын ашып, сорғымен ыдысқа газ толтырыңыз.','Ыдыстың қабырғасын жылжытып, көлемін үлкейтіңіз: қысым қалай өзгерді?','Көлемді кішірейтіңіз: қысым қалай өзгерді?','Кеуде қуысының көлемі артқанда өкпедегі қысым неге төмендейтінін түсіндіріңіз.'] },
+  { id:'waves', slug:'waves-intro', title:'Дыбыс толқындары', topic:39, short:'Дыбыс ауада толқын түрінде таралады. Құлақтың дабыл жарғағы осы тербелістерді қабылдап, есту сүйекшелеріне береді.',
+    task:['«Звук» (Дыбыс) экранын ашыңыз.','Жиілікті арттырыңыз: толқындар қалай өзгерді? Дыбыс қалай естілді?','Амплитуданы арттырыңыз: дыбыстың қаттылығы қалай өзгерді?','Дыбыс толқыны құлақтың қай бөлігін бірінші тербелтеді?'] },
+  { id:'color', slug:'color-vision', title:'Түсті көру', topic:40, short:'Тор қабықтағы үш түрлі құтыша қызыл, жасыл және көк жарықты қабылдайды, ал ми оларды түрлі түске біріктіреді.',
+    task:['Үш түсті шамы (қызыл, жасыл, көк) бар екінші экранды ашыңыз.','Қызыл мен жасыл шамды қосыңыз: адам қандай түсті көреді?','Үш шамды да толық қосыңыз: қандай түс шықты?','Дальтонизм кезінде құтышалардың қайсысы дұрыс жұмыс істемеуі мүмкін?'] },
+  { id:'neuron', slug:'neuron', title:'Нейрон және жүйке импульсі', topic:43, short:'Тітіркендіргіштің әсерінен нейронда импульс пайда болып, жүйке талшығы бойымен таралады. Рецепторлар миға хабарды осылай жеткізеді.',
+    task:['Нейронды тітіркендіру батырмасын басыңыз (орысша «Стимулировать нейрон»).','Импульс жүйке талшығы бойымен қалай таралады?','Қатарынан екі рет тітіркендірсеңіз не болады?','Рецептордан миға хабар қалай жететінін түсіндіріңіз.'] },
+];
+const simURL=s=>`https://phet.colorado.edu/sims/html/${s.slug}/latest/${s.slug}_all.html?locale=ru&allowLinks=false`;
+const simCard=s=>`<div class="simcard"><div class="simstage"><button class="simplay" type="button" data-sim="${s.id}" style="background-image:url(https://phet.colorado.edu/sims/html/${s.slug}/latest/${s.slug}-600.png)"><span>▶ Симуляцияны іске қосу</span></button></div>
+  <div class="simside"><p class="simshort">${s.short}</p><h4>Тапсырма</h4><ol>${s.task.map(t=>`<li>${t}</li>`).join('')}</ol>
+  <p class="simnote">Симуляция орыс тілінде ашылады (қазақшасы әзірге жоқ). <a href="${simURL(s)}" target="_blank" rel="noopener">Толық экранда ашу ↗</a></p>
+  <p class="credit">PhET Interactive Simulations, University of Colorado Boulder, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div></div>`;
+function wireSims(root){ root.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{ const s=SIMS.find(x=>x.id===b.dataset.sim); const f=document.createElement('iframe'); f.src=simURL(s); f.title=s.title; f.allowFullscreen=true; f.setAttribute('allow','fullscreen'); b.replaceWith(f); }); }
 /* ---------- Анимациялар: ортақ құралдар ---------- */
 const SVGNS='http://www.w3.org/2000/svg';
 const mkEl=(tag,attrs,parent)=>{ const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; };
@@ -3193,12 +3356,15 @@ function urineAnim(host){
 
 const ANIM_FN = { circ: circAnim, cycle: cycleAnim, breath: breathAnim, urine: urineAnim };
 async function renderAnims(){
-  const host=$('#animsBody');
+  const host=$('#animsBody'); setTimeout(()=>wireSims(host),0);
   host.innerHTML = `${backBtn('#menu','Бөлімдер')}
     <h2>Анимациялар</h2>
     <p class="lead">Оқулықтағы күрделі үдерістер қозғалыспен көрсетілген. Әр анимация өз тақырыбының бетінде де бар.</p>
     <div class="tgrid">${ANIMS.map(a=>`<button class="tcard" data-href="#anim-${a.id}"><span class="sn">§${a.topic} тақырыбы</span><h5>${a.title}</h5><p class="small" style="margin:0">${a.short}</p></button>`).join('')}
-    </div>`;
+    </div>
+    <h3 class="h3s" style="margin-top:30px">⚗ Интерактивті симуляциялар (PhET)<small>${SIMS.length} симуляция</small></h3>
+    <p class="small" style="margin:0 0 14px">Колорадо университетінің PhET симуляциялары: параметрлерді өзгертіп, құбылысты өзіңіз зерттеңіз. Әрқайсысы өз тақырыбының бетінде де бар.</p>
+    ${SIMS.map(x=>`<section class="dsec"><h2><span class="n">⚗</span>${x.title} <small style="font-weight:500;color:var(--muted);font-size:14px">· §${x.topic}</small></h2>${simCard(x)}</section>`).join('')}`;
 }
 function renderAnim(id){
   const a=ANIMS.find(x=>x.id===id), host=$('#animBody');
@@ -4689,6 +4855,8 @@ function buildOrganList(){
 }
 buildOrganList();
 $('#tQuiz').addEventListener('click',()=>{ if(!viewer) return; viewer.st.quiz ? quiz.stop() : quiz.start(); });
+$('#tAR').addEventListener('click',()=>openAR(viewer&&viewer.active||'heart'));
+document.addEventListener('click',e=>{ if(e.target.closest('#arStart')) openAR(viewer&&viewer.active||'heart'); });
 applyLight();
 route();
 (async ()=>{
@@ -4702,6 +4870,60 @@ route();
     route(true);
   }catch(err){ showErr(err && err.message || String(err)); }
 })();
+
+/* ---------- AR: толықтырылған шындық (model-viewer) ---------- */
+const AR_SIZE={heart:.3,brain:.35,eye:.3,teeth:.3,lungs:.5,kidney:.5,skeleton:1.75,knee:.45};
+const PAGES_URL='https://nazabekkalikyzy-max.github.io/Nazerke-Smagul/';
+const onPages=/github\.io$/.test(location.hostname);
+const loadScript=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=new URL(src,document.baseURI).href; s.onload=res; s.onerror=()=>rej(new Error('жүктелмеді: '+src)); document.head.appendChild(s); });
+let mvP=null; const arBuf={};
+async function arBuffer(key){
+  if(arBuf[key]) return arBuf[key];
+  const txt=await (await fetch(new URL(ORGANS[key].real.file,document.baseURI).href)).text();
+  const bin=atob(txt.slice(txt.indexOf('"')+1,txt.lastIndexOf('"'))), u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  return arBuf[key]=u8;
+}
+async function arDims(key){
+  const r=viewer&&viewer.rigs&&viewer.rigs[key]; if(r&&r.halfMax) return r.halfMax*2;
+  if(!GLTFLoader) return null; const u8=await arBuffer(key);
+  const g=await new Promise((res,rej)=>new GLTFLoader().parse(u8.buffer.slice(0),'',res,rej));
+  const sz=new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()); return Math.max(sz.x,sz.y,sz.z);
+}
+async function arURL(key){
+  if(onPages) return new URL(`models/${key}.glb`,document.baseURI).href;
+  return URL.createObjectURL(new Blob([await arBuffer(key)],{type:'model/gltf-binary'}));
+}
+const isMobileDev=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+async function openAR(key){
+  const O=ORGANS[key]; if(!O||!O.real) return;
+  let m=document.getElementById('arModal'); if(!m){ m=document.createElement('div'); m.id='arModal'; m.className='armodal'; document.body.appendChild(m); }
+  const link=PAGES_URL+'#ar-'+key, mob=isMobileDev();
+  m.innerHTML=`<div class="arbox" role="dialog" aria-label="AR: ${esc(O.name)}"><header><span class="arbadge">AR</span><b>${esc(O.name)}</b><button class="arx" type="button" aria-label="Жабу">×</button></header>
+    <div class="arbody"><div class="arview"><div class="arload"><div class="ring"></div>Үлгі жүктелуде…</div></div>
+    <div class="arside">
+      <h4>Қалай көреміз?</h4>
+      <ol><li>Телефонда <b>«📱 Бөлмеде көру»</b> батырмасын басыңыз.</li><li>Камераны үстелге не еденге бағыттап, телефонды сәл жылжытыңыз.</li><li>Мүше пайда болғанда оны саусақпен жылжытып, бұрап, үлкейтіңіз. Айналасында жүріп, жан-жағынан қараңыз.</li></ol>
+      ${mob?'':`<div class="arqr"><div data-qr></div><p><b>Компьютерде AR жұмыс істемейді.</b> Телефон камерасымен QR-кодты сканерлеңіз — үлгі телефонда бірден ашылады.</p></div>`}
+      <p class="arnote">AR Android-та (ARCore қолдайтын телефон, Chrome) және iPhone/iPad-та (Safari) жұмыс істейді. Мүше көрнекі болу үшін үлкейтіліп көрсетіледі.</p>
+    </div></div></div>`;
+  m.hidden=false; document.body.classList.add('aropen');
+  const close=()=>{ m.hidden=true; m.innerHTML=''; document.body.classList.remove('aropen'); };
+  m.querySelector('.arx').onclick=close; m.onclick=e=>{ if(e.target===m) close(); };
+  if(!mob){ try{ if(!window.qrcode) await loadScript('qrcode.js'); const q=qrcode(0,'M'); q.addData(link); q.make(); const el=m.querySelector('[data-qr]'); if(el) el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){ const el=m.querySelector('.arqr'); if(el) el.hidden=true; } }
+  try{
+    if(!customElements.get('model-viewer')) await (mvP||(mvP=loadScript('mv.js')));
+    const [src,dim]=await Promise.all([arURL(key),arDims(key).catch(()=>null)]); if(m.hidden||!m.querySelector('.arview')) return;
+    const sc=dim?(AR_SIZE[key]||.4)/dim:1;
+    const mv=document.createElement('model-viewer');
+    Object.entries({scale:`${sc} ${sc} ${sc}`, src, alt:O.name, ar:'', 'ar-modes':onPages?'webxr scene-viewer quick-look':'webxr quick-look', 'ar-placement':'floor', 'ar-scale':'auto',
+      'camera-controls':'', 'auto-rotate':'', 'shadow-intensity':'1', exposure:'1.05', 'environment-image':'neutral', 'interaction-prompt':'none'}).forEach(([k,v])=>mv.setAttribute(k,v));
+    mv.innerHTML=`<button slot="ar-button" class="arbtn" type="button">📱 Бөлмеде көру (AR)</button><div class="arfail" hidden>Бұл құрылғыда AR қолжетімсіз. Басқа телефонмен көріп көріңіз.</div>`;
+    mv.addEventListener('load',()=>{ const l=m.querySelector('.arload'); if(l) l.remove(); });
+    mv.addEventListener('ar-status',e=>{ if(e.detail&&e.detail.status==='failed'){ const f=mv.querySelector('.arfail'); if(f) f.hidden=false; } });
+    m.querySelector('.arview').appendChild(mv);
+  }catch(e){ const l=m.querySelector('.arload'); if(l) l.textContent='AR көрінісі ашылмады: '+e.message; }
+}
 /* ---------- Робот апай: ЖИ көмекші ---------- */
 (function(){
   const AV = '<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="15" width="28" height="22" rx="8" fill="#fff"/><rect x="22.5" y="7" width="3" height="8" rx="1.5" fill="#fff"/><circle cx="24" cy="7" r="3.2" fill="#fde68a"/><circle cx="18.5" cy="25" r="3" fill="#7c3aed"/><circle cx="29.5" cy="25" r="3" fill="#7c3aed"/><path d="M19 31.5q5 3.5 10 0" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M14 15.5q10-6 20 0" stroke="#f472b6" stroke-width="2.4" stroke-linecap="round"/><rect x="6" y="22" width="4" height="9" rx="2" fill="#fff"/><rect x="38" y="22" width="4" height="9" rx="2" fill="#fff"/></svg>';
