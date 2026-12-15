@@ -809,6 +809,28 @@ body.aropen{overflow:hidden}body.aropen .rb-fab{display:none}
 .simside{font-size:14.5px;line-height:1.55}.simside h4{margin:10px 0 6px}.simside ol{margin:0;padding-left:20px}
 .simshort{margin:0;color:var(--ink)}.simnote{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media (max-width:860px){.simcard{grid-template-columns:1fr}}
+.skinsvg [data-s]{cursor:pointer;transition:opacity .25s}
+.skinsvg.focus [data-s]{opacity:.28}.skinsvg.focus [data-s].on{opacity:1;filter:drop-shadow(0 0 6px rgba(225,29,72,.55))}
+.skinsvg .cor rect{fill:#e9d2b0;stroke:#c7a77c;stroke-width:1}
+.skinsvg .bas circle{fill:#f0c6a0;stroke:#c58f6b;stroke-width:1}.skinsvg .bas .mel{fill:#5b3a1e;stroke:none}
+.skinsvg .fib path{fill:none;stroke:#f9e1dd;stroke-width:3;opacity:.8}
+.skinsvg .fatc ellipse{fill:#fbe9b8;stroke:#e0c36e;stroke-width:2}
+.skinsvg [data-v]{fill:none;stroke-linecap:round;transition:opacity .4s}.skinsvg .art{stroke:#e8505b}.skinsvg .ven{stroke:#5b7fd6}.skinsvg .cap{stroke:#e98aa0}
+.skinsvg .duct{fill:none;stroke:#7cc4e8;stroke-width:7;stroke-linecap:round}.skinsvg .coil{fill:none;stroke:#4aa3d6;stroke-width:9;stroke-linecap:round}
+.skinsvg .sw{fill:#7dd3fc;stroke:#fff;stroke-width:1}
+.skinsvg .foll{fill:#e7a98f;stroke:#b8735a;stroke-width:2}.skinsvg .bulb{fill:#c9826a;stroke:#9a5a44;stroke-width:2}
+.skinsvg .shaft{fill:none;stroke:#3b2a20;stroke-width:6;stroke-linecap:round}
+.skinsvg .sebg{fill:#f5d36a;stroke:#b78a1c;stroke-width:2}
+.skinsvg .erm{fill:none;stroke:#c0392b;stroke-width:7;stroke-linecap:round}
+.skinsvg .rmeis{fill:#fde68a;stroke:#b45309;stroke-width:2}.skinsvg .rmeis2{stroke:#b45309;stroke-width:1.2}
+.skinsvg .rpac ellipse{fill:#fef3c7;stroke:#b45309;stroke-width:1.5}
+.skinsvg .rfree,.skinsvg .nerve{fill:none;stroke:#eab308;stroke-width:3;stroke-linecap:round}
+.skinsvg .sklb{font:600 12px Inter,system-ui,sans-serif;fill:#3b2a2a;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:4px;pointer-events:none}
+.skinsvg .sklb.r{text-anchor:end}.skinsvg .sklb.sm{font-size:11px}.skinsvg .sklb.gb{fill:#0369a1;font-size:13px}
+.skinsvg .brk path{stroke:#94a3b8;stroke-width:3}
+.skinsvg .skheat path{fill:none;stroke:#f97316;stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .5s}
+.skinsvg[data-mode="hot"] .skheat path{opacity:.8}
+.skinsvg[data-mode="cold"] .art{stroke:#b8475a}.skinsvg[data-mode="hot"] .cap{stroke:#f0607a}
 .gtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 10px}
 .gsearch{flex:1 1 280px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font:inherit;font-size:15.5px;color:var(--ink)}
 .gsearch:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -1198,21 +1220,21 @@ const SECTIONS = [
   { id:'videos', icon:'i-play', title:'Видеосабақтар', text:'Оқулық тақырыптары бойынша бейнесабақтар. Әр бейне өз тақырыбының бетінде де көрсетіледі.', ready:true, badge:'1 бейне' },
   { id:'anims', icon:'i-pulse', title:'Анимациялар', text:'Күрделі үдерістер қозғалыспен: қан айналым шеңберлері, жүрек жұмысы, газ алмасу.', ready:true, badge:'Жаңа' },
   { id:'glossary', icon:'i-book', title:'Терминдер сөздігі', text:'Оқулықтағы терминдер қазақша, орысша және латынша, қысқа анықтамасымен.', ready:true, badge:'Сөздік' },
-  { id:'models', icon:'i-cube', title:'3D модельдер', text:'15 модель: жүректен бастап жүйке, асқорыту, бұлшық ет жүйелеріне дейін. Айналдырып, бөліктерін зерттеңіз және AR арқылы бөлмеде көріңіз.', ready:true, badge:'15 модель · AR' },
+  { id:'models', icon:'i-cube', title:'3D модельдер', text:'22 модель: жүректен бастап жүйке, асқорыту, бұлшық ет жүйелеріне дейін. Айналдырып, бөліктерін зерттеңіз және AR арқылы бөлмеде көріңіз.', ready:true, badge:'22 модель · AR' },
   { id:'labs', icon:'i-flask', title:'Зертханалық жұмыстар', text:'Көру, есту, тері, қан айналым, тыныс алу және тірек-қимыл жүйесіне арналған жұмыстар: нәтижені енгізсеңіз, сайт қорытынды шығарады.', ready:true, badge:'11 жұмыс' },
   { id:'tasks', icon:'i-check', title:'Тақырыптар', text:'34 тақырып бойынша теориялық материал, негізгі терминдер және сұрақ-жауаптарды жаттау.', ready:true, badge:'34 тақырып' },
   { id:'exam', icon:'i-cap', title:'Бақылауға дайындық', text:'Бірнеше бөлімнің сұрақтарын араластырып бекіту: флеш-карталар, тест және база.', ready:true, badge:'429 сұрақ' },
 ];
 
 const SYSTEMS = [
-  { name:'Қан айналым жүйесі', items:[{ key:'heart', name:'Жүрек', lat:'Cor', icon:'i-heart' },{ key:'vessels', name:'Қан тамырлары', icon:'i-pulse' }] },
+  { name:'Қан айналым жүйесі', items:[{ key:'heart', name:'Жүрек', lat:'Cor', icon:'i-heart' },{ key:'vessels', name:'Қан тамырлары', icon:'i-pulse' },{ key:'heart2', name:'Жүректің іші', icon:'i-heart' }] },
   { name:'Жүйке жүйесі', items:[{ key:'brain', name:'Ми', lat:'Encephalon', icon:'i-brain' }] },
   { name:'Асқорыту жүйесі', items:[{ key:'digestive', name:'Асқорыту жүйесі', icon:'i-stomach' },{ key:'teeth', name:'Тістер', lat:'Dentes', icon:'i-tooth' }] },
-  { name:'Сезім мүшелері', items:[{ key:'eye', name:'Көз', lat:'Oculus', icon:'i-eye' },{ key:'ear', name:'Құлақ', icon:'i-info' }] },
-  { name:'Тыныс алу жүйесі', items:[{ key:'lungs', name:'Өкпе', icon:'i-lungs' }] },
+  { name:'Сезім мүшелері', items:[{ key:'eye', name:'Көз', lat:'Oculus', icon:'i-eye' },{ key:'ear', name:'Құлақ', icon:'i-info' },{ key:'eye2', name:'Көз бұлшық еттері', icon:'i-eye' }] },
+  { name:'Тыныс алу жүйесі', items:[{ key:'airway', name:'Мұрын және көмей', icon:'i-lungs' },{ key:'lungs', name:'Өкпе', icon:'i-lungs' }] },
   { name:'Зәр шығару жүйесі', items:[{ key:'kidney', name:'Бүйрек', icon:'i-kidney' }] },
-  { name:'Тірек-қимыл жүйесі', items:[{ key:'skeleton', name:'Қаңқа', icon:'i-bone' },{ key:'muscles', name:'Бұлшық еттер', icon:'i-body' },{ key:'knee', name:'Тізе буыны', icon:'i-bone' }] },
-  { name:'Реттелу жүйелері', items:[{ key:'nervous', name:'Жүйке жүйесі', icon:'i-nodes' },{ key:'endocrine', name:'Ішкі секреция бездері', icon:'i-bolt' }] },
+  { name:'Тірек-қимыл жүйесі', items:[{ key:'skeleton', name:'Қаңқа', icon:'i-bone' },{ key:'muscles', name:'Бұлшық еттер', icon:'i-body' },{ key:'shoulder', name:'Иық буыны', icon:'i-bone' },{ key:'elbow', name:'Шынтақ буыны', icon:'i-bone' },{ key:'hip', name:'Жамбас буыны', icon:'i-bone' },{ key:'knee', name:'Тізе буыны', icon:'i-bone' }] },
+  { name:'Реттелу жүйелері', items:[{ key:'brain2', name:'Ми бөлімдері', icon:'i-brain' },{ key:'nervous', name:'Жүйке жүйесі', icon:'i-nodes' },{ key:'endocrine', name:'Ішкі секреция бездері', icon:'i-bolt' }] },
   { name:'Иммундық жүйе', items:[{ key:'lymph', name:'Лимфа жүйесі', icon:'i-nodes' }] },
 ];
 
@@ -1696,6 +1718,199 @@ const ORGANS = {
       tonsils:{ kz:'Бадамша бездер', layer:'out', col:'#f0a0c0', desc:'Жұтқыншақтағы лимфоидты ұлпа. Ауыз бен мұрын арқылы енген микробтардан қорғайды.' },
       thymus:{ kz:'Айырша без', layer:'out', col:'#e98fb8', desc:'Т-лимфоциттер жетілетін без. Кеуде қуысының жоғарғы бөлігінде орналасқан.' },
       spleen:{ kz:'Көкбауыр', layer:'out', col:'#9c3b5a', desc:'Құрсақ қуысының сол жағындағы мүше. Ескі эритроциттерді жояды, лимфоциттер түзеді.' },
+    },
+  },
+  heart2: {
+    name:'Жүректің ішкі құрылысы', system:'Қан айналым жүйесі', noCut:true,
+    real:{ file:'heart2_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0, pitch:0.06 },
+      parts:['ra', 'rv', 'la', 'lv', 'tv', 'mv', 'aov', 'pvv', 'pap', 'aorta', 'pt', 'svc'],
+      dirs:{ ra:[-1,0.4,0.6], rv:[-0.6,-0.6,1], la:[1,0.6,-0.2], lv:[1,-0.6,0.6], tv:[-0.6,0,1], mv:[0.8,0,0.8], aov:[0.3,0.6,1], pvv:[-0.2,0.9,1], pap:[0.2,-1,1], aorta:[0.6,1,0.4], pt:[-0.4,1,0.6], svc:[-1,1,0.2] },
+      mat:{ ra:['#5f7fd6',0.5,0,0.2,0.28], rv:['#4a68c4',0.5,0,0.2,0.28], la:['#e0605a',0.5,0,0.2,0.28], lv:['#cf3f3a',0.5,0,0.2,0.32], tv:['#f5d76e',0.5,0,0.2], mv:['#f2a65a',0.5,0,0.2], aov:['#f7e8a8',0.5,0,0.2], pvv:['#b9e3f7',0.5,0,0.2], pap:['#e88a8a',0.5,0,0.2], aorta:['#d63c2f',0.5,0,0.2], pt:['#3557b0',0.5,0,0.2], svc:['#27408a',0.5,0,0.2] } },
+    tags:['4 қуыс', '4 қақпақша', 'Мөлдір қабырға'],
+    desc:'Үлгіде жүрек қабырғалары мөлдір етіліп, ішіндегі қақпақшалар мен бұлшық еттер көрсетілген. Жармалы қақпақшалар жүрекшелер мен қарыншалардың арасында, жартыай тәрізді қақпақшалар қолқа мен өкпе артериясының басында орналасқан. Қақпақшалар қанның тек бір бағытта ағуын қамтамасыз етеді.',
+    traits:[
+      {icon:'i-chambers',label:'Қуыстары',value:'2 жүрекше, 2 қарынша'},
+      {icon:'i-layers',label:'Жармалы қақпақшалар',value:'Үшжармалы және қосжармалы'},
+      {icon:'i-target',label:'Жартыай тәрізді',value:'Қолқада және өкпе артериясында'},
+      {icon:'i-info',label:'Ең қалың қабырға',value:'Сол қарынша'},
+    ],
+    home:{ yaw:0, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      ra:{ kz:'Оң жүрекше', layer:'out', col:'#5f7fd6', desc:'Қуыс веналардан келген веналық қанды қабылдап, оң қарыншаға жібереді.' },
+      rv:{ kz:'Оң қарынша', layer:'out', col:'#4a68c4', desc:'Веналық қанды өкпе артериясы арқылы өкпеге айдайды.' },
+      la:{ kz:'Сол жүрекше', layer:'out', col:'#e0605a', desc:'Өкпе веналарынан келген артериялық қанды қабылдап, сол қарыншаға жібереді.' },
+      lv:{ kz:'Сол қарынша', layer:'out', col:'#cf3f3a', desc:'Қабырғасы ең қалың қуыс. Артериялық қанды қолқа арқылы бүкіл денеге айдайды.' },
+      tv:{ kz:'Үшжармалы қақпақша', layer:'out', col:'#f5d76e', desc:'Оң жүрекше мен оң қарынша арасында. Қарынша жиырылғанда жабылып, қанды жүрекшеге кері жібермейді.' },
+      mv:{ kz:'Қосжармалы қақпақша', layer:'out', col:'#f2a65a', desc:'Сол жүрекше мен сол қарынша арасындағы екі жармалы қақпақша.' },
+      aov:{ kz:'Қолқаның жартыай тәрізді қақпақшасы', layer:'out', col:'#f7e8a8', desc:'Қолқаның басында орналасқан үш жартыай қалташа. Қарынша босаңсығанда қанды қолқадан кері өткізбейді.' },
+      pvv:{ kz:'Өкпе артериясының жартыай тәрізді қақпақшасы', layer:'out', col:'#b9e3f7', desc:'Өкпе артериясының басындағы үш жартыай қалташа. Қанның қарыншаға кері ағуына жол бермейді.' },
+      pap:{ kz:'Емізікше бұлшық еттер', layer:'out', col:'#e88a8a', desc:'Қарынша қабырғасынан шығып тұрған бұлшық еттер. Сіңір жіпшелері арқылы жармалы қақпақшаларды ұстап, олардың жүрекшеге қарай қайырылуына жол бермейді.' },
+      aorta:{ kz:'Қолқа', layer:'out', col:'#d63c2f', desc:'Сол қарыншадан шығатын ең ірі артерия.' },
+      pt:{ kz:'Өкпе артериясы', layer:'out', col:'#3557b0', desc:'Оң қарыншадан шығып, веналық қанды өкпеге апарады.' },
+      svc:{ kz:'Жоғарғы қуыс вена', layer:'out', col:'#27408a', desc:'Дененің жоғарғы бөлігінен веналық қанды оң жүрекшеге әкеледі.' },
+    },
+  },
+  eye2: {
+    name:'Көз және көмекші аппараты', system:'Сезім мүшелері', noCut:true,
+    real:{ file:'eye2_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:-0.5, pitch:0.15 },
+      parts:['sclera', 'cornea', 'iris', 'lens', 'rectus', 'oblique', 'levator', 'gland', 'duct', 'nerve'],
+      dirs:{ sclera:[1,0.3,0.6], cornea:[0,0,1], iris:[0.3,-0.3,1], lens:[-0.3,0.3,1], rectus:[0,1,0.3], oblique:[-1,0.8,0.4], levator:[0.3,1,0.6], gland:[1,1,0.6], duct:[-1,-0.6,0.6], nerve:[0,-0.2,-1] },
+      mat:{ sclera:['#f4f1ea',0.5,0,0.2,0.85], cornea:['#bfe3f2',0.5,0,0.2], iris:['#6b8e4e',0.5,0,0.2], lens:['#e9e3b0',0.5,0,0.2], rectus:['#d9534f',0.5,0,0.2], oblique:['#e07a5a',0.5,0,0.2], levator:['#c0392b',0.5,0,0.2], gland:['#f5c26b',0.5,0,0.2], duct:['#7cc4e8',0.5,0,0.2], nerve:['#f5e05a',0.5,0,0.2] } },
+    tags:['6 бұлшық ет', 'Көз жас безі', 'Көру жүйкесі'],
+    desc:'Көз алмасын алты бұлшық ет қозғалтады: төрт түзу және екі қиғаш бұлшық ет. Олардың арқасында көзімізді жан-жаққа бұра аламыз. Көз жас безі көзді ылғалдап, тазартады, ал көз жасы жас жолдары арқылы мұрын қуысына ағады. Көз алмасының артынан көру жүйкесі шығады.',
+    traits:[
+      {icon:'i-eye',label:'Бұлшық еттері',value:'4 түзу, 2 қиғаш'},
+      {icon:'i-layers',label:'Көз жас безі',value:'Көздің жоғарғы-сыртқы бұрышында'},
+      {icon:'i-target',label:'Жас ағатын жол',value:'Мұрын қуысына'},
+      {icon:'i-info',label:'Көру жүйкесі',value:'Импульсті миға жеткізеді'},
+    ],
+    home:{ yaw:-0.5, pitch:0.15 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      sclera:{ kz:'Ақ қабық', layer:'out', col:'#f4f1ea', desc:'Көз алмасының сыртқы тығыз ақ қабығы. Көз бұлшық еттері осыған бекиді.' },
+      cornea:{ kz:'Қасаң қабық', layer:'out', col:'#bfe3f2', desc:'Ақ қабықтың алдыңғы мөлдір бөлігі, жарықты сындырады.' },
+      iris:{ kz:'Нұрлы қабық', layer:'out', col:'#6b8e4e', desc:'Көзге түс береді; ортасындағы қарашық арқылы жарық өтеді.' },
+      lens:{ kz:'Көзбұршақ', layer:'out', col:'#e9e3b0', desc:'Мөлдір линза; жарықты сындырып, кескінді тор қабыққа түсіреді.' },
+      rectus:{ kz:'Көздің түзу бұлшық еттері', layer:'out', col:'#d9534f', desc:'Төрт бұлшық ет: жоғарғы, төменгі, ішкі және сыртқы. Көзді жоғары, төмен, ішке және сыртқа бұрады.' },
+      oblique:{ kz:'Көздің қиғаш бұлшық еттері', layer:'out', col:'#e07a5a', desc:'Жоғарғы және төменгі қиғаш бұлшық еттер көз алмасын айналдырып, түзу бұлшық еттерге көмектеседі.' },
+      levator:{ kz:'Қабақты көтеретін бұлшық ет', layer:'out', col:'#c0392b', desc:'Жоғарғы қабақты көтеріп, көзді ашады.' },
+      gland:{ kz:'Көз жас безі', layer:'out', col:'#f5c26b', desc:'Көздің жоғарғы-сыртқы бұрышында орналасқан. Көз жасы көзді ылғалдап, шаңнан тазартады және микробтарды жояды.' },
+      duct:{ kz:'Көз жас жолдары', layer:'out', col:'#7cc4e8', desc:'Көз жасы ішкі бұрыштағы тесіктер арқылы көз жас қапшығына, одан мұрын қуысына ағады. Сондықтан жылағанда мұрыннан су ағады.' },
+      nerve:{ kz:'Көру жүйкесі', layer:'out', col:'#f5e05a', desc:'Тор қабықтан шыққан импульстерді миға жеткізеді.' },
+    },
+  },
+  brain2: {
+    name:'Ми бөлімдері', system:'Координация және реттелу', noCut:true,
+    real:{ file:'brain2_real.js', seg:'byname', faceN:[-1,0,0], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:1.5708, pitch:0.05 },
+      parts:['frontal', 'parietal', 'temporal', 'occipital', 'limbic', 'cc', 'thalamus', 'hypothal', 'pituitary', 'pineal', 'midbrain', 'pons', 'medulla', 'cerebellum', 'ventricle'],
+      dirs:{ frontal:[-0.3,0.5,1], parietal:[-0.3,1,-0.2], temporal:[-0.4,-0.6,0.8], occipital:[-0.3,0.2,-1], limbic:[-1,0.5,0.4], cc:[-1,0.7,0], thalamus:[-1,0,0], hypothal:[-1,-0.5,0.5], pituitary:[-1,-1,0.7], pineal:[-1,0.2,-0.7], midbrain:[-1,-0.3,-0.2], pons:[-1,-0.8,0.2], medulla:[-1,-1,-0.1], cerebellum:[-0.6,-0.4,-1], ventricle:[-1,0.4,-0.4] },
+      mat:{ frontal:['#f4a8a0',0.5,0,0.2], parietal:['#f5c98a',0.5,0,0.2], temporal:['#9fd6a8',0.5,0,0.2], occipital:['#a8c5f0',0.5,0,0.2], limbic:['#e4b5e8',0.5,0,0.2], cc:['#f7f3e6',0.5,0,0.2], thalamus:['#7fc8c0',0.5,0,0.2], hypothal:['#5bc2e7',0.5,0,0.2], pituitary:['#3b82f6',0.5,0,0.2], pineal:['#a78bfa',0.5,0,0.2], midbrain:['#f2d16b',0.5,0,0.2], pons:['#f0a65a',0.5,0,0.2], medulla:['#e8845a',0.5,0,0.2], cerebellum:['#c792d6',0.5,0,0.2], ventricle:['#38bdf8',0.5,0,0.2] } },
+    tags:['Ортаңғы кесінді', '5 бөлім', 'Ми қарыншалары'],
+    desc:'Үлгіде мидың сол жарты шары ортасынан көрсетілген, сондықтан оның ішкі бөлімдері көрінеді. Ми бес бөлімнен тұрады: сопақша ми, ми көпірі және мишық (артқы ми), ортаңғы ми, аралық ми (көру төмпешігі мен гипоталамус) және үлкен ми жарты шарлары. Жарты шарлардың әрқайсысы төрт бөлікке бөлінеді.',
+    traits:[
+      {icon:'i-brain',label:'Бөлімдері',value:'5 бөлім'},
+      {icon:'i-layers',label:'Жарты шар бөліктері',value:'Маңдай, төбе, самай, шүйде'},
+      {icon:'i-nodes',label:'Байланыстырушы',value:'Сүйелді дене'},
+      {icon:'i-info',label:'Ішкі қуыстары',value:'Ми қарыншалары'},
+    ],
+    home:{ yaw:1.5708, pitch:0.05 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      frontal:{ kz:'Маңдай бөлігі', layer:'out', col:'#f4a8a0', desc:'Ерікті қозғалыстарды басқарады, ойлау мен сөйлеуге қатысады.' },
+      parietal:{ kz:'Төбе бөлігі', layer:'out', col:'#f5c98a', desc:'Тері сезімдерінің (жанасу, ауырсыну, жылы-суық) орталығы.' },
+      temporal:{ kz:'Самай бөлігі', layer:'out', col:'#9fd6a8', desc:'Есту және иіс сезу орталықтары осында.' },
+      occipital:{ kz:'Шүйде бөлігі', layer:'out', col:'#a8c5f0', desc:'Көру орталығы осында.' },
+      limbic:{ kz:'Лимбиялық бөлік', layer:'out', col:'#e4b5e8', desc:'Жарты шардың ішкі бетіндегі бөлік. Эмоцияларға және есте сақтауға қатысады.' },
+      cc:{ kz:'Сүйелді дене', layer:'out', col:'#f7f3e6', desc:'Оң және сол жарты шарларды байланыстыратын ақ зат.' },
+      thalamus:{ kz:'Көру төмпешігі (таламус)', layer:'out', col:'#7fc8c0', desc:'Аралық мидың бөлігі. Сезім мүшелерінен келген ақпаратты үлкен миға жеткізеді.' },
+      hypothal:{ kz:'Гипоталамус', layer:'out', col:'#5bc2e7', desc:'Аралық мидың бөлігі. Дене температурасын, аштық пен шөлді реттейді, гипофизді басқарады.' },
+      pituitary:{ kz:'Гипофиз', layer:'out', col:'#3b82f6', desc:'Ішкі секреция безі; өсу гормонын бөледі, басқа бездерді басқарады.' },
+      pineal:{ kz:'Эпифиз', layer:'out', col:'#a78bfa', desc:'Ұйқы мен сергектік ырғағын реттейтін шағын без.' },
+      midbrain:{ kz:'Ортаңғы ми', layer:'out', col:'#f2d16b', desc:'Көру мен естуге байланысты рефлекстерді реттейді.' },
+      pons:{ kz:'Ми көпірі', layer:'out', col:'#f0a65a', desc:'Мидың бөлімдерін бір-бірімен байланыстырады.' },
+      medulla:{ kz:'Сопақша ми', layer:'out', col:'#e8845a', desc:'Жұлынға жалғасады. Тыныс алу, жүрек жұмысы, жөтел мен жұтыну рефлекстерінің орталықтары.' },
+      cerebellum:{ kz:'Мишық', layer:'out', col:'#c792d6', desc:'Қозғалыстардың үйлесімділігі мен тепе-теңдікті сақтайды.' },
+      ventricle:{ kz:'Ми қарыншалары', layer:'out', col:'#38bdf8', desc:'Ми ішіндегі сұйықтыққа толы қуыстар. Сұйықтық миды соққыдан қорғайды.' },
+    },
+  },
+  airway: {
+    name:'Мұрын қуысы және көмей', system:'Тыныс алу жүйесі', noCut:true,
+    real:{ file:'airway_real.js', seg:'byname', faceN:[-1,0,0.4], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:1.1, pitch:0.06 },
+      parts:['nose', 'septum', 'conchae', 'mucosa', 'pharynx', 'epiglottis', 'thyroid', 'cricoid', 'arytenoid', 'hyoid', 'trachea'],
+      dirs:{ nose:[0,0.4,1], septum:[-1,0.3,0.6], conchae:[-1,0,0.3], mucosa:[-1,0.8,0.2], pharynx:[-1,0,-0.6], epiglottis:[-1,0.5,-0.3], thyroid:[-0.6,0,1], cricoid:[-1,-0.4,0.6], arytenoid:[-1,0.2,-1], hyoid:[-0.4,0.8,1], trachea:[-0.6,-1,0.6] },
+      mat:{ nose:['#eadfc8',0.5,0,0.2], septum:['#b9dcae',0.5,0,0.2], conchae:['#e5cf9e',0.5,0,0.2], mucosa:['#f2a0a8',0.5,0,0.2,0.35], pharynx:['#e9a0a0',0.5,0,0.2,0.5], epiglottis:['#8fc27f',0.5,0,0.2], thyroid:['#7fb0dc',0.5,0,0.2], cricoid:['#a9cbe6',0.5,0,0.2], arytenoid:['#c79be0',0.5,0,0.2], hyoid:['#e8d39a',0.5,0,0.2], trachea:['#9fc5e8',0.5,0,0.2] } },
+    tags:['Жоғарғы тыныс жолдары', 'Көмей шеміршектері', 'Көмейқақпақ'],
+    desc:'Ауа мұрын қуысы арқылы өткенде жылынады, ылғалданады және шаңнан тазарады. Одан кейін жұтқыншақ пен көмей арқылы кеңірдекке түседі. Көмей шеміршектерден тұрады; ішінде дыбыс байламдары бар. Жұтынғанда көмейқақпақ көмейдің кіреберісін жауып, тағамның тыныс жолына түсуіне жол бермейді.',
+    traits:[
+      {icon:'i-lungs',label:'Ауа жолы',value:'Мұрын → жұтқыншақ → көмей → кеңірдек'},
+      {icon:'i-layers',label:'Мұрын қуысы',value:'Ауаны жылытады, ылғалдайды, тазартады'},
+      {icon:'i-info',label:'Көмей',value:'Тыныс жолы және дыбыс шығару мүшесі'},
+      {icon:'i-target',label:'Көмейқақпақ',value:'Жұтынғанда көмейді жабады'},
+    ],
+    home:{ yaw:1.1, pitch:0.06 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      nose:{ kz:'Сыртқы мұрын', layer:'out', col:'#eadfc8', desc:'Мұрын сүйектері мен шеміршектерінен түзілген. Ауа танау арқылы мұрын қуысына кіреді.' },
+      septum:{ kz:'Мұрын пердесі', layer:'out', col:'#b9dcae', desc:'Мұрын қуысын оң және сол жартыға бөлетін сүйек пен шеміршек.' },
+      conchae:{ kz:'Мұрын қуысының қалқаншалары', layer:'out', col:'#e5cf9e', desc:'Мұрын қуысының бүйір қабырғасындағы иірілген сүйектер. Ауаның жолын ұзартып, оны жылытуға көмектеседі.' },
+      mucosa:{ kz:'Мұрын қуысының шырышты қабығы', layer:'out', col:'#f2a0a8', desc:'Кірпікшелі эпителиймен жабылған, қан тамырларына бай қабық. Шырышы шаңды ұстап, ауаны ылғалдайды, ал қан тамырлары жылытады.' },
+      pharynx:{ kz:'Жұтқыншақ', layer:'out', col:'#e9a0a0', desc:'Мұрын мен ауыз қуысын көмей және өңешпен жалғайды. Мұнда ауа жолы мен ас жолы қиылысады.' },
+      epiglottis:{ kz:'Көмейқақпақ', layer:'out', col:'#8fc27f', desc:'Жапырақ тәрізді шеміршек. Жұтынғанда көмейдің кіреберісін жауып, тағамның кеңірдекке түсуіне жол бермейді.' },
+      thyroid:{ kz:'Қалқанша шеміршек', layer:'out', col:'#7fb0dc', desc:'Көмейдің ең ірі шеміршегі; ер адамдарда алға шығып тұрады («адам алмасы»).' },
+      cricoid:{ kz:'Жүзік тәрізді шеміршек', layer:'out', col:'#a9cbe6', desc:'Көмейдің негізі. Төменгі жағынан кеңірдекке жалғасады.' },
+      arytenoid:{ kz:'Шөміш тәрізді шеміршектер', layer:'out', col:'#c79be0', desc:'Дыбыс байламдары бекитін ұсақ шеміршектер. Олар қозғалғанда дыбыс саңылауы ашылып-жабылады.' },
+      hyoid:{ kz:'Тіласты сүйегі', layer:'out', col:'#e8d39a', desc:'Көмейдің үстіндегі доға тәрізді сүйек. Көмей осыған ілініп тұрады.' },
+      trachea:{ kz:'Кеңірдек', layer:'out', col:'#9fc5e8', desc:'Көмейден басталатын шеміршекті түтік. Ауаны бронхыларға өткізеді.' },
+    },
+  },
+  shoulder: {
+    name:'Иық буыны', system:'Тірек-қимыл жүйесі', noCut:true,
+    real:{ file:'shoulder_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:-0.5, pitch:0.08 },
+      parts:['humerus', 'scapula', 'clavicle', 'capsule', 'labrum', 'ligament', 'cuff'],
+      dirs:{ humerus:[-1,-0.6,0.6], scapula:[0.6,0.4,-1], clavicle:[0.4,1,0.6], capsule:[-1,0.2,0.6], labrum:[0.3,0,1], ligament:[-0.3,1,0.6], cuff:[-0.4,0.8,-0.6] },
+      mat:{ humerus:['#eadfc8',0.5,0,0.2], scapula:['#e6d8bb',0.5,0,0.2], clavicle:['#dccca9',0.5,0,0.2], capsule:['#a8d5e2',0.5,0,0.2,0.35], labrum:['#7fb3d5',0.5,0,0.2], ligament:['#e8a65a',0.5,0,0.2], cuff:['#d9534f',0.5,0,0.2] } },
+    tags:['Шар тәрізді', 'Үш осьті', 'Ең қозғалмалы'],
+    desc:'Иық буыны тоқпан жіліктің шар тәрізді басы мен жауырынның ойысынан түзіледі. Бұл — адам денесіндегі ең қозғалмалы буын: қолды жан-жаққа бұруға, көтеруге және айналдыруға болады. Буынды буын қапшығы, байламдар және айналасындағы бұлшық еттер бекітіп тұрады.',
+    traits:[
+      {icon:'i-bone',label:'Түрі',value:'Шар тәрізді, үш осьті'},
+      {icon:'i-ccw',label:'Қозғалысы',value:'Жан-жаққа, айналдыру'},
+      {icon:'i-layers',label:'Сүйектері',value:'Тоқпан жілік, жауырын'},
+      {icon:'i-info',label:'Бекітеді',value:'Қапшық, байламдар, бұлшық еттер'},
+    ],
+    home:{ yaw:-0.5, pitch:0.08 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      humerus:{ kz:'Тоқпан жілік', layer:'out', col:'#eadfc8', desc:'Иықтың түтік тәрізді сүйегі. Оның шар тәрізді басы жауырынның ойысына кіреді.' },
+      scapula:{ kz:'Жауырын', layer:'out', col:'#e6d8bb', desc:'Арқадағы үшбұрыш тәрізді жалпақ сүйек. Буын ойысы осы сүйекте орналасқан.' },
+      clavicle:{ kz:'Бұғана', layer:'out', col:'#dccca9', desc:'Жауырынды төспен байланыстыратын S тәрізді сүйек.' },
+      capsule:{ kz:'Буын қапшығы', layer:'out', col:'#a8d5e2', desc:'Буынды қоршап тұратын дәнекер ұлпалы қап. Ішінде буын сұйықтығы бар.' },
+      labrum:{ kz:'Буын ернеуі', layer:'out', col:'#7fb3d5', desc:'Жауырын ойысының шетін қоршаған шеміршек. Ойысты тереңдетіп, буынды тұрақты етеді.' },
+      ligament:{ kz:'Буын байламдары', layer:'out', col:'#e8a65a', desc:'Сүйектерді бір-біріне бекітетін берік тяждар.' },
+      cuff:{ kz:'Иықты бекітетін бұлшық еттер', layer:'out', col:'#d9534f', desc:'Тоқпан жіліктің басын ойыста ұстап тұратын бұлшық еттер. Қолды айналдыруға қатысады.' },
+    },
+  },
+  elbow: {
+    name:'Шынтақ буыны', system:'Тірек-қимыл жүйесі', noCut:true,
+    real:{ file:'elbow_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:0.2, pitch:0.05 },
+      parts:['humerus', 'ulna', 'radius', 'capsule', 'ligament', 'annular'],
+      dirs:{ humerus:[-0.4,1,0.6], ulna:[0.6,-1,-0.6], radius:[-1,-1,0.6], capsule:[0,0.2,1], ligament:[1,0,0.4], annular:[-1,-0.3,0.8] },
+      mat:{ humerus:['#eadfc8',0.5,0,0.2], ulna:['#dccca9',0.5,0,0.2], radius:['#e6d8bb',0.5,0,0.2], capsule:['#a8d5e2',0.5,0,0.2,0.35], ligament:['#e8a65a',0.5,0,0.2], annular:['#f2c14e',0.5,0,0.2] } },
+    tags:['Күрделі буын', '3 сүйек', 'Бүгу және жазу'],
+    desc:'Шынтақ буыны үш сүйектен — тоқпан жілік, шынтақ сүйегі және кәрі жіліктен түзілген күрделі буын. Ол қолды шынтақтан бүгуге және жазуға, ал кәрі жілік арқылы алақанды жоғары-төмен бұруға мүмкіндік береді.',
+    traits:[
+      {icon:'i-bone',label:'Түрі',value:'Күрделі буын'},
+      {icon:'i-ccw',label:'Қозғалысы',value:'Бүгу, жазу, білекті бұру'},
+      {icon:'i-layers',label:'Сүйектері',value:'Тоқпан жілік, шынтақ сүйегі, кәрі жілік'},
+      {icon:'i-info',label:'Бекітеді',value:'Жанама және сақина байламдары'},
+    ],
+    home:{ yaw:0.2, pitch:0.05 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      humerus:{ kz:'Тоқпан жілік', layer:'out', col:'#eadfc8', desc:'Иықтың сүйегі; төменгі ұшы шынтақ буынын түзуге қатысады.' },
+      ulna:{ kz:'Шынтақ сүйегі', layer:'out', col:'#dccca9', desc:'Білектің ішкі жағындағы сүйек. Оның өсіндісін шынтақ ретінде сезінеміз.' },
+      radius:{ kz:'Кәрі жілік', layer:'out', col:'#e6d8bb', desc:'Білектің бас бармақ жағындағы сүйегі. Шынтақ сүйегін айналып, алақанды бұрады.' },
+      capsule:{ kz:'Буын қапшығы', layer:'out', col:'#a8d5e2', desc:'Үш сүйектің буын беттерін бірге қоршап тұрған ортақ қап.' },
+      ligament:{ kz:'Жанама байламдар', layer:'out', col:'#e8a65a', desc:'Буынның екі жағындағы байламдар; буынды бүйірге қисаюдан сақтайды.' },
+      annular:{ kz:'Сақина тәрізді байлам', layer:'out', col:'#f2c14e', desc:'Кәрі жіліктің басын орап тұратын сақина. Кәрі жілік оның ішінде айналады.' },
+    },
+  },
+  hip: {
+    name:'Жамбас буыны', system:'Тірек-қимыл жүйесі', noCut:true,
+    real:{ file:'hip_real.js', seg:'byname', faceN:[0,0,1], credit:{ text:'3D үлгі: Z-Anatomy — The libre 3D atlas of anatomy (BodyParts3D негізінде)', lic:'CC BY-SA 4.0' }, home:{ yaw:-0.5, pitch:0.08 },
+      parts:['pelvis', 'femur', 'capsule', 'labrum', 'headlig', 'ligament'],
+      dirs:{ pelvis:[0.4,1,0.4], femur:[-1,-1,0.6], capsule:[-0.6,0,1], labrum:[0.2,0.6,1], headlig:[0,0.3,1], ligament:[-1,0.3,0.8] },
+      mat:{ pelvis:['#e3c17e',0.5,0,0.2], femur:['#eadfc8',0.5,0,0.2], capsule:['#a8d5e2',0.5,0,0.2,0.35], labrum:['#7fb3d5',0.5,0,0.2], headlig:['#f2a65a',0.5,0,0.2], ligament:['#e8a65a',0.5,0,0.2] } },
+    tags:['Шар тәрізді', 'Үш осьті', 'Ең берік буын'],
+    desc:'Жамбас буыны сан сүйегінің шар тәрізді басы мен жамбас сүйегіндегі терең ойыстан (ұршықтан) түзіледі. Ойыс терең және байламдары өте берік болғандықтан, бұл буын дене салмағын көтере алады. Аяқты жан-жаққа қозғалтуға мүмкіндік береді.',
+    traits:[
+      {icon:'i-bone',label:'Түрі',value:'Шар тәрізді, үш осьті'},
+      {icon:'i-ccw',label:'Қозғалысы',value:'Бүгу, жазу, жан-жаққа'},
+      {icon:'i-layers',label:'Сүйектері',value:'Жамбас сүйегі, сан сүйегі'},
+      {icon:'i-info',label:'Ерекшелігі',value:'Ең берік байламдар'},
+    ],
+    home:{ yaw:-0.5, pitch:0.08 }, cutView:{ yaw:0, pitch:0.04 }, openAt:99, beat:false, capDefault:'#cccccc',
+    parts:{
+      pelvis:{ kz:'Жамбас сүйегі', layer:'out', col:'#e3c17e', desc:'Жамбас белдеуінің сүйегі. Ондағы терең ойыс (ұршық) сан сүйегінің басын қабылдайды.' },
+      femur:{ kz:'Сан сүйегі', layer:'out', col:'#eadfc8', desc:'Ең ұзын сүйек. Шар тәрізді басы ұршыққа кіреді.' },
+      capsule:{ kz:'Буын қапшығы', layer:'out', col:'#a8d5e2', desc:'Буынды толық қоршап тұрған қалың әрі берік қап.' },
+      labrum:{ kz:'Ұршықтың шеміршек ернеуі', layer:'out', col:'#7fb3d5', desc:'Ұршықтың шетін қоршаған шеміршек. Ойысты тереңдетеді.' },
+      headlig:{ kz:'Сан сүйегі басының байламы', layer:'out', col:'#f2a65a', desc:'Буынның ішінде сан сүйегінің басын ұршыққа байлап тұрады.' },
+      ligament:{ kz:'Буын байламдары', layer:'out', col:'#e8a65a', desc:'Буын қапшығын сыртынан бекітетін денедегі ең берік байламдар.' },
     },
   }
 
@@ -3135,6 +3350,7 @@ const ANIMS = [
   { id:'cycle', title:'Жүрек циклі', topic:23, short:'Жүрекшелер мен қарыншалардың кезекпен жиырылуы, жармалы және жартыай тәрізді қақпақшалардың жұмысы, жүрек тондары және ЭКГ.' },
   { id:'breath', title:'Дем алу механизмі', topic:26, short:'Қабырғааралық бұлшық еттер мен көкеттің жұмысы, кеуде қуысы көлемі мен өкпедегі қысымның өзгерісі, кеуделік және құрсақтық тыныс алу.' },
   { id:'urine', title:'Зәрдің түзілуі', topic:28, short:'Нефронда қанның сүзілуі, бірінші реттік зәр, өзекшелердегі кері сіңірілу және екінші реттік зәрдің түзілуі.' },
+  { id:'skin', title:'Терінің құрылысы және жылу реттелуі', topic:29, short:'Терінің қабаттары, тер және май бездері, түк, рецепторлар, қан тамырлары. Суықта және ыстықта тері денені қалай қорғайды.' },
 ];
 function circAnim(host){
   const SEG = [
@@ -3578,7 +3794,111 @@ function urineAnim(host){
     cap.innerHTML= again ? 'Қадамды таңдаңыз.' : `<b>${STEPS[i].t}</b> · <small>${STEPS[i].sub}</small><br>${STEPS[i].d}`; });
 }
 
-const ANIM_FN = { circ: circAnim, cycle: cycleAnim, breath: breathAnim, urine: urineAnim };
+/* ---------- 5. Терінің құрылысы және жылу реттелуі ---------- */
+function skinAnim(host){
+  const S=[
+    { k:'corn', t:'Мүйізді қабат', sub:'эпидермис', d:'Эпидермистің ең сыртқы қабаты. Ол өлі, мүйізденген жасушалардан тұрады, олар үнемі түлеп түсіп, жаңарып отырады. Терінің астындағы қабаттарды микробтардан, судың булануынан және жарақаттан қорғайды.' },
+    { k:'basal', t:'Өсу қабаты және меланин', sub:'эпидермис', d:'Эпидермистің ең төменгі тірі қабаты. Жасушалары үнемі бөлініп, жоғары қарай ығысады. Мұнда <b>меланин</b> пигменті түзіледі: ол теріге түс береді және күннің ультракүлгін сәулесінен қорғайды.' },
+    { k:'derm', t:'Дерма (терінің өзі)', sub:'дәнекер ұлпа', d:'Эпидермистің астындағы берік қабат. Серпімді және коллаген талшықтары теріге беріктік пен серпімділік береді. Онда қан тамырлары, жүйкелер, рецепторлар, тер және май бездері, түк қапшықтары орналасқан.' },
+    { k:'sweat', t:'Тер безі', sub:'дерма', d:'Шумақ тәрізді без. Өзегі терінің бетіне тесік болып ашылады. Тер буланғанда денені салқындатады; термен бірге су, тұздар және несепнәрдің аз мөлшері шығады.' },
+    { k:'seb', t:'Май безі', sub:'дерма', d:'Түк қапшығына ашылатын без. Оның майы теріні және түкті майлап, жұмсақ әрі серпімді етеді, кеуіп кетуден сақтайды.' },
+    { k:'hair', t:'Түк және түк қапшығы', sub:'дерма', d:'Түк терідегі түк қапшығында өседі. Түктің түбіріндегі пияз тәрізді жуандауда жасушалар бөлініп, түк ұзарады.' },
+    { k:'erect', t:'Түк көтеретін бұлшық ет', sub:'дерма', d:'Түк қапшығына бекитін бірыңғай салалы бұлшық ет. Суықта жиырылып, түкті тікейтеді — теріде «құс терісі» (бүртік) пайда болады.' },
+    { k:'vess', t:'Қан тамырлары', sub:'дерма', d:'Теріні қоректендіреді және дене температурасын реттейді: ыстықта кеңейіп, жылуды көп шығарады; суықта тарылып, жылуды сақтайды.' },
+    { k:'rec', t:'Рецепторлар', sub:'дерма', d:'Терінің сезімтал жүйке ұштары. Біреулері жанасуды, біреулері қысымды, енді біреулері ауырсыну мен жылы-суықты сезеді. Олардан шыққан импульс жүйке арқылы миға жетеді.' },
+    { k:'fat', t:'Теріасты май қабаты', sub:'гиподерма', d:'Терінің ең терең қабаты, май жасушаларынан тұрады. Жылуды сақтайды, ішкі мүшелерді соққыдан қорғайды және қор қызметін атқарады.' },
+  ];
+  const MODES={ norm:{t:'Қалыпты', d:'Дене температурасы қалыпты (36,6 °C шамасында). Қан тамырлары орташа кеңейген, тер аз бөлінеді.'},
+    cold:{t:'Суықта', d:'<b>Суықта</b> терідегі қан тамырлары <b>тарылады</b> — тері бозарып, жылу аз шығады. Түк көтеретін бұлшық еттер жиырылып, түктер тікейеді («құс терісі»). Тер бөлінбейді.'},
+    hot:{t:'Ыстықта', d:'<b>Ыстықта</b> терідегі қан тамырлары <b>кеңейеді</b> — тері қызарып, жылу көп шығады. Тер бездері белсенді жұмыс істейді: тер буланғанда денені салқындатады.'} };
+  const fatCells=[]; for(let r=0;r<3;r++) for(let i=0;i<13;i++){ const x=40+i*52+(r%2?26:0), y=455+r*38; if(x<690) fatCells.push(`<ellipse cx="${x}" cy="${y}" rx="25" ry="18"/>`); }
+  const corn=Array.from({length:34},(_,i)=>`<rect x="${10+i*21}" y="${104+(i%3)}" width="22" height="7" rx="2"/><rect x="${20+i*21}" y="${112+(i%2)}" width="22" height="7" rx="2"/>`).join('');
+  const basal=Array.from({length:40},(_,i)=>{ const x=14+i*18; const y=168+Math.sin(x/38)*10; return `<circle cx="${x}" cy="${y}" r="6.5"/>`+(i%3===0?`<circle class="mel" cx="${x+3}" cy="${y-2}" r="2.4"/>`:''); }).join('');
+  const papilla='M0 158 '+Array.from({length:37},(_,i)=>{ const x=i*20; return `L${x} ${175+Math.sin(x/38)*16}`; }).join(' ')+' L720 158';
+  host.innerHTML=`<div class="anim">
+    <div class="anstage">
+      <svg viewBox="0 0 720 580" class="ansvg skinsvg" role="img" aria-label="Терінің кесіндісі">
+        <defs><linearGradient id="skAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+          <linearGradient id="skDerm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9c4"/><stop offset="1" stop-color="#eeb4ae"/></linearGradient></defs>
+        <rect width="720" height="110" fill="url(#skAir)"/>
+        <g data-heat class="skheat">${[120,300,520,640].map(x=>`<path d="M${x} 90 q 8 -12 0 -24 q -8 -12 0 -24" />`).join('')}</g>
+        <g data-s="fat" class="sks"><rect y="420" width="720" height="160" fill="#f7e2a6"/><g class="fatc">${fatCells.join('')}</g></g>
+        <g data-s="basal" class="sks"><rect y="116" width="720" height="90" fill="#f3d3b8"/><g class="bas">${basal}</g></g>
+        <g data-s="derm" class="sks"><path d="${papilla} L720 420 L0 420 Z" fill="url(#skDerm)"/>
+          <g class="fib">${Array.from({length:14},(_,i)=>`<path d="M${i*55-20} ${240+(i%4)*40} q 30 -14 60 0 t 60 0"/>`).join('')}</g></g>
+        <g data-s="corn" class="sks"><g class="cor">${corn}</g></g>
+        <g data-s="vess" class="sks">
+          <path data-v class="art" d="M0 372 C 120 360 220 385 330 370 S 560 360 720 372"/>
+          <path data-v class="ven" d="M0 392 C 120 382 230 405 340 392 S 570 380 720 392"/>
+          ${[110,290,480,640].map(x=>`<path data-v class="cap" d="M${x-14} 372 C ${x-16} 300 ${x-10} 230 ${x} 205 C ${x+10} 230 ${x+16} 300 ${x+14} 392"/>`).join('')}
+          <g data-blood></g></g>
+        <g data-s="sweat" class="sks">
+          <path class="duct" d="M190 118 C 205 150 175 180 195 215 S 175 290 195 330 S 182 400 200 440"/>
+          <path class="coil" d="M200 440 c 30 -10 40 20 15 25 c -30 5 -40 -25 -10 -30 c 32 -4 38 30 8 34 c -28 3 -35 -22 -8 -26"/>
+          <g data-sweat></g></g>
+        <g data-s="hair" class="sks">
+          <path class="foll" d="M408 175 C 405 260 420 340 440 430 L 470 430 C 455 340 440 260 436 175 Z"/>
+          <ellipse class="bulb" cx="455" cy="430" rx="22" ry="16"/>
+          <g data-shaft><path class="shaft" d="M452 425 C 440 330 428 200 420 110 L 405 20"/></g></g>
+        <g data-s="seb" class="sks"><path class="sebg" d="M436 250 c 30 -10 52 6 44 26 c 22 6 18 34 -6 34 c -10 14 -34 10 -38 -6 c -6 -16 -6 -40 0 -54 z"/><path d="M438 262 l 18 6" stroke="#b78a1c" stroke-width="2"/></g>
+        <g data-s="erect" class="sks"><path data-erect class="erm" d="M455 335 C 500 300 530 250 545 188"/></g>
+        <g data-s="rec" class="sks">
+          <ellipse class="rmeis" cx="292" cy="186" rx="9" ry="16"/><path class="rmeis2" d="M284 180 h16 M284 188 h16 M284 196 h16"/>
+          <g transform="translate(610 470)" class="rpac">${[30,24,18,12,6].map(r=>`<ellipse rx="${r*0.75}" ry="${r}"/>`).join('')}</g>
+          <path class="rfree" d="M560 360 C 565 300 570 240 575 205 M575 205 l -10 -16 M575 205 l 4 -18 M575 205 l 14 -12"/>
+          <path class="nerve" d="M720 430 C 660 420 640 450 610 440 M610 440 C 590 410 570 380 560 360 M560 360 C 470 360 380 330 300 205"/></g>
+        <g class="sklab">
+          <text x="704" y="114" class="sklb r">мүйізді қабат</text><text x="704" y="160" class="sklb r">өсу қабаты</text>
+          <text x="704" y="300" class="sklb r">дерма</text><text x="704" y="540" class="sklb r">теріасты май қабаты</text>
+          <text x="232" y="445" class="sklb">тер безі</text><text x="488" y="300" class="sklb">май безі</text><text x="478" y="452" class="sklb">түк қапшығы</text>
+          <text x="548" y="170" class="sklb">рецептор</text><text x="410" y="16" class="sklb">түк</text><text x="590" y="516" class="sklb">қысым рецепторы</text>
+          <text x="20" y="364" class="sklb">артериола</text><text x="20" y="410" class="sklb">венула</text>
+          <text data-gb x="400" y="92" class="sklb gb" opacity="0">«құс терісі»</text>
+        </g>
+        <g class="brk"><path d="M6 118 v 52" /><path d="M6 180 v 236"/><path d="M6 424 v 150"/></g>
+        <text x="16" y="146" class="sklb sm">эпидермис</text>
+      </svg>
+      <div class="anlegend"><span><i class="dot" style="background:#e11d48"></i>Артерия қаны</span><span><i class="dot" style="background:#3b5fc0"></i>Вена қаны</span><span><i class="dot" style="background:#7dd3fc"></i>Тер</span></div>
+    </div>
+    ${animSide({ steps:S.map(x=>({t:x.t,sub:x.sub})), speed:[.3,2,.1,1],
+      extra:`<div class="seg2 anmode" data-mode>${Object.entries(MODES).map(([k,v],i)=>`<button data-m="${k}" aria-pressed="${i===0}">${k==='cold'?'❄️ ':k==='hot'?'☀️ ':''}${v.t}</button>`).join('')}</div>`,
+      facts:`<div class="anfacts"><b>Терінің қызметтері:</b> қорғау, жылу реттеу, зат шығару (тер арқылы), сезу, D дәруменін түзу. Сызбадағы кез келген бөлікті басып, оның сипаттамасын оқыңыз.</div>` })}
+  </div>`;
+  const svg=host.querySelector('svg'), cap=host.querySelector('[data-cap]');
+  const st={playing:true,speed:1,pinned:null}; wirePlay(host,st);
+  let mode='norm', sel=null, k=0, kT=0;
+  const showCap=()=>{ cap.innerHTML = sel ? `<b>${sel.t}</b> · <small>${sel.sub}</small><br>${sel.d}` : `<b>${MODES[mode].t}</b><br>${MODES[mode].d}`; };
+  function select(key){ sel = !key||(sel&&sel.k===key) ? null : S.find(x=>x.k===key);
+    svg.classList.toggle('focus',!!sel); svg.querySelectorAll('[data-s]').forEach(g=>g.classList.toggle('on',!!sel&&g.dataset.s===sel.k));
+    host.querySelectorAll('.anstep').forEach((b,i)=>b.classList.toggle('on',!!sel&&S[i].k===sel.k)); showCap(); }
+  host.querySelectorAll('.anstep').forEach((b,i)=>b.onclick=()=>select(S[i].k));
+  svg.addEventListener('click',e=>{ const g=e.target.closest('[data-s]'); select(g?g.dataset.s:null); });
+  host.querySelectorAll('[data-mode] button').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; host.querySelectorAll('[data-mode] button').forEach(x=>x.setAttribute('aria-pressed',x===b)); svg.dataset.mode=mode; showCap(); });
+  svg.dataset.mode='norm'; showCap();
+  // қан ағысы
+  const vs=[...svg.querySelectorAll('[data-v]')].map(p=>({p,len:p.getTotalLength(),art:p.classList.contains('art'),ven:p.classList.contains('ven')}));
+  const bg=svg.querySelector('[data-blood]'), dots=[];
+  vs.forEach(v=>{ const n=Math.round(v.len/38); for(let i=0;i<n;i++) dots.push({v,u:i/n,el:mkEl('circle',{r:3.2,class:'bd'},bg)}); });
+  const sg=svg.querySelector('[data-sweat]'), drops=[]; let dropT=0;
+  const shaft=svg.querySelector('[data-shaft]'), erect=svg.querySelector('[data-erect]'), gb=svg.querySelector('[data-gb]');
+  animLoop(host,dt=>{
+    const ct=st.playing?dt*st.speed:0;
+    const target = mode==='cold'?1:mode==='hot'?-1:0; k+=(target-k)*Math.min(1,dt*3);
+    const vw = 1 + (-k)*0.6; // hot -> wider
+    vs.forEach(v=>{ v.p.style.strokeWidth = ((v.art||v.ven)?9:5)*Math.max(.35,vw); v.p.style.opacity = .55+.35*(1-Math.max(0,k)); });
+    dots.forEach(d=>{ d.u=(d.u+ct*(0.06+0.05*(-k+1)))%1; const pt=d.v.p.getPointAtLength(d.u*d.v.len); d.el.setAttribute('cx',pt.x); d.el.setAttribute('cy',pt.y);
+      const t=d.v.art?0:d.v.ven?1:d.u; d.el.setAttribute('fill', t<.5?'#e11d48':'#3b5fc0'); d.el.style.opacity = d.v.art||d.v.ven ? 1 : (k>0.5?0.25:1); });
+    const ang=Math.max(0,k)*24; shaft.setAttribute('transform',`rotate(${ang} 452 425)`);
+    erect.style.strokeWidth = 7+Math.max(0,k)*5; gb.setAttribute('opacity',Math.max(0,k)>0.6?1:0);
+    if(mode==='hot'&&st.playing){ dropT+=ct; while(dropT>.45){ dropT-=.45; drops.push({t:0,el:mkEl('circle',{r:4,class:'sw'},sg)}); } }
+    for(let i=drops.length-1;i>=0;i--){ const d=drops[i]; d.t+=ct*.5; const u=Math.min(1,d.t);
+      if(u<.8){ const p=svg.querySelector('.duct').getPointAtLength((1-u/.8)*svg.querySelector('.duct').getTotalLength()); d.el.setAttribute('cx',p.x); d.el.setAttribute('cy',p.y); }
+      else { const e=(u-.8)/.2; d.el.setAttribute('cx',190+e*12); d.el.setAttribute('cy',112-e*40); d.el.setAttribute('r',4+e*3); d.el.style.opacity=1-e; }
+      if(u>=1){ d.el.remove(); drops.splice(i,1); } }
+  });
+}
+
+const ANIM_FN = { circ: circAnim, cycle: cycleAnim, breath: breathAnim, urine: urineAnim, skin: skinAnim };
 async function renderAnims(){
   const host=$('#animsBody'); setTimeout(()=>wireSims(host),0);
   host.innerHTML = `${backBtn('#menu','Бөлімдер')}
@@ -5096,7 +5416,7 @@ route();
 })();
 
 /* ---------- AR: толықтырылған шындық (model-viewer) ---------- */
-const AR_SIZE={heart:.3,brain:.35,eye:.3,teeth:.3,lungs:.5,kidney:.5,skeleton:1.75,knee:.45,digestive:.7,ear:.3,endocrine:.9,nervous:1.75,muscles:1.75,vessels:1.75,lymph:1.2};
+const AR_SIZE={heart:.3,brain:.35,eye:.3,teeth:.3,lungs:.5,kidney:.5,skeleton:1.75,knee:.45,digestive:.7,ear:.3,endocrine:.9,nervous:1.75,muscles:1.75,vessels:1.75,lymph:1.2,heart2:.35,eye2:.3,brain2:.4,airway:.4,shoulder:.45,elbow:.4,hip:.45};
 const PAGES_URL='https://nazabekkalikyzy-max.github.io/Nazerke-Smagul/';
 const onPages=/github\.io$/.test(location.hostname);
 const loadScript=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=new URL(src,document.baseURI).href; s.onload=res; s.onerror=()=>rej(new Error('жүктелмеді: '+src)); document.head.appendChild(s); });
